@@ -1,297 +1,774 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<title>工厂安全帽与离岗检测专项方案</title>
-<style>
-  * { box-sizing: border-box; }
-  @page { size: A4; margin: 17mm 15mm 16mm 15mm; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
-    font-size: 10pt; line-height: 1.72; color: #1f2933;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-  }
-  p { margin: 6px 0 10px; text-align: justify; }
-  b, strong { color: #0f2d4a; }
-  ul, ol { margin: 6px 0 12px; padding-left: 20px; }
-  li { margin: 3px 0; }
-  .cover { height: 256mm; display: flex; flex-direction: column; page-break-after: always; }
-  .cover .topbar { height: 7mm; background: #12324f; }
-  .cover .accent { height: 2mm; background: #2b6cb0; margin-bottom: 40mm; }
-  .cover .tag {
-    display: inline-block; font-size: 9pt; letter-spacing: 3px; color: #2b6cb0;
-    border: 1px solid #b9cfe6; padding: 3px 10px; margin-bottom: 14mm;
-  }
-  .cover h1 { font-size: 30pt; line-height: 1.35; color: #0f2d4a; margin: 0 0 6mm; letter-spacing: 1px; }
-  .cover h2 { font-size: 12pt; font-weight: 400; color: #4a5f73; margin: 0 0 26mm; line-height: 1.9; }
-  .cover .meta { width: 88mm; border-collapse: collapse; font-size: 9.5pt; }
-  .cover .meta td { padding: 5px 0; border-bottom: 1px solid #e3e9ef; }
-  .cover .meta td:first-child { color: #7b8b9a; width: 26mm; }
-  .cover .spacer { flex: 1; }
-  .cover .foot { font-size: 8.5pt; color: #8a97a4; border-top: 2px solid #12324f; padding-top: 8px; }
-  .chapter { page-break-before: always; }
-  .chapter.first { page-break-before: avoid; }
-  h2.sec {
-    font-size: 17pt; color: #0f2d4a; margin: 0 0 14px; padding: 0 0 8px;
-    border-bottom: 2px solid #12324f; page-break-after: avoid;
-  }
-  h2.sec .num {
-    display: inline-block; background: #12324f; color: #fff; font-size: 11pt;
-    padding: 2px 9px; margin-right: 10px; vertical-align: 3px; border-radius: 2px;
-  }
-  h3 {
-    font-size: 12pt; color: #1a4a7a; margin: 18px 0 8px;
-    padding-left: 9px; border-left: 4px solid #2b6cb0; page-break-after: avoid;
-  }
-  h4 { font-size: 10.5pt; color: #26405a; margin: 14px 0 6px; page-break-after: avoid; }
-  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 8px 0 14px; line-height: 1.55; }
-  th {
-    background: #e9f1f8; color: #0f2d4a; font-weight: 600; text-align: left;
-    border: 1px solid #c7d8e8; padding: 5px 7px;
-  }
-  td { border: 1px solid #d8e1ea; padding: 5px 7px; vertical-align: top; }
-  tr { page-break-inside: avoid; }
-  tbody tr:nth-child(even) td { background: #fafcfe; }
-  td.k { color: #26405a; font-weight: 600; background: #f4f8fc; }
-  .box {
-    background: #f4f8fc; border-left: 3px solid #2b6cb0;
-    padding: 8px 12px; margin: 10px 0 12px; font-size: 9.5pt;
-    page-break-inside: avoid;
-  }
-  .box.warn { background: #fdf7ef; border-left-color: #c9821f; }
-  .box .lab { font-weight: 700; color: #0f2d4a; margin-right: 6px; }
-  .box.warn .lab { color: #8a5610; }
-  .arch { margin: 10px 0 16px; page-break-inside: avoid; }
-  .arch-row { display: flex; align-items: stretch; gap: 5px; margin-bottom: 6px; }
-  .node {
-    flex: 1; border: 1px solid #b9cfe6; background: #f7fafd; text-align: center;
-    padding: 7px 3px; font-size: 8.6pt; font-weight: 600; color: #12324f; line-height: 1.5;
-  }
-  .node span { display: block; font-size: 7.6pt; font-weight: 400; color: #6b7c8c; }
-  .node.hl { background: #e9f1f8; border-color: #2b6cb0; }
-  .arrow { display: flex; align-items: center; color: #2b6cb0; font-size: 11pt; font-weight: 700; }
-  pre.flow {
-    background: #f7f9fb; border: 1px solid #dfe7ef; padding: 9px 11px;
-    font-family: Consolas, "Microsoft YaHei", monospace; font-size: 8.4pt;
-    line-height: 1.85; color: #26405a; margin: 8px 0 14px; white-space: pre-wrap;
-    page-break-inside: avoid;
-  }
-  pre.code {
-    background: #f7f9fb; border: 1px solid #dfe7ef; padding: 8px 11px;
-    font-family: Consolas, monospace; font-size: 8.4pt; line-height: 1.7;
-    color: #243b53; margin: 8px 0 12px; page-break-inside: avoid;
-  }
-  code { font-family: Consolas, monospace; background: #eef2f6; padding: 1px 4px; font-size: 8.8pt; }
-  .lead { font-size: 10.5pt; color: #33475b; background: #f4f8fc; border-left: 3px solid #12324f; padding: 9px 13px; margin-bottom: 14px; }
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <title>工厂安全帽与离岗检测专项方案</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      @page {
+        size: A4;
+        margin: 17mm 15mm 16mm 15mm;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        font-size: 10pt;
+        line-height: 1.72;
+        color: #1f2933;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      p {
+        margin: 6px 0 10px;
+        text-align: justify;
+      }
+      b,
+      strong {
+        color: #0f2d4a;
+      }
+      ul,
+      ol {
+        margin: 6px 0 12px;
+        padding-left: 20px;
+      }
+      li {
+        margin: 3px 0;
+      }
+      .cover {
+        height: 256mm;
+        display: flex;
+        flex-direction: column;
+        page-break-after: always;
+      }
+      .cover .topbar {
+        height: 7mm;
+        background: #12324f;
+      }
+      .cover .accent {
+        height: 2mm;
+        background: #2b6cb0;
+        margin-bottom: 40mm;
+      }
+      .cover .tag {
+        display: inline-block;
+        font-size: 9pt;
+        letter-spacing: 3px;
+        color: #2b6cb0;
+        border: 1px solid #b9cfe6;
+        padding: 3px 10px;
+        margin-bottom: 14mm;
+      }
+      .cover h1 {
+        font-size: 30pt;
+        line-height: 1.35;
+        color: #0f2d4a;
+        margin: 0 0 6mm;
+        letter-spacing: 1px;
+      }
+      .cover h2 {
+        font-size: 12pt;
+        font-weight: 400;
+        color: #4a5f73;
+        margin: 0 0 26mm;
+        line-height: 1.9;
+      }
+      .cover .meta {
+        width: 88mm;
+        border-collapse: collapse;
+        font-size: 9.5pt;
+      }
+      .cover .meta td {
+        padding: 5px 0;
+        border-bottom: 1px solid #e3e9ef;
+      }
+      .cover .meta td:first-child {
+        color: #7b8b9a;
+        width: 26mm;
+      }
+      .cover .spacer {
+        flex: 1;
+      }
+      .cover .foot {
+        font-size: 8.5pt;
+        color: #8a97a4;
+        border-top: 2px solid #12324f;
+        padding-top: 8px;
+      }
+      .chapter {
+        page-break-before: always;
+      }
+      .chapter.first {
+        page-break-before: avoid;
+      }
+      h2.sec {
+        font-size: 17pt;
+        color: #0f2d4a;
+        margin: 0 0 14px;
+        padding: 0 0 8px;
+        border-bottom: 2px solid #12324f;
+        page-break-after: avoid;
+      }
+      h2.sec .num {
+        display: inline-block;
+        background: #12324f;
+        color: #fff;
+        font-size: 11pt;
+        padding: 2px 9px;
+        margin-right: 10px;
+        vertical-align: 3px;
+        border-radius: 2px;
+      }
+      h3 {
+        font-size: 12pt;
+        color: #1a4a7a;
+        margin: 18px 0 8px;
+        padding-left: 9px;
+        border-left: 4px solid #2b6cb0;
+        page-break-after: avoid;
+      }
+      h4 {
+        font-size: 10.5pt;
+        color: #26405a;
+        margin: 14px 0 6px;
+        page-break-after: avoid;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.8pt;
+        margin: 8px 0 14px;
+        line-height: 1.55;
+      }
+      th {
+        background: #e9f1f8;
+        color: #0f2d4a;
+        font-weight: 600;
+        text-align: left;
+        border: 1px solid #c7d8e8;
+        padding: 5px 7px;
+      }
+      td {
+        border: 1px solid #d8e1ea;
+        padding: 5px 7px;
+        vertical-align: top;
+      }
+      tr {
+        page-break-inside: avoid;
+      }
+      tbody tr:nth-child(even) td {
+        background: #fafcfe;
+      }
+      td.k {
+        color: #26405a;
+        font-weight: 600;
+        background: #f4f8fc;
+      }
+      .box {
+        background: #f4f8fc;
+        border-left: 3px solid #2b6cb0;
+        padding: 8px 12px;
+        margin: 10px 0 12px;
+        font-size: 9.5pt;
+        page-break-inside: avoid;
+      }
+      .box.warn {
+        background: #fdf7ef;
+        border-left-color: #c9821f;
+      }
+      .box .lab {
+        font-weight: 700;
+        color: #0f2d4a;
+        margin-right: 6px;
+      }
+      .box.warn .lab {
+        color: #8a5610;
+      }
+      .arch {
+        margin: 10px 0 16px;
+        page-break-inside: avoid;
+      }
+      .arch-row {
+        display: flex;
+        align-items: stretch;
+        gap: 5px;
+        margin-bottom: 6px;
+      }
+      .node {
+        flex: 1;
+        border: 1px solid #b9cfe6;
+        background: #f7fafd;
+        text-align: center;
+        padding: 7px 3px;
+        font-size: 8.6pt;
+        font-weight: 600;
+        color: #12324f;
+        line-height: 1.5;
+      }
+      .node span {
+        display: block;
+        font-size: 7.6pt;
+        font-weight: 400;
+        color: #6b7c8c;
+      }
+      .node.hl {
+        background: #e9f1f8;
+        border-color: #2b6cb0;
+      }
+      .arrow {
+        display: flex;
+        align-items: center;
+        color: #2b6cb0;
+        font-size: 11pt;
+        font-weight: 700;
+      }
+      pre.flow {
+        background: #f7f9fb;
+        border: 1px solid #dfe7ef;
+        padding: 9px 11px;
+        font-family: Consolas, "Microsoft YaHei", monospace;
+        font-size: 8.4pt;
+        line-height: 1.85;
+        color: #26405a;
+        margin: 8px 0 14px;
+        white-space: pre-wrap;
+        page-break-inside: avoid;
+      }
+      pre.code {
+        background: #f7f9fb;
+        border: 1px solid #dfe7ef;
+        padding: 8px 11px;
+        font-family: Consolas, monospace;
+        font-size: 8.4pt;
+        line-height: 1.7;
+        color: #243b53;
+        margin: 8px 0 12px;
+        page-break-inside: avoid;
+      }
+      code {
+        font-family: Consolas, monospace;
+        background: #eef2f6;
+        padding: 1px 4px;
+        font-size: 8.8pt;
+      }
+      .lead {
+        font-size: 10.5pt;
+        color: #33475b;
+        background: #f4f8fc;
+        border-left: 3px solid #12324f;
+        padding: 9px 13px;
+        margin-bottom: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= 封面 ================= -->
+    <section class="cover">
+      <div class="topbar"></div>
+      <div class="accent"></div>
+      <div>
+        <div class="tag">专 项 技 术 方 案</div>
+        <h1>工厂安全帽与离岗检测<br />系统建设方案</h1>
+        <h2>
+          50 亩厂区 · 60 路视频 · 投资 100 万元<br />
+          基于 YOLO11 的算法训练、边缘部署与工程施工
+        </h2>
+      </div>
+      <div class="spacer"></div>
+      <table class="meta">
+        <tr>
+          <td>文档版本</td>
+          <td>V1.0</td>
+        </tr>
+        <tr>
+          <td>编制日期</td>
+          <td>2026 年 11 月</td>
+        </tr>
+        <tr>
+          <td>建设地点</td>
+          <td>单厂区，占地约 50 亩</td>
+        </tr>
+        <tr>
+          <td>建设规模</td>
+          <td>60 个点位（安全帽 44 路 / 离岗 18 路，含 6 路复用）</td>
+        </tr>
+        <tr>
+          <td>工程投资</td>
+          <td>100 万元（含税，含两年质保）</td>
+        </tr>
+        <tr>
+          <td>建设周期</td>
+          <td>13 周</td>
+        </tr>
+        <tr>
+          <td>文档性质</td>
+          <td>技术方案，供立项评审与招标参考</td>
+        </tr>
+      </table>
+      <div class="foot">
+        本方案的设备选型、点位数量、工期与造价基于 50 亩厂区常规条件编制，最终以现场勘察结果与双方确认的合同为准。
+      </div>
+    </section>
 
-<!-- ================= 封面 ================= -->
-<section class="cover">
-  <div class="topbar"></div>
-  <div class="accent"></div>
-  <div>
-    <div class="tag">专 项 技 术 方 案</div>
-    <h1>工厂安全帽与离岗检测<br>系统建设方案</h1>
-    <h2>50 亩厂区 · 60 路视频 · 投资 100 万元<br>
-        基于 YOLO11 的算法训练、边缘部署与工程施工</h2>
-  </div>
-  <div class="spacer"></div>
-  <table class="meta">
-    <tr><td>文档版本</td><td>V1.0</td></tr>
-    <tr><td>编制日期</td><td>2026 年 11 月</td></tr>
-    <tr><td>建设地点</td><td>单厂区，占地约 50 亩</td></tr>
-    <tr><td>建设规模</td><td>60 个点位（安全帽 44 路 / 离岗 18 路，含 6 路复用）</td></tr>
-    <tr><td>工程投资</td><td>100 万元（含税，含两年质保）</td></tr>
-    <tr><td>建设周期</td><td>13 周</td></tr>
-    <tr><td>文档性质</td><td>技术方案，供立项评审与招标参考</td></tr>
-  </table>
-  <div class="foot">
-    本方案的设备选型、点位数量、工期与造价基于 50 亩厂区常规条件编制，最终以现场勘察结果与双方确认的合同为准。
-  </div>
-</section>
+    <!-- ================= 1 ================= -->
+    <section class="chapter first">
+      <h2 class="sec"><span class="num">1</span>项目理解与建设目标</h2>
 
-<!-- ================= 1 ================= -->
-<section class="chapter first">
-  <h2 class="sec"><span class="num">1</span>项目理解与建设目标</h2>
+      <h3>1.1 厂区现状与管理痛点</h3>
+      <p>
+        厂区占地约 50 亩（约 3.3
+        万平方米），包含生产车间、仓储装卸、门禁与辅助动力等功能区域。现有视频监控以录像存储与事后查询为主，尚不具备自动识别能力，现场管理存在两个突出缺口：
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%">管理环节</th>
+            <th style="width: 34%">现状</th>
+            <th>造成的影响</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">安全帽佩戴</td>
+            <td>依靠班组长与安全员现场巡检，覆盖时段有限</td>
+            <td>巡检空档的违规无法发现，事后无记录、难追溯，安全教育缺乏数据支撑</td>
+          </tr>
+          <tr>
+            <td class="k">岗位值守</td>
+            <td>门岗、配电房、消防控制室等岗位缺少客观在岗记录</td>
+            <td>离岗、脱岗无法量化考核，关键岗位一旦无人值守存在安全风险且责任难界定</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        两个缺口的共同点是：<b>都有明确、可量化的判定标准，都发生在已有摄像头的视野内</b>。因此可以在不改变现有管理流程的前提下，用视频智能分析把「靠人盯」变成「系统提醒
+        + 数据留痕」。
+      </p>
 
-  <h3>1.1 厂区现状与管理痛点</h3>
-  <p>厂区占地约 50 亩（约 3.3 万平方米），包含生产车间、仓储装卸、门禁与辅助动力等功能区域。现有视频监控以录像存储与事后查询为主，尚不具备自动识别能力，现场管理存在两个突出缺口：</p>
-  <table>
-    <thead><tr><th style="width:20%">管理环节</th><th style="width:34%">现状</th><th>造成的影响</th></tr></thead>
-    <tbody>
-      <tr><td class="k">安全帽佩戴</td><td>依靠班组长与安全员现场巡检，覆盖时段有限</td><td>巡检空档的违规无法发现，事后无记录、难追溯，安全教育缺乏数据支撑</td></tr>
-      <tr><td class="k">岗位值守</td><td>门岗、配电房、消防控制室等岗位缺少客观在岗记录</td><td>离岗、脱岗无法量化考核，关键岗位一旦无人值守存在安全风险且责任难界定</td></tr>
-    </tbody>
-  </table>
-  <p>两个缺口的共同点是：<b>都有明确、可量化的判定标准，都发生在已有摄像头的视野内</b>。因此可以在不改变现有管理流程的前提下，用视频智能分析把「靠人盯」变成「系统提醒 + 数据留痕」。</p>
+      <h3>1.2 建设必要性</h3>
+      <ul>
+        <li>
+          <b>法规要求：</b
+          >《安全生产法》要求生产经营单位为从业人员提供符合国家标准的劳动防护用品，并监督、教育其正确佩戴使用；安全帽属于最基本的个体防护装备。
+        </li>
+        <li>
+          <b>值守要求：</b>消防控制室等场所要求实行每日 24 小时专人值班，值班记录须真实可查，传统签到方式难以核实。
+        </li>
+        <li>
+          <b>管理要求：</b>安全管理需要「可量化、可追溯、可考核」的数据，人工巡检只能提供抽检结果，无法形成完整证据链。
+        </li>
+        <li><b>成本要求：</b>相比增加安全员编制，视频智能分析是一次性投入、长期运行，边际成本更低。</li>
+      </ul>
 
-  <h3>1.2 建设必要性</h3>
-  <ul>
-    <li><b>法规要求：</b>《安全生产法》要求生产经营单位为从业人员提供符合国家标准的劳动防护用品，并监督、教育其正确佩戴使用；安全帽属于最基本的个体防护装备。</li>
-    <li><b>值守要求：</b>消防控制室等场所要求实行每日 24 小时专人值班，值班记录须真实可查，传统签到方式难以核实。</li>
-    <li><b>管理要求：</b>安全管理需要「可量化、可追溯、可考核」的数据，人工巡检只能提供抽检结果，无法形成完整证据链。</li>
-    <li><b>成本要求：</b>相比增加安全员编制，视频智能分析是一次性投入、长期运行，边际成本更低。</li>
-  </ul>
+      <h3>1.3 建设目标</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 18%">目标</th>
+            <th style="width: 42%">具体内容</th>
+            <th>衡量方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">覆盖到位</td>
+            <td>60 个点位覆盖车间、仓库、装卸区、门岗、配电房等关键区域</td>
+            <td>点位验收表，通道在线率 ≥ 99%</td>
+          </tr>
+          <tr>
+            <td class="k">识别准确</td>
+            <td>安全帽事件召回 ≥ 95%；离岗事件检出率 ≥ 95%</td>
+            <td>现场 7 天真实事件回放统计</td>
+          </tr>
+          <tr>
+            <td class="k">误报可控</td>
+            <td>安全帽 ≤ 3 次/路/天；离岗 ≤ 2 次/岗/班</td>
+            <td>连续 7 天运行统计</td>
+          </tr>
+          <tr>
+            <td class="k">响应及时</td>
+            <td>事件成立到告警到达 ≤ 5 秒</td>
+            <td>端到端计时抽测</td>
+          </tr>
+          <tr>
+            <td class="k">便于管理</td>
+            <td>按区域、班组、岗位生成统计报表，直接用于考核</td>
+            <td>报表可用性确认</td>
+          </tr>
+          <tr>
+            <td class="k">易于维护</td>
+            <td>区域、阈值、离岗时长在平台配置，现场人员可自行调整</td>
+            <td>不改代码、不停服即可生效</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>1.3 建设目标</h3>
-  <table>
-    <thead><tr><th style="width:18%">目标</th><th style="width:42%">具体内容</th><th>衡量方式</th></tr></thead>
-    <tbody>
-      <tr><td class="k">覆盖到位</td><td>60 个点位覆盖车间、仓库、装卸区、门岗、配电房等关键区域</td><td>点位验收表，通道在线率 ≥ 99%</td></tr>
-      <tr><td class="k">识别准确</td><td>安全帽事件召回 ≥ 95%；离岗事件检出率 ≥ 95%</td><td>现场 7 天真实事件回放统计</td></tr>
-      <tr><td class="k">误报可控</td><td>安全帽 ≤ 3 次/路/天；离岗 ≤ 2 次/岗/班</td><td>连续 7 天运行统计</td></tr>
-      <tr><td class="k">响应及时</td><td>事件成立到告警到达 ≤ 5 秒</td><td>端到端计时抽测</td></tr>
-      <tr><td class="k">便于管理</td><td>按区域、班组、岗位生成统计报表，直接用于考核</td><td>报表可用性确认</td></tr>
-      <tr><td class="k">易于维护</td><td>区域、阈值、离岗时长在平台配置，现场人员可自行调整</td><td>不改代码、不停服即可生效</td></tr>
-    </tbody>
-  </table>
+      <h3>1.4 建设原则</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%">原则</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">实用优先</td>
+            <td>只建能落地的功能，指标可测、结果可用，不做演示性功能</td>
+          </tr>
+          <tr>
+            <td class="k">利旧兼容</td>
+            <td>新增点位与原有监控互不干扰，平台支持接入原有通道</td>
+          </tr>
+          <tr>
+            <td class="k">就地处理</td>
+            <td>视频在厂区局域网内闭环，仅事件上送，降低带宽与存储压力</td>
+          </tr>
+          <tr>
+            <td class="k">安全合规</td>
+            <td>不采集人脸等敏感信息，厂区公示，操作留痕</td>
+          </tr>
+          <tr>
+            <td class="k">留有扩展</td>
+            <td>架构与算力预留余量，后续可增加烟火、通道占用等场景</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>1.4 建设原则</h3>
-  <table>
-    <thead><tr><th style="width:20%">原则</th><th>说明</th></tr></thead>
-    <tbody>
-      <tr><td class="k">实用优先</td><td>只建能落地的功能，指标可测、结果可用，不做演示性功能</td></tr>
-      <tr><td class="k">利旧兼容</td><td>新增点位与原有监控互不干扰，平台支持接入原有通道</td></tr>
-      <tr><td class="k">就地处理</td><td>视频在厂区局域网内闭环，仅事件上送，降低带宽与存储压力</td></tr>
-      <tr><td class="k">安全合规</td><td>不采集人脸等敏感信息，厂区公示，操作留痕</td></tr>
-      <tr><td class="k">留有扩展</td><td>架构与算力预留余量，后续可增加烟火、通道占用等场景</td></tr>
-    </tbody>
-  </table>
+      <h3>1.5 编制依据</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 38%">标准 / 规范</th>
+            <th>用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">GB 50348 安全防范工程技术标准</td>
+            <td>系统设计与工程验收总体要求</td>
+          </tr>
+          <tr>
+            <td class="k">GB 50395 视频安防监控系统工程设计规范</td>
+            <td>摄像机布点、图像质量、传输与存储</td>
+          </tr>
+          <tr>
+            <td class="k">GB/T 28181 公共安全视频监控联网系统技术要求</td>
+            <td>设备接入与平台联网协议</td>
+          </tr>
+          <tr>
+            <td class="k">GB 50057 建筑物防雷设计规范</td>
+            <td>室外立杆、设备防雷与接地</td>
+          </tr>
+          <tr>
+            <td class="k">GB 2811 头部防护 安全帽</td>
+            <td>安全帽产品性能与佩戴要求</td>
+          </tr>
+          <tr>
+            <td class="k">GB 39800.1 个体防护装备配备规范</td>
+            <td>用人单位防护装备配备与管理要求</td>
+          </tr>
+          <tr>
+            <td class="k">GB 25506 消防控制室通用技术要求</td>
+            <td>消防控制室值班制度与人员要求</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-  <h3>1.5 编制依据</h3>
-  <table>
-    <thead><tr><th style="width:38%">标准 / 规范</th><th>用途</th></tr></thead>
-    <tbody>
-      <tr><td class="k">GB 50348 安全防范工程技术标准</td><td>系统设计与工程验收总体要求</td></tr>
-      <tr><td class="k">GB 50395 视频安防监控系统工程设计规范</td><td>摄像机布点、图像质量、传输与存储</td></tr>
-      <tr><td class="k">GB/T 28181 公共安全视频监控联网系统技术要求</td><td>设备接入与平台联网协议</td></tr>
-      <tr><td class="k">GB 50057 建筑物防雷设计规范</td><td>室外立杆、设备防雷与接地</td></tr>
-      <tr><td class="k">GB 2811 头部防护 安全帽</td><td>安全帽产品性能与佩戴要求</td></tr>
-      <tr><td class="k">GB 39800.1 个体防护装备配备规范</td><td>用人单位防护装备配备与管理要求</td></tr>
-      <tr><td class="k">GB 25506 消防控制室通用技术要求</td><td>消防控制室值班制度与人员要求</td></tr>
-    </tbody>
-  </table>
-</section>
+    <!-- ================= 2 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">2</span>需求分析与判定规则</h2>
 
-<!-- ================= 2 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">2</span>需求分析与判定规则</h2>
+      <div class="lead">
+        智能分析类系统能否用好，取决于「什么算、什么不算」是否写得清楚。本章把两个场景的判定规则逐条定死，作为数据标注、算法开发和最终验收的共同依据。
+      </div>
 
-  <div class="lead">
-    智能分析类系统能否用好，取决于「什么算、什么不算」是否写得清楚。本章把两个场景的判定规则逐条定死，作为数据标注、算法开发和最终验收的共同依据。
-  </div>
+      <h3>2.1 场景一：安全帽佩戴检测</h3>
+      <p><b>判定定义：</b>人员进入指定的作业区域，头部未佩戴安全帽，且该状态持续不少于 3 秒，判定为一起违规事件。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%">现场情形</th>
+            <th style="width: 14%">判定结果</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">进入作业区，头顶无帽</td>
+            <td>违规</td>
+            <td>持续 3 秒后告警，输出抓拍图与前后 15 秒视频</td>
+          </tr>
+          <tr>
+            <td class="k">手持安全帽行走</td>
+            <td>不违规</td>
+            <td>以头顶是否佩戴为准，不看手部</td>
+          </tr>
+          <tr>
+            <td class="k">在非作业区（办公区、道路）</td>
+            <td>不判定</td>
+            <td>区域外不启用该规则</td>
+          </tr>
+          <tr>
+            <td class="k">背对镜头，仅见后脑</td>
+            <td>正常判定</td>
+            <td>帽子覆盖头顶即可识别</td>
+          </tr>
+          <tr>
+            <td class="k">目标过远，头部高度不足 40 像素</td>
+            <td>不判定</td>
+            <td>尺寸不足直接丢弃，避免误报</td>
+          </tr>
+          <tr>
+            <td class="k">两人重叠、头部被遮挡</td>
+            <td>不判定</td>
+            <td>无法确认时不报警</td>
+          </tr>
+          <tr>
+            <td class="k">夜间红外无彩色画面</td>
+            <td>降级判定</td>
+            <td>颜色信息失效，按轮廓判断，准确率下降，建议补光</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>2.1 场景一：安全帽佩戴检测</h3>
-  <p><b>判定定义：</b>人员进入指定的作业区域，头部未佩戴安全帽，且该状态持续不少于 3 秒，判定为一起违规事件。</p>
-  <table>
-    <thead><tr><th style="width:26%">现场情形</th><th style="width:14%">判定结果</th><th>说明</th></tr></thead>
-    <tbody>
-      <tr><td class="k">进入作业区，头顶无帽</td><td>违规</td><td>持续 3 秒后告警，输出抓拍图与前后 15 秒视频</td></tr>
-      <tr><td class="k">手持安全帽行走</td><td>不违规</td><td>以头顶是否佩戴为准，不看手部</td></tr>
-      <tr><td class="k">在非作业区（办公区、道路）</td><td>不判定</td><td>区域外不启用该规则</td></tr>
-      <tr><td class="k">背对镜头，仅见后脑</td><td>正常判定</td><td>帽子覆盖头顶即可识别</td></tr>
-      <tr><td class="k">目标过远，头部高度不足 40 像素</td><td>不判定</td><td>尺寸不足直接丢弃，避免误报</td></tr>
-      <tr><td class="k">两人重叠、头部被遮挡</td><td>不判定</td><td>无法确认时不报警</td></tr>
-      <tr><td class="k">夜间红外无彩色画面</td><td>降级判定</td><td>颜色信息失效，按轮廓判断，准确率下降，建议补光</td></tr>
-    </tbody>
-  </table>
+      <h3>2.2 场景二：岗位离岗检测</h3>
+      <p>
+        <b>判定定义：</b
+        >岗位区域内连续无人超过设定时长，判定为一起离岗事件。不同岗位的合理离岗时长差异较大，须按岗配置：
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%">岗位类型</th>
+            <th style="width: 16%">离岗阈值</th>
+            <th>设定依据</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">消防控制室</td>
+            <td>2 分钟</td>
+            <td>法规要求专人值守，阈值从严</td>
+          </tr>
+          <tr>
+            <td class="k">门卫岗 / 车辆登记岗</td>
+            <td>3 分钟</td>
+            <td>允许短暂离开处理事务</td>
+          </tr>
+          <tr>
+            <td class="k">配电房 / 泵房值守</td>
+            <td>5 分钟</td>
+            <td>需定时巡检，长时间无人即可疑</td>
+          </tr>
+          <tr>
+            <td class="k">装卸平台管理岗</td>
+            <td>10 分钟</td>
+            <td>存在现场走动，阈值放宽</td>
+          </tr>
+          <tr>
+            <td class="k">夜间值班室</td>
+            <td>15 分钟</td>
+            <td>夜间活动范围较大，阈值最宽</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <b>补充规则：</b>换班时前后两人交替不应触发离岗。新旧目标检测框重叠超过 1
+        秒即视为持续在岗，计时不清零；人员返回岗位后计时复位，可重新开始判断。
+      </p>
 
-  <h3>2.2 场景二：岗位离岗检测</h3>
-  <p><b>判定定义：</b>岗位区域内连续无人超过设定时长，判定为一起离岗事件。不同岗位的合理离岗时长差异较大，须按岗配置：</p>
-  <table>
-    <thead><tr><th style="width:30%">岗位类型</th><th style="width:16%">离岗阈值</th><th>设定依据</th></tr></thead>
-    <tbody>
-      <tr><td class="k">消防控制室</td><td>2 分钟</td><td>法规要求专人值守，阈值从严</td></tr>
-      <tr><td class="k">门卫岗 / 车辆登记岗</td><td>3 分钟</td><td>允许短暂离开处理事务</td></tr>
-      <tr><td class="k">配电房 / 泵房值守</td><td>5 分钟</td><td>需定时巡检，长时间无人即可疑</td></tr>
-      <tr><td class="k">装卸平台管理岗</td><td>10 分钟</td><td>存在现场走动，阈值放宽</td></tr>
-      <tr><td class="k">夜间值班室</td><td>15 分钟</td><td>夜间活动范围较大，阈值最宽</td></tr>
-    </tbody>
-  </table>
-  <p><b>补充规则：</b>换班时前后两人交替不应触发离岗。新旧目标检测框重叠超过 1 秒即视为持续在岗，计时不清零；人员返回岗位后计时复位，可重新开始判断。</p>
+      <h3>2.3 场景边界与不适用情形</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%">情形</th>
+            <th>处理方式与原因</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">夜间无补光、画面全黑</td>
+            <td>不承诺准确率，须先完成补光改造或更换机型</td>
+          </tr>
+          <tr>
+            <td class="k">镜头被遮挡、脏污</td>
+            <td>系统判定为「视频异常」并告警，不计入业务事件</td>
+          </tr>
+          <tr>
+            <td class="k">画面中人员长期静止不动</td>
+            <td>按正常人员在岗处理（如午休、值守），如需识别睡岗须另行增加功能</td>
+          </tr>
+          <tr>
+            <td class="k">岗位区域频繁变化</td>
+            <td>由甲方在平台自行调整 ROI，无需返厂修改</td>
+          </tr>
+          <tr>
+            <td class="k">人员身份识别、考勤</td>
+            <td>不在本期范围，涉及敏感个人信息，需单独评估与授权</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>2.3 场景边界与不适用情形</h3>
-  <table>
-    <thead><tr><th style="width:26%">情形</th><th>处理方式与原因</th></tr></thead>
-    <tbody>
-      <tr><td class="k">夜间无补光、画面全黑</td><td>不承诺准确率，须先完成补光改造或更换机型</td></tr>
-      <tr><td class="k">镜头被遮挡、脏污</td><td>系统判定为「视频异常」并告警，不计入业务事件</td></tr>
-      <tr><td class="k">画面中人员长期静止不动</td><td>按正常人员在岗处理（如午休、值守），如需识别睡岗须另行增加功能</td></tr>
-      <tr><td class="k">岗位区域频繁变化</td><td>由甲方在平台自行调整 ROI，无需返厂修改</td></tr>
-      <tr><td class="k">人员身份识别、考勤</td><td>不在本期范围，涉及敏感个人信息，需单独评估与授权</td></tr>
-    </tbody>
-  </table>
+      <h3>2.4 量化验收指标</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">指标</th>
+            <th style="width: 26%">目标值</th>
+            <th>统计口径</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">安全帽召回率</td>
+            <td>≥ 95%</td>
+            <td>现场 7 天，人工回放核对全部真实违规</td>
+          </tr>
+          <tr>
+            <td class="k">安全帽误报率</td>
+            <td>≤ 3 次/路/天</td>
+            <td>排除环境干扰后的有效告警</td>
+          </tr>
+          <tr>
+            <td class="k">离岗检出率</td>
+            <td>≥ 95%（超过阈值 10 秒以上）</td>
+            <td>按岗位逐一核对</td>
+          </tr>
+          <tr>
+            <td class="k">离岗误报率</td>
+            <td>≤ 2 次/岗/班</td>
+            <td>换班衔接、临时遮挡不计入</td>
+          </tr>
+          <tr>
+            <td class="k">告警延迟</td>
+            <td>≤ 5 秒</td>
+            <td>事件成立到终端弹出</td>
+          </tr>
+          <tr>
+            <td class="k">通道在线率</td>
+            <td>≥ 99%</td>
+            <td>7×24 统计</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>2.4 量化验收指标</h3>
-  <table>
-    <thead><tr><th style="width:24%">指标</th><th style="width:26%">目标值</th><th>统计口径</th></tr></thead>
-    <tbody>
-      <tr><td class="k">安全帽召回率</td><td>≥ 95%</td><td>现场 7 天，人工回放核对全部真实违规</td></tr>
-      <tr><td class="k">安全帽误报率</td><td>≤ 3 次/路/天</td><td>排除环境干扰后的有效告警</td></tr>
-      <tr><td class="k">离岗检出率</td><td>≥ 95%（超过阈值 10 秒以上）</td><td>按岗位逐一核对</td></tr>
-      <tr><td class="k">离岗误报率</td><td>≤ 2 次/岗/班</td><td>换班衔接、临时遮挡不计入</td></tr>
-      <tr><td class="k">告警延迟</td><td>≤ 5 秒</td><td>事件成立到终端弹出</td></tr>
-      <tr><td class="k">通道在线率</td><td>≥ 99%</td><td>7×24 统计</td></tr>
-    </tbody>
-  </table>
+      <h3>2.5 规则调整与变更控制</h3>
+      <p>区域、阈值与离岗时长在上线后必然需要调整。为保证调整可控、责任清晰，约定如下：</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%">调整类型</th>
+            <th style="width: 22%">操作方</th>
+            <th>是否需要评估</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">区域范围、置信度阈值、离岗时长</td>
+            <td>甲方系统管理员</td>
+            <td>不需要，平台即时生效，系统自动记录变更人与变更前后值</td>
+          </tr>
+          <tr>
+            <td class="k">新增或迁移点位</td>
+            <td>双方共同确认</td>
+            <td>需要，可能涉及补采样与重新标定</td>
+          </tr>
+          <tr>
+            <td class="k">判定口径变化（如「什么算违规」）</td>
+            <td>乙方</td>
+            <td>需要，须补充标注并重新训练，避免规则与模型不一致</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        每次规则调整后观察 3
+        天，对比调整前后的误报率与漏报情况；若指标下降，回退至上一版本配置。所有配置变更留存记录，便于追溯。
+      </p>
+    </section>
 
-  <h3>2.5 规则调整与变更控制</h3>
-  <p>区域、阈值与离岗时长在上线后必然需要调整。为保证调整可控、责任清晰，约定如下：</p>
-  <table>
-    <thead><tr><th style="width:30%">调整类型</th><th style="width:22%">操作方</th><th>是否需要评估</th></tr></thead>
-    <tbody>
-      <tr><td class="k">区域范围、置信度阈值、离岗时长</td><td>甲方系统管理员</td><td>不需要，平台即时生效，系统自动记录变更人与变更前后值</td></tr>
-      <tr><td class="k">新增或迁移点位</td><td>双方共同确认</td><td>需要，可能涉及补采样与重新标定</td></tr>
-      <tr><td class="k">判定口径变化（如「什么算违规」）</td><td>乙方</td><td>需要，须补充标注并重新训练，避免规则与模型不一致</td></tr>
-    </tbody>
-  </table>
-  <p>每次规则调整后观察 3 天，对比调整前后的误报率与漏报情况；若指标下降，回退至上一版本配置。所有配置变更留存记录，便于追溯。</p>
-</section>
+    <!-- ================= 3 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">3</span>总体设计</h2>
 
-<!-- ================= 3 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">3</span>总体设计</h2>
+      <h3>3.1 设计思路</h3>
+      <p>
+        系统由五段组成，每段只承担一件事，通过标准化的数据接口衔接：<b>摄像机接入解决「拿得到」，边缘推理解决「看得见」，规则引擎解决「判得准」，告警平台解决「送得到、查得回」，工程施工解决「在真实厂房里成立」</b>。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 18%">环节</th>
+            <th style="width: 24%">输入</th>
+            <th style="width: 28%">处理</th>
+            <th>输出</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">摄像机接入</td>
+            <td>RTSP / GB/T 28181 视频流</td>
+            <td>拉流、硬解码、抽帧、断线重连</td>
+            <td>带点位编号与时间戳的帧</td>
+          </tr>
+          <tr>
+            <td class="k">边缘推理</td>
+            <td>单帧画面</td>
+            <td>YOLO 检测、非极大值抑制、多目标跟踪</td>
+            <td>目标框 + 类别 + 置信度 + track_id</td>
+          </tr>
+          <tr>
+            <td class="k">规则引擎</td>
+            <td>目标框 + ID + 时间</td>
+            <td>区域判断、佩戴关联、无人计时、去重</td>
+            <td>业务事件</td>
+          </tr>
+          <tr>
+            <td class="k">告警平台</td>
+            <td>事件</td>
+            <td>入库、分级、推送、复核、报表</td>
+            <td>终端告警与可追溯记录</td>
+          </tr>
+          <tr>
+            <td class="k">工程施工</td>
+            <td>物理现场</td>
+            <td>点位、网络、供电、标定、试运行</td>
+            <td>可用的画面与可用的规则</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>3.1 设计思路</h3>
-  <p>系统由五段组成，每段只承担一件事，通过标准化的数据接口衔接：<b>摄像机接入解决「拿得到」，边缘推理解决「看得见」，规则引擎解决「判得准」，告警平台解决「送得到、查得回」，工程施工解决「在真实厂房里成立」</b>。</p>
-  <table>
-    <thead><tr><th style="width:18%">环节</th><th style="width:24%">输入</th><th style="width:28%">处理</th><th>输出</th></tr></thead>
-    <tbody>
-      <tr><td class="k">摄像机接入</td><td>RTSP / GB/T 28181 视频流</td><td>拉流、硬解码、抽帧、断线重连</td><td>带点位编号与时间戳的帧</td></tr>
-      <tr><td class="k">边缘推理</td><td>单帧画面</td><td>YOLO 检测、非极大值抑制、多目标跟踪</td><td>目标框 + 类别 + 置信度 + track_id</td></tr>
-      <tr><td class="k">规则引擎</td><td>目标框 + ID + 时间</td><td>区域判断、佩戴关联、无人计时、去重</td><td>业务事件</td></tr>
-      <tr><td class="k">告警平台</td><td>事件</td><td>入库、分级、推送、复核、报表</td><td>终端告警与可追溯记录</td></tr>
-      <tr><td class="k">工程施工</td><td>物理现场</td><td>点位、网络、供电、标定、试运行</td><td>可用的画面与可用的规则</td></tr>
-    </tbody>
-  </table>
+      <h3>3.2 系统架构</h3>
+      <div class="arch">
+        <div class="arch-row">
+          <div class="node">摄像机层<span>60 路 400 万枪机 / 球机</span></div>
+          <div class="arrow">→</div>
+          <div class="node">接入层<span>PoE 接入 / 万兆汇聚</span></div>
+          <div class="arrow">→</div>
+          <div class="node hl">边缘推理层<span>4 台 AI 盒子</span></div>
+          <div class="arrow">→</div>
+          <div class="node">规则引擎<span>区域 / 计时 / 佩戴关联</span></div>
+        </div>
+        <div class="arch-row">
+          <div class="node hl">管理平台<span>事件库 / 录像索引 / 报表</span></div>
+          <div class="arrow">←</div>
+          <div class="node">告警通道<span>客户端 / 企业微信 / 声光</span></div>
+          <div class="arrow">←</div>
+          <div class="node">应用终端<span>PC / 大屏 / 移动端</span></div>
+          <div class="arrow">←</div>
+          <div class="node">存储<span>RAID6 / 30 天录像</span></div>
+        </div>
+      </div>
 
-  <h3>3.2 系统架构</h3>
-  <div class="arch">
-    <div class="arch-row">
-      <div class="node">摄像机层<span>60 路 400 万枪机 / 球机</span></div>
-      <div class="arrow">→</div>
-      <div class="node">接入层<span>PoE 接入 / 万兆汇聚</span></div>
-      <div class="arrow">→</div>
-      <div class="node hl">边缘推理层<span>4 台 AI 盒子</span></div>
-      <div class="arrow">→</div>
-      <div class="node">规则引擎<span>区域 / 计时 / 佩戴关联</span></div>
-    </div>
-    <div class="arch-row">
-      <div class="node hl">管理平台<span>事件库 / 录像索引 / 报表</span></div>
-      <div class="arrow">←</div>
-      <div class="node">告警通道<span>客户端 / 企业微信 / 声光</span></div>
-      <div class="arrow">←</div>
-      <div class="node">应用终端<span>PC / 大屏 / 移动端</span></div>
-      <div class="arrow">←</div>
-      <div class="node">存储<span>RAID6 / 30 天录像</span></div>
-    </div>
-  </div>
-
-  <h3>3.3 数据流</h3>
-  <pre class="flow">摄像机 RTSP 推流
+      <h3>3.3 数据流</h3>
+      <pre class="flow">
+摄像机 RTSP 推流
    ↓
 接入交换机（PoE 供电 + 千兆数据）
    ↓
@@ -305,71 +782,204 @@
    ↓
 值班终端 / 企业微信 / 现场声光</pre>
 
-  <h3>3.4 设计原则</h3>
-  <table>
-    <thead><tr><th style="width:20%">原则</th><th style="width:42%">做法</th><th>原因</th></tr></thead>
-    <tbody>
-      <tr><td class="k">视频不出厂</td><td>画面在厂区局域网内闭环，仅事件短视频上送管理平台</td><td>60 路全量上行将大幅增加带宽与存储投入</td></tr>
-      <tr><td class="k">按需抽帧</td><td>每路 2 fps 送模型，检出人员后该路临时升至 10 fps，持续 10 秒</td><td>安防事件是秒级尺度，满帧推理浪费约 12 倍算力</td></tr>
-      <tr><td class="k">边缘自治</td><td>断网时继续推理与本地告警，事件缓存 7 天，恢复后补传</td><td>厂区网络抖动属常态，不能因断网丢事件</td></tr>
-      <tr><td class="k">时间统一</td><td>摄像机、边缘盒、服务器统一由同一 NTP 服务器授时</td><td>离岗计时、录像回查、跨点位取证均依赖时间一致</td></tr>
-      <tr><td class="k">规则可配</td><td>区域、阈值、离岗时长在平台配置，下发边缘即时生效</td><td>岗位与区域会调整，硬编码意味着每次都要发版</td></tr>
-    </tbody>
-  </table>
+      <h3>3.4 设计原则</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%">原则</th>
+            <th style="width: 42%">做法</th>
+            <th>原因</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">视频不出厂</td>
+            <td>画面在厂区局域网内闭环，仅事件短视频上送管理平台</td>
+            <td>60 路全量上行将大幅增加带宽与存储投入</td>
+          </tr>
+          <tr>
+            <td class="k">按需抽帧</td>
+            <td>每路 2 fps 送模型，检出人员后该路临时升至 10 fps，持续 10 秒</td>
+            <td>安防事件是秒级尺度，满帧推理浪费约 12 倍算力</td>
+          </tr>
+          <tr>
+            <td class="k">边缘自治</td>
+            <td>断网时继续推理与本地告警，事件缓存 7 天，恢复后补传</td>
+            <td>厂区网络抖动属常态，不能因断网丢事件</td>
+          </tr>
+          <tr>
+            <td class="k">时间统一</td>
+            <td>摄像机、边缘盒、服务器统一由同一 NTP 服务器授时</td>
+            <td>离岗计时、录像回查、跨点位取证均依赖时间一致</td>
+          </tr>
+          <tr>
+            <td class="k">规则可配</td>
+            <td>区域、阈值、离岗时长在平台配置，下发边缘即时生效</td>
+            <td>岗位与区域会调整，硬编码意味着每次都要发版</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>3.5 扩展能力</h3>
-  <p>本期按两个场景建设，架构上已为后续扩展预留条件：</p>
-  <ul>
-    <li><b>算力余量：</b>4 台边缘盒子按 60 路配置，实际负载约 80%，可再承接 10~12 路新增规则。</li>
-    <li><b>平台扩展：</b>新增场景只需增加规则与模型，不改变系统架构与点位。</li>
-    <li><b>点位扩展：</b>道路与预留区域已布线，后续加装摄像机可直接接入。</li>
-  </ul>
-</section>
+      <h3>3.5 扩展能力</h3>
+      <p>本期按两个场景建设，架构上已为后续扩展预留条件：</p>
+      <ul>
+        <li><b>算力余量：</b>4 台边缘盒子按 60 路配置，实际负载约 80%，可再承接 10~12 路新增规则。</li>
+        <li><b>平台扩展：</b>新增场景只需增加规则与模型，不改变系统架构与点位。</li>
+        <li><b>点位扩展：</b>道路与预留区域已布线，后续加装摄像机可直接接入。</li>
+      </ul>
+    </section>
 
-<!-- ================= 4 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">4</span>前端点位设计</h2>
+    <!-- ================= 4 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">4</span>前端点位设计</h2>
 
-  <h3>4.1 布点原则</h3>
-  <ul>
-    <li><b>按判定需求布点，不按视野布点。</b>先算目标像素够不够，再定位置，最后选镜头。</li>
-    <li><b>作业区看人、岗位看位。</b>安全帽点位对准作业面，离岗点位对准岗位座椅与操作台。</li>
-    <li><b>避免逆光与遮挡。</b>镜头不正对门窗、路灯、行车轨道，必要时调整高度与角度。</li>
-    <li><b>一机多用。</b>同一画面能同时满足两类规则时，只布一个点位，减少重复投资。</li>
-  </ul>
+      <h3>4.1 布点原则</h3>
+      <ul>
+        <li><b>按判定需求布点，不按视野布点。</b>先算目标像素够不够，再定位置，最后选镜头。</li>
+        <li><b>作业区看人、岗位看位。</b>安全帽点位对准作业面，离岗点位对准岗位座椅与操作台。</li>
+        <li><b>避免逆光与遮挡。</b>镜头不正对门窗、路灯、行车轨道，必要时调整高度与角度。</li>
+        <li><b>一机多用。</b>同一画面能同时满足两类规则时，只布一个点位，减少重复投资。</li>
+      </ul>
 
-  <h3>4.2 点位分布</h3>
-  <table>
-    <thead><tr><th style="width:26%">区域</th><th style="width:11%">点位数</th><th style="width:11%">安全帽</th><th style="width:10%">离岗</th><th>布点说明</th></tr></thead>
-    <tbody>
-      <tr><td class="k">1# 生产车间</td><td>14</td><td>14</td><td>—</td><td>工位区、设备操作区、车间主通道</td></tr>
-      <tr><td class="k">2# 生产车间</td><td>12</td><td>12</td><td>—</td><td>同上</td></tr>
-      <tr><td class="k">原料 / 成品仓库</td><td>8</td><td>8</td><td>—</td><td>库区通道、叉车作业区</td></tr>
-      <tr><td class="k">装卸平台</td><td>6</td><td>6</td><td>6</td><td>两类复用：作业面看安全帽，平台岗看离岗</td></tr>
-      <tr><td class="k">室外作业 / 检修区</td><td>4</td><td>4</td><td>—</td><td>露天检修、管道与设备维护</td></tr>
-      <tr><td class="k">门岗 / 道闸</td><td>5</td><td>—</td><td>5</td><td>门卫岗、车辆登记岗</td></tr>
-      <tr><td class="k">配电房 / 泵房 / 消防控制室</td><td>5</td><td>—</td><td>5</td><td>值守岗，严格离岗判定</td></tr>
-      <tr><td class="k">办公楼值班室 / 食堂</td><td>2</td><td>—</td><td>2</td><td>夜间值班岗</td></tr>
-      <tr><td class="k">厂区道路 / 预留</td><td>4</td><td>—</td><td>—</td><td>主干道覆盖，预留扩展</td></tr>
-      <tr><td class="k">合计</td><td><b>60</b></td><td><b>44</b></td><td><b>18</b></td><td>含 6 路复用</td></tr>
-    </tbody>
-  </table>
+      <h3>4.2 点位分布</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%">区域</th>
+            <th style="width: 11%">点位数</th>
+            <th style="width: 11%">安全帽</th>
+            <th style="width: 10%">离岗</th>
+            <th>布点说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">1# 生产车间</td>
+            <td>14</td>
+            <td>14</td>
+            <td>—</td>
+            <td>工位区、设备操作区、车间主通道</td>
+          </tr>
+          <tr>
+            <td class="k">2# 生产车间</td>
+            <td>12</td>
+            <td>12</td>
+            <td>—</td>
+            <td>同上</td>
+          </tr>
+          <tr>
+            <td class="k">原料 / 成品仓库</td>
+            <td>8</td>
+            <td>8</td>
+            <td>—</td>
+            <td>库区通道、叉车作业区</td>
+          </tr>
+          <tr>
+            <td class="k">装卸平台</td>
+            <td>6</td>
+            <td>6</td>
+            <td>6</td>
+            <td>两类复用：作业面看安全帽，平台岗看离岗</td>
+          </tr>
+          <tr>
+            <td class="k">室外作业 / 检修区</td>
+            <td>4</td>
+            <td>4</td>
+            <td>—</td>
+            <td>露天检修、管道与设备维护</td>
+          </tr>
+          <tr>
+            <td class="k">门岗 / 道闸</td>
+            <td>5</td>
+            <td>—</td>
+            <td>5</td>
+            <td>门卫岗、车辆登记岗</td>
+          </tr>
+          <tr>
+            <td class="k">配电房 / 泵房 / 消防控制室</td>
+            <td>5</td>
+            <td>—</td>
+            <td>5</td>
+            <td>值守岗，严格离岗判定</td>
+          </tr>
+          <tr>
+            <td class="k">办公楼值班室 / 食堂</td>
+            <td>2</td>
+            <td>—</td>
+            <td>2</td>
+            <td>夜间值班岗</td>
+          </tr>
+          <tr>
+            <td class="k">厂区道路 / 预留</td>
+            <td>4</td>
+            <td>—</td>
+            <td>—</td>
+            <td>主干道覆盖，预留扩展</td>
+          </tr>
+          <tr>
+            <td class="k">合计</td>
+            <td><b>60</b></td>
+            <td><b>44</b></td>
+            <td><b>18</b></td>
+            <td>含 6 路复用</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>4.3 典型点位设计</h3>
-  <table>
-    <thead><tr><th style="width:16%">场景</th><th style="width:14%">安装高度</th><th style="width:12%">镜头</th><th style="width:16%">有效距离</th><th>设计要点</th></tr></thead>
-    <tbody>
-      <tr><td class="k">车间作业区</td><td>3.5~4m，俯角 30°</td><td>6mm</td><td>约 10m</td><td>对准工位，避免行车与设备遮挡；每 15~20m 一台</td></tr>
-      <tr><td class="k">仓库通道</td><td>3.5~4m，俯角 30°</td><td>6mm</td><td>约 10m</td><td>避开货架背面，保证通道整体可见</td></tr>
-      <tr><td class="k">装卸平台</td><td>5~6m，俯角 25°</td><td>8mm</td><td>约 12m</td><td>覆盖车厢与平台面，避免车辆遮挡</td></tr>
-      <tr><td class="k">室外作业区</td><td>5~6m，俯角 25°</td><td>8mm</td><td>约 12m</td><td>加装防雷与防水，逆光方向调整机位</td></tr>
-      <tr><td class="k">门岗 / 配电房</td><td>2.8~3.2m，俯角 20°</td><td>4mm</td><td>约 8m</td><td>对准座椅与操作台，ROI 只框必须在的位置</td></tr>
-    </tbody>
-  </table>
+      <h3>4.3 典型点位设计</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 16%">场景</th>
+            <th style="width: 14%">安装高度</th>
+            <th style="width: 12%">镜头</th>
+            <th style="width: 16%">有效距离</th>
+            <th>设计要点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">车间作业区</td>
+            <td>3.5~4m，俯角 30°</td>
+            <td>6mm</td>
+            <td>约 10m</td>
+            <td>对准工位，避免行车与设备遮挡；每 15~20m 一台</td>
+          </tr>
+          <tr>
+            <td class="k">仓库通道</td>
+            <td>3.5~4m，俯角 30°</td>
+            <td>6mm</td>
+            <td>约 10m</td>
+            <td>避开货架背面，保证通道整体可见</td>
+          </tr>
+          <tr>
+            <td class="k">装卸平台</td>
+            <td>5~6m，俯角 25°</td>
+            <td>8mm</td>
+            <td>约 12m</td>
+            <td>覆盖车厢与平台面，避免车辆遮挡</td>
+          </tr>
+          <tr>
+            <td class="k">室外作业区</td>
+            <td>5~6m，俯角 25°</td>
+            <td>8mm</td>
+            <td>约 12m</td>
+            <td>加装防雷与防水，逆光方向调整机位</td>
+          </tr>
+          <tr>
+            <td class="k">门岗 / 配电房</td>
+            <td>2.8~3.2m，俯角 20°</td>
+            <td>4mm</td>
+            <td>约 8m</td>
+            <td>对准座椅与操作台，ROI 只框必须在的位置</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>4.4 像素核算</h3>
-  <p>判定安全帽的前提是「头部在画面中足够大」。按 400 万像素（像元 2.9 μm）计算：</p>
-  <pre class="flow">头部像素高 = 焦距(mm) × 头部实际高(0.25m) × 1000 ÷ (距离(m) × 2.9)
+      <h3>4.4 像素核算</h3>
+      <p>判定安全帽的前提是「头部在画面中足够大」。按 400 万像素（像元 2.9 μm）计算：</p>
+      <pre class="flow">
+头部像素高 = 焦距(mm) × 头部实际高(0.25m) × 1000 ÷ (距离(m) × 2.9)
 
 6mm 镜头：
     15m  ≈ 34 像素   → 不足，无法判定
@@ -379,57 +989,145 @@
 8mm 镜头：
     12m  ≈ 57 像素   → 稳定
     15m  ≈ 46 像素   → 基本可用</pre>
-  <p>由此确定：车间 6mm 镜头有效判定距离约 10m，装卸区与室外采用 8mm 镜头，有效距离约 12m。布点间距按此倒推，不以「画面能拍到」为标准。</p>
+      <p>
+        由此确定：车间 6mm 镜头有效判定距离约 10m，装卸区与室外采用 8mm 镜头，有效距离约
+        12m。布点间距按此倒推，不以「画面能拍到」为标准。
+      </p>
 
-  <h3>4.5 摄像机技术要求</h3>
-  <table>
-    <thead><tr><th style="width:16%">参数</th><th style="width:28%">要求</th><th>说明</th></tr></thead>
-    <tbody>
-      <tr><td class="k">分辨率</td><td>400 万（2560×1440）</td><td>200 万在 25m 外头部不足 40 像素</td></tr>
-      <tr><td class="k">低照度</td><td>彩色 0.005 lux 及以下</td><td>夜班车间与室外作业区必需</td></tr>
-      <tr><td class="k">宽动态</td><td>≥ 120 dB</td><td>车间门口、装卸区逆光场景</td></tr>
-      <tr><td class="k">补光</td><td>暖光 / 白光 30m</td><td>红外画面无色彩，安全帽颜色识别失效</td></tr>
-      <tr><td class="k">编码</td><td>H.265 + 智能编码</td><td>带宽节省约 40%</td></tr>
-      <tr><td class="k">协议</td><td>ONVIF、GB/T 28181</td><td>保证平台兼容与后续联网</td></tr>
-      <tr><td class="k">供电 / 防护</td><td>PoE 802.3at / IP67</td><td>减少强电施工，适应室外粉尘环境</td></tr>
-      <tr><td class="k">防雷</td><td>6kV 及以上</td><td>立杆点位必须配置</td></tr>
-    </tbody>
-  </table>
-</section>
+      <h3>4.5 摄像机技术要求</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 16%">参数</th>
+            <th style="width: 28%">要求</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">分辨率</td>
+            <td>400 万（2560×1440）</td>
+            <td>200 万在 25m 外头部不足 40 像素</td>
+          </tr>
+          <tr>
+            <td class="k">低照度</td>
+            <td>彩色 0.005 lux 及以下</td>
+            <td>夜班车间与室外作业区必需</td>
+          </tr>
+          <tr>
+            <td class="k">宽动态</td>
+            <td>≥ 120 dB</td>
+            <td>车间门口、装卸区逆光场景</td>
+          </tr>
+          <tr>
+            <td class="k">补光</td>
+            <td>暖光 / 白光 30m</td>
+            <td>红外画面无色彩，安全帽颜色识别失效</td>
+          </tr>
+          <tr>
+            <td class="k">编码</td>
+            <td>H.265 + 智能编码</td>
+            <td>带宽节省约 40%</td>
+          </tr>
+          <tr>
+            <td class="k">协议</td>
+            <td>ONVIF、GB/T 28181</td>
+            <td>保证平台兼容与后续联网</td>
+          </tr>
+          <tr>
+            <td class="k">供电 / 防护</td>
+            <td>PoE 802.3at / IP67</td>
+            <td>减少强电施工，适应室外粉尘环境</td>
+          </tr>
+          <tr>
+            <td class="k">防雷</td>
+            <td>6kV 及以上</td>
+            <td>立杆点位必须配置</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-<!-- ================= 5 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">5</span>算法设计</h2>
+    <!-- ================= 5 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">5</span>算法设计</h2>
 
-  <h3>5.1 模型选型</h3>
-  <table>
-    <thead><tr><th style="width:20%">项目</th><th style="width:30%">选型</th><th>理由</th></tr></thead>
-    <tbody>
-      <tr><td class="k">检测模型</td><td>YOLO11s</td><td>在 400 万像素画面下对头部小目标召回较好，算力适中</td></tr>
-      <tr><td class="k">输入尺寸</td><td>960 × 960</td><td>相比 640 明显提升远处头部检出，代价约 2 倍算力</td></tr>
-      <tr><td class="k">类别设计</td><td>person / head / helmet</td><td>用「人头 + 帽子」关联判断佩戴，比直接训「未戴」类更稳定</td></tr>
-      <tr><td class="k">跟踪算法</td><td>ByteTrack</td><td>分配稳定 track_id，是停留计时与去重的前提</td></tr>
-      <tr><td class="k">部署格式</td><td>TensorRT FP16</td><td>边缘推理提速 3~5 倍</td></tr>
-    </tbody>
-  </table>
+      <h3>5.1 模型选型</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%">项目</th>
+            <th style="width: 30%">选型</th>
+            <th>理由</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">检测模型</td>
+            <td>YOLO11s</td>
+            <td>在 400 万像素画面下对头部小目标召回较好，算力适中</td>
+          </tr>
+          <tr>
+            <td class="k">输入尺寸</td>
+            <td>960 × 960</td>
+            <td>相比 640 明显提升远处头部检出，代价约 2 倍算力</td>
+          </tr>
+          <tr>
+            <td class="k">类别设计</td>
+            <td>person / head / helmet</td>
+            <td>用「人头 + 帽子」关联判断佩戴，比直接训「未戴」类更稳定</td>
+          </tr>
+          <tr>
+            <td class="k">跟踪算法</td>
+            <td>ByteTrack</td>
+            <td>分配稳定 track_id，是停留计时与去重的前提</td>
+          </tr>
+          <tr>
+            <td class="k">部署格式</td>
+            <td>TensorRT FP16</td>
+            <td>边缘推理提速 3~5 倍</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>5.2 安全帽识别算法</h3>
+      <h3>5.2 安全帽识别算法</h3>
 
-  <h4>（1）数据与标注</h4>
-  <table>
-    <thead><tr><th style="width:24%">项目</th><th>要求</th></tr></thead>
-    <tbody>
-      <tr><td class="k">采集范围</td><td>44 路点位各采集不少于 3 天，覆盖白班、夜班、阴雨、逆光时段</td></tr>
-      <tr><td class="k">标注类别</td><td>person（人体）、head（人头）、helmet（安全帽）</td></tr>
-      <tr><td class="k">标注规则</td><td>帽子框贴合帽檐至帽顶；人头框包含面部与后脑；手持帽子只标 helmet，不与人头关联</td></tr>
-      <tr><td class="k">样本规模</td><td>不少于 8,000 个头部实例、6,000 个帽子实例；逆光、遮挡、低头等难例单独成集</td></tr>
-      <tr><td class="k">划分方式</td><td>按点位划分训练、验证、测试集，避免同一点位相邻帧造成指标虚高</td></tr>
-    </tbody>
-  </table>
+      <h4>（1）数据与标注</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">项目</th>
+            <th>要求</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">采集范围</td>
+            <td>44 路点位各采集不少于 3 天，覆盖白班、夜班、阴雨、逆光时段</td>
+          </tr>
+          <tr>
+            <td class="k">标注类别</td>
+            <td>person（人体）、head（人头）、helmet（安全帽）</td>
+          </tr>
+          <tr>
+            <td class="k">标注规则</td>
+            <td>帽子框贴合帽檐至帽顶；人头框包含面部与后脑；手持帽子只标 helmet，不与人头关联</td>
+          </tr>
+          <tr>
+            <td class="k">样本规模</td>
+            <td>不少于 8,000 个头部实例、6,000 个帽子实例；逆光、遮挡、低头等难例单独成集</td>
+          </tr>
+          <tr>
+            <td class="k">划分方式</td>
+            <td>按点位划分训练、验证、测试集，避免同一点位相邻帧造成指标虚高</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h4>（2）判定逻辑</h4>
-  <p>模型不直接输出「戴没戴」，而是通过人头与帽子的空间关系判断：</p>
-  <pre class="code">for head in heads:
+      <h4>（2）判定逻辑</h4>
+      <p>模型不直接输出「戴没戴」，而是通过人头与帽子的空间关系判断：</p>
+      <pre class="code">
+for head in heads:
     matched = None
     for helmet in helmets:
         if center(helmet) in upper_half(head.box) and iou(helmet, head) &gt; 0.15:
@@ -444,23 +1142,47 @@
 if violation.consecutive_frames &gt;= 5:
     raise_event("no_helmet", level="medium")</pre>
 
-  <h4>（3）抗误报设计</h4>
-  <table>
-    <thead><tr><th style="width:28%">误报来源</th><th>对策</th></tr></thead>
-    <tbody>
-      <tr><td class="k">远处目标过小</td><td>头部高度不足 40 像素直接丢弃，不参与判定</td></tr>
-      <tr><td class="k">逆光只见剪影</td><td>点位避开强光源；训练加入逆光难例；要求连续多帧才成立</td></tr>
-      <tr><td class="k">低头、侧脸导致漏检</td><td>放宽头部检测阈值；漏检即不判定，宁可漏报不误报</td></tr>
-      <tr><td class="k">帽子颜色与背景接近</td><td>补充难例重训；必要时统一帽色提高对比度</td></tr>
-      <tr><td class="k">同一人反复告警</td><td>按 track_id + 事件类型设 10 分钟去重窗口</td></tr>
-      <tr><td class="k">非作业区人员</td><td>仅在配置的作业区多边形内判定</td></tr>
-    </tbody>
-  </table>
+      <h4>（3）抗误报设计</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%">误报来源</th>
+            <th>对策</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">远处目标过小</td>
+            <td>头部高度不足 40 像素直接丢弃，不参与判定</td>
+          </tr>
+          <tr>
+            <td class="k">逆光只见剪影</td>
+            <td>点位避开强光源；训练加入逆光难例；要求连续多帧才成立</td>
+          </tr>
+          <tr>
+            <td class="k">低头、侧脸导致漏检</td>
+            <td>放宽头部检测阈值；漏检即不判定，宁可漏报不误报</td>
+          </tr>
+          <tr>
+            <td class="k">帽子颜色与背景接近</td>
+            <td>补充难例重训；必要时统一帽色提高对比度</td>
+          </tr>
+          <tr>
+            <td class="k">同一人反复告警</td>
+            <td>按 track_id + 事件类型设 10 分钟去重窗口</td>
+          </tr>
+          <tr>
+            <td class="k">非作业区人员</td>
+            <td>仅在配置的作业区多边形内判定</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>5.3 离岗识别算法</h3>
+      <h3>5.3 离岗识别算法</h3>
 
-  <h4>（1）状态机</h4>
-  <pre class="code">每个岗位维护一组状态：
+      <h4>（1）状态机</h4>
+      <pre class="code">
+每个岗位维护一组状态：
     last_seen_ts   最近一次区域内检出人员的时刻
     away_since     开始无人的时刻
     threshold      该岗位的离岗阈值（如 180 秒）
@@ -475,69 +1197,160 @@ if violation.consecutive_frames &gt;= 5:
         if now - away_since &gt; threshold:
             raise_event("off_duty", level="high")</pre>
 
-  <h4>（2）抗抖动设计</h4>
-  <table>
-    <thead><tr><th style="width:28%">问题</th><th>处理方式</th></tr></thead>
-    <tbody>
-      <tr><td class="k">蹲下取物被判无人</td><td>允许连续丢失不超过 10 秒不清零</td></tr>
-      <tr><td class="k">换班两人交替</td><td>检测框重叠超过 1 秒视为持续在岗，计时不清零</td></tr>
-      <tr><td class="k">检测偶发漏帧</td><td>按 2 秒滑动窗口判断，窗口内有人即算在岗</td></tr>
-      <tr><td class="k">岗位区域画得过大</td><td>标定时只框住「必须在的位置」，不框整个房间</td></tr>
-      <tr><td class="k">夜间画面发黑</td><td>岗位区必须配置补光，或选用星光级机型</td></tr>
-      <tr><td class="k">同一班次重复告警</td><td>一次离岗只报一次；人员返回后计时复位，再离岗重新告警</td></tr>
-    </tbody>
-  </table>
+      <h4>（2）抗抖动设计</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%">问题</th>
+            <th>处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">蹲下取物被判无人</td>
+            <td>允许连续丢失不超过 10 秒不清零</td>
+          </tr>
+          <tr>
+            <td class="k">换班两人交替</td>
+            <td>检测框重叠超过 1 秒视为持续在岗，计时不清零</td>
+          </tr>
+          <tr>
+            <td class="k">检测偶发漏帧</td>
+            <td>按 2 秒滑动窗口判断，窗口内有人即算在岗</td>
+          </tr>
+          <tr>
+            <td class="k">岗位区域画得过大</td>
+            <td>标定时只框住「必须在的位置」，不框整个房间</td>
+          </tr>
+          <tr>
+            <td class="k">夜间画面发黑</td>
+            <td>岗位区必须配置补光，或选用星光级机型</td>
+          </tr>
+          <tr>
+            <td class="k">同一班次重复告警</td>
+            <td>一次离岗只报一次；人员返回后计时复位，再离岗重新告警</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>5.4 训练与评估</h3>
-  <table>
-    <thead><tr><th style="width:22%">环节</th><th>做法</th></tr></thead>
-    <tbody>
-      <tr><td class="k">训练起点</td><td>基于预训练权重微调，人、车等通用类无需重新训练</td></tr>
-      <tr><td class="k">增强策略</td><td>亮度与对比度扰动、雨雾噪声、轻微透视变换，避免大角度旋转</td></tr>
-      <tr><td class="k">评估重点</td><td>以事件级召回为主，而非单纯的 mAP 值</td></tr>
-      <tr><td class="k">阈值标定</td><td>依据测试集 PR 曲线确定，安全帽场景优先保证召回</td></tr>
-      <tr><td class="k">定版条件</td><td>事件级召回不低于 95%，未达标不进入部署阶段</td></tr>
-    </tbody>
-  </table>
+      <h3>5.4 训练与评估</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">环节</th>
+            <th>做法</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">训练起点</td>
+            <td>基于预训练权重微调，人、车等通用类无需重新训练</td>
+          </tr>
+          <tr>
+            <td class="k">增强策略</td>
+            <td>亮度与对比度扰动、雨雾噪声、轻微透视变换，避免大角度旋转</td>
+          </tr>
+          <tr>
+            <td class="k">评估重点</td>
+            <td>以事件级召回为主，而非单纯的 mAP 值</td>
+          </tr>
+          <tr>
+            <td class="k">阈值标定</td>
+            <td>依据测试集 PR 曲线确定，安全帽场景优先保证召回</td>
+          </tr>
+          <tr>
+            <td class="k">定版条件</td>
+            <td>事件级召回不低于 95%，未达标不进入部署阶段</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>5.5 边缘部署与性能</h3>
-  <pre class="code"># 导出 TensorRT（边缘设备为 NVIDIA 平台）
+      <h3>5.5 边缘部署与性能</h3>
+      <pre class="code">
+# 导出 TensorRT（边缘设备为 NVIDIA 平台）
 yolo export model=best.pt format=engine half=True imgsz=960
 
 # 导出后复测精度，确认掉点不超过 1 个百分点
 yolo val model=best.engine data=helmet.yaml imgsz=960</pre>
-  <table>
-    <thead><tr><th style="width:30%">指标</th><th>设计值</th></tr></thead>
-    <tbody>
-      <tr><td class="k">单路抽帧频率</td><td>2 fps（检出人员后临时升至 10 fps，持续 10 秒）</td></tr>
-      <tr><td class="k">单帧推理耗时</td><td>960 输入约 20~30 ms（FP16）</td></tr>
-      <tr><td class="k">单台边缘盒承载</td><td>约 15 路（双规则并行）</td></tr>
-      <tr><td class="k">端到端延迟</td><td>常规 ≤ 3 秒，含多帧确认 ≤ 5 秒</td></tr>
-    </tbody>
-  </table>
-</section>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%">指标</th>
+            <th>设计值</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">单路抽帧频率</td>
+            <td>2 fps（检出人员后临时升至 10 fps，持续 10 秒）</td>
+          </tr>
+          <tr>
+            <td class="k">单帧推理耗时</td>
+            <td>960 输入约 20~30 ms（FP16）</td>
+          </tr>
+          <tr>
+            <td class="k">单台边缘盒承载</td>
+            <td>约 15 路（双规则并行）</td>
+          </tr>
+          <tr>
+            <td class="k">端到端延迟</td>
+            <td>常规 ≤ 3 秒，含多帧确认 ≤ 5 秒</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-<!-- ================= 6 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">6</span>平台设计</h2>
+    <!-- ================= 6 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">6</span>平台设计</h2>
 
-  <h3>6.1 功能清单</h3>
-  <table>
-    <thead><tr><th style="width:20%">模块</th><th>功能说明</th></tr></thead>
-    <tbody>
-      <tr><td class="k">实时监控</td><td>60 路画面轮巡、分组、全屏，异常通道高亮提示</td></tr>
-      <tr><td class="k">告警中心</td><td>安全帽与离岗事件列表，按时间、区域、状态、处理人筛选</td></tr>
-      <tr><td class="k">事件详情</td><td>抓拍图、前后 15 秒视频、置信度、所在区域、处理记录</td></tr>
-      <tr><td class="k">复核闭环</td><td>值班人员标记「属实 / 误报」，误报原因选项化，形成统计</td></tr>
-      <tr><td class="k">规则配置</td><td>绘制作业区与岗位区域、设置阈值与离岗时长、启停规则</td></tr>
-      <tr><td class="k">统计报表</td><td>按区域、班次、岗位统计事件数、误报率、处理时长</td></tr>
-      <tr><td class="k">权限审计</td><td>角色权限、录像查看与导出留痕、操作日志</td></tr>
-      <tr><td class="k">运维看板</td><td>通道在线率、推理耗时、磁盘水位、模型版本</td></tr>
-    </tbody>
-  </table>
+      <h3>6.1 功能清单</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%">模块</th>
+            <th>功能说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">实时监控</td>
+            <td>60 路画面轮巡、分组、全屏，异常通道高亮提示</td>
+          </tr>
+          <tr>
+            <td class="k">告警中心</td>
+            <td>安全帽与离岗事件列表，按时间、区域、状态、处理人筛选</td>
+          </tr>
+          <tr>
+            <td class="k">事件详情</td>
+            <td>抓拍图、前后 15 秒视频、置信度、所在区域、处理记录</td>
+          </tr>
+          <tr>
+            <td class="k">复核闭环</td>
+            <td>值班人员标记「属实 / 误报」，误报原因选项化，形成统计</td>
+          </tr>
+          <tr>
+            <td class="k">规则配置</td>
+            <td>绘制作业区与岗位区域、设置阈值与离岗时长、启停规则</td>
+          </tr>
+          <tr>
+            <td class="k">统计报表</td>
+            <td>按区域、班次、岗位统计事件数、误报率、处理时长</td>
+          </tr>
+          <tr>
+            <td class="k">权限审计</td>
+            <td>角色权限、录像查看与导出留痕、操作日志</td>
+          </tr>
+          <tr>
+            <td class="k">运维看板</td>
+            <td>通道在线率、推理耗时、磁盘水位、模型版本</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>6.2 告警处置流程</h3>
-  <pre class="flow">事件触发（规则成立）
+      <h3>6.2 告警处置流程</h3>
+      <pre class="flow">
+事件触发（规则成立）
    ↓ 1 秒内
 告警弹窗 + 现场声光（可选）→ 值班人员查看截图与 15 秒视频
    ↓
@@ -546,205 +1359,534 @@ yolo val model=best.engine data=helmet.yaml imgsz=960</pre>
    ↓
 每周汇总误报归类 → 调整规则或补充数据重训</pre>
 
-  <h3>6.3 报表与考核</h3>
-  <table>
-    <thead><tr><th style="width:22%">报表</th><th style="width:18%">周期</th><th>用途</th></tr></thead>
-    <tbody>
-      <tr><td class="k">安全帽违规日报</td><td>每日</td><td>按车间、班次统计违规次数与涉及人数，用于班组考核</td></tr>
-      <tr><td class="k">在岗情况月报</td><td>每月</td><td>按岗位统计离岗次数与累计时长，用于值班管理</td></tr>
-      <tr><td class="k">误报质量周报</td><td>每周</td><td>误报数量与原因分布，用于算法与规则持续优化</td></tr>
-    </tbody>
-  </table>
+      <h3>6.3 报表与考核</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">报表</th>
+            <th style="width: 18%">周期</th>
+            <th>用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">安全帽违规日报</td>
+            <td>每日</td>
+            <td>按车间、班次统计违规次数与涉及人数，用于班组考核</td>
+          </tr>
+          <tr>
+            <td class="k">在岗情况月报</td>
+            <td>每月</td>
+            <td>按岗位统计离岗次数与累计时长，用于值班管理</td>
+          </tr>
+          <tr>
+            <td class="k">误报质量周报</td>
+            <td>每周</td>
+            <td>误报数量与原因分布，用于算法与规则持续优化</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>6.4 接口与对接</h3>
-  <ul>
-    <li><b>视频接入：</b>ONVIF、RTSP、GB/T 28181，兼容原有摄像机与上级平台。</li>
-    <li><b>告警外发：</b>提供 HTTP/WebSocket 接口，可对接企业微信、钉钉或甲方现有管理平台。</li>
-    <li><b>数据导出：</b>事件记录与统计报表支持 Excel 导出，便于纳入现有安全台账。</li>
-  </ul>
-</section>
+      <h3>6.4 接口与对接</h3>
+      <ul>
+        <li><b>视频接入：</b>ONVIF、RTSP、GB/T 28181，兼容原有摄像机与上级平台。</li>
+        <li><b>告警外发：</b>提供 HTTP/WebSocket 接口，可对接企业微信、钉钉或甲方现有管理平台。</li>
+        <li><b>数据导出：</b>事件记录与统计报表支持 Excel 导出，便于纳入现有安全台账。</li>
+      </ul>
+    </section>
 
-<!-- ================= 7 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">7</span>施工组织设计</h2>
+    <!-- ================= 7 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">7</span>施工组织设计</h2>
 
-  <h3>7.1 施工准备</h3>
-  <table>
-    <thead><tr><th style="width:22%">项目</th><th>内容</th></tr></thead>
-    <tbody>
-      <tr><td class="k">现场勘察</td><td>逐点记录位置、高度、角度、光照、遮挡、供电与网络条件，拍摄照片并回传</td></tr>
-      <tr><td class="k">施工图</td><td>点位图、系统图、线缆表、IP 规划表，经甲方确认后实施</td></tr>
-      <tr><td class="k">材料报验</td><td>摄像机、交换机、线缆、桥架进场前报验，提供合格证明</td></tr>
-      <tr><td class="k">安全交底</td><td>登高、动火、临时用电作业票办理，全员安全交底签字</td></tr>
-    </tbody>
-  </table>
+      <h3>7.1 施工准备</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">项目</th>
+            <th>内容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">现场勘察</td>
+            <td>逐点记录位置、高度、角度、光照、遮挡、供电与网络条件，拍摄照片并回传</td>
+          </tr>
+          <tr>
+            <td class="k">施工图</td>
+            <td>点位图、系统图、线缆表、IP 规划表，经甲方确认后实施</td>
+          </tr>
+          <tr>
+            <td class="k">材料报验</td>
+            <td>摄像机、交换机、线缆、桥架进场前报验，提供合格证明</td>
+          </tr>
+          <tr>
+            <td class="k">安全交底</td>
+            <td>登高、动火、临时用电作业票办理，全员安全交底签字</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>7.2 施工工艺要求</h3>
-  <h4>（1）布管布线</h4>
-  <ul>
-    <li>Cat6 非屏蔽网线，单段不超过 90m（含跳线不超过 100m），超长改用光纤。</li>
-    <li>室外走桥架或穿管，埋地深度不小于 0.7m，管口做防水封堵。</li>
-    <li>强电与弱电间距不小于 30cm，交叉处垂直交叉，避免干扰导致花屏。</li>
-    <li>每根线两端打标签，编号与点位表一致，形成线缆表。</li>
-  </ul>
-  <h4>（2）立杆与接地</h4>
-  <ul>
-    <li>立杆基础混凝土浇筑，养护 3~7 天后安装杆体，垂直度偏差不大于 1%。</li>
-    <li>立杆独立接地，接地电阻不大于 4Ω，加装电源与网络二合一防雷器。</li>
-    <li>杆体做防腐处理，室外接头做滴水弯与防水处理。</li>
-  </ul>
-  <h4>（3）设备安装</h4>
-  <ul>
-    <li>安装高度与俯角按点位设计执行，偏差不超过 ±0.3m 与 ±5°。</li>
-    <li>镜头避免正对门窗、路灯与行车轨道，逆光点位现场调整机位。</li>
-    <li>安装完成后现场调焦并确认画面，不以监控软件缩略图为准。</li>
-  </ul>
+      <h3>7.2 施工工艺要求</h3>
+      <h4>（1）布管布线</h4>
+      <ul>
+        <li>Cat6 非屏蔽网线，单段不超过 90m（含跳线不超过 100m），超长改用光纤。</li>
+        <li>室外走桥架或穿管，埋地深度不小于 0.7m，管口做防水封堵。</li>
+        <li>强电与弱电间距不小于 30cm，交叉处垂直交叉，避免干扰导致花屏。</li>
+        <li>每根线两端打标签，编号与点位表一致，形成线缆表。</li>
+      </ul>
+      <h4>（2）立杆与接地</h4>
+      <ul>
+        <li>立杆基础混凝土浇筑，养护 3~7 天后安装杆体，垂直度偏差不大于 1%。</li>
+        <li>立杆独立接地，接地电阻不大于 4Ω，加装电源与网络二合一防雷器。</li>
+        <li>杆体做防腐处理，室外接头做滴水弯与防水处理。</li>
+      </ul>
+      <h4>（3）设备安装</h4>
+      <ul>
+        <li>安装高度与俯角按点位设计执行，偏差不超过 ±0.3m 与 ±5°。</li>
+        <li>镜头避免正对门窗、路灯与行车轨道，逆光点位现场调整机位。</li>
+        <li>安装完成后现场调焦并确认画面，不以监控软件缩略图为准。</li>
+      </ul>
 
-  <h3>7.3 施工顺序</h3>
-  <table>
-    <thead><tr><th style="width:6%">序</th><th style="width:20%">工序</th><th style="width:46%">工作内容</th><th>验收物</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td class="k">勘察设计</td><td>点位确认、施工图与线缆表</td><td>施工图（甲方签字）</td></tr>
-      <tr><td>2</td><td class="k">管路桥架</td><td>桥架安装、穿管、预埋</td><td>隐蔽工程验收单</td></tr>
-      <tr><td>3</td><td class="k">布线</td><td>网线与光纤敷设、打标、通断测试</td><td>链路测试报告</td></tr>
-      <tr><td>4</td><td class="k">立杆支架</td><td>基础浇筑、立杆安装、支架固定</td><td>垂直度检查记录</td></tr>
-      <tr><td>5</td><td class="k">设备安装</td><td>摄像机、交换机、边缘盒、机柜</td><td>安装照片与记录</td></tr>
-      <tr><td>6</td><td class="k">供电接地</td><td>强电引入、防雷接地、绝缘测试</td><td>接地电阻测试记录</td></tr>
-      <tr><td>7</td><td class="k">网络调试</td><td>IP 规划、VLAN 划分、带宽测试、NTP 同步</td><td>网络测试记录</td></tr>
-      <tr><td>8</td><td class="k">平台接入</td><td>通道接入、录像配置、算法服务绑定</td><td>在线率 100%</td></tr>
-      <tr><td>9</td><td class="k">逐点标定</td><td>绘制作业区与岗位区域、设置阈值、实景验证</td><td>点位标定表</td></tr>
-      <tr><td>10</td><td class="k">试运行</td><td>4 周误报复核与规则调优</td><td>试运行报告</td></tr>
-      <tr><td>11</td><td class="k">验收交付</td><td>功能与性能验收、培训、资料移交</td><td>验收报告</td></tr>
-    </tbody>
-  </table>
-  <p><b>施工效率：</b>4 人小组每天完成 10~15 个点位（含布线），60 个点位安装布线约 5~7 个工作日。</p>
+      <h3>7.3 施工顺序</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 6%">序</th>
+            <th style="width: 20%">工序</th>
+            <th style="width: 46%">工作内容</th>
+            <th>验收物</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="k">勘察设计</td>
+            <td>点位确认、施工图与线缆表</td>
+            <td>施工图（甲方签字）</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="k">管路桥架</td>
+            <td>桥架安装、穿管、预埋</td>
+            <td>隐蔽工程验收单</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="k">布线</td>
+            <td>网线与光纤敷设、打标、通断测试</td>
+            <td>链路测试报告</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="k">立杆支架</td>
+            <td>基础浇筑、立杆安装、支架固定</td>
+            <td>垂直度检查记录</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td class="k">设备安装</td>
+            <td>摄像机、交换机、边缘盒、机柜</td>
+            <td>安装照片与记录</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="k">供电接地</td>
+            <td>强电引入、防雷接地、绝缘测试</td>
+            <td>接地电阻测试记录</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td class="k">网络调试</td>
+            <td>IP 规划、VLAN 划分、带宽测试、NTP 同步</td>
+            <td>网络测试记录</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td class="k">平台接入</td>
+            <td>通道接入、录像配置、算法服务绑定</td>
+            <td>在线率 100%</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td class="k">逐点标定</td>
+            <td>绘制作业区与岗位区域、设置阈值、实景验证</td>
+            <td>点位标定表</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td class="k">试运行</td>
+            <td>4 周误报复核与规则调优</td>
+            <td>试运行报告</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td class="k">验收交付</td>
+            <td>功能与性能验收、培训、资料移交</td>
+            <td>验收报告</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><b>施工效率：</b>4 人小组每天完成 10~15 个点位（含布线），60 个点位安装布线约 5~7 个工作日。</p>
 
-  <h3>7.4 质量与安全管理</h3>
-  <table>
-    <thead><tr><th style="width:22%">项目</th><th>要求</th></tr></thead>
-    <tbody>
-      <tr><td class="k">三检制度</td><td>工序自检、班组互检、项目专检，隐蔽工程须甲方共同验收并签字</td></tr>
-      <tr><td class="k">链路测试</td><td>全部网线做通断与衰减测试，出具测试记录</td></tr>
-      <tr><td class="k">影像资料</td><td>关键工序留存照片，纳入竣工资料</td></tr>
-      <tr><td class="k">安全作业</td><td>登高作业系安全带、动火作业配灭火器、临时用电设漏电保护</td></tr>
-      <tr><td class="k">文明施工</td><td>施工区域每日清理，不影响厂区正常生产，按甲方要求办理出入证</td></tr>
-    </tbody>
-  </table>
-</section>
+      <h3>7.4 质量与安全管理</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">项目</th>
+            <th>要求</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">三检制度</td>
+            <td>工序自检、班组互检、项目专检，隐蔽工程须甲方共同验收并签字</td>
+          </tr>
+          <tr>
+            <td class="k">链路测试</td>
+            <td>全部网线做通断与衰减测试，出具测试记录</td>
+          </tr>
+          <tr>
+            <td class="k">影像资料</td>
+            <td>关键工序留存照片，纳入竣工资料</td>
+          </tr>
+          <tr>
+            <td class="k">安全作业</td>
+            <td>登高作业系安全带、动火作业配灭火器、临时用电设漏电保护</td>
+          </tr>
+          <tr>
+            <td class="k">文明施工</td>
+            <td>施工区域每日清理，不影响厂区正常生产，按甲方要求办理出入证</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-<!-- ================= 8 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">8</span>项目组织与实施计划</h2>
+    <!-- ================= 8 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">8</span>项目组织与实施计划</h2>
 
-  <h3>8.1 组织架构与职责</h3>
-  <table>
-    <thead><tr><th style="width:22%">角色</th><th style="width:10%">人数</th><th>职责</th></tr></thead>
-    <tbody>
-      <tr><td class="k">项目经理</td><td>1</td><td>总体进度、质量、安全与对外协调，负责验收组织</td></tr>
-      <tr><td class="k">技术负责人</td><td>1</td><td>方案落地、技术把关、重大问题决策</td></tr>
-      <tr><td class="k">算法工程师</td><td>2</td><td>数据、训练、边缘部署与精度调优</td></tr>
-      <tr><td class="k">实施工程师</td><td>2</td><td>平台部署、点位标定、现场调试与培训</td></tr>
-      <tr><td class="k">施工队</td><td>4~6</td><td>桥架、布线、立杆、设备安装</td></tr>
-      <tr><td class="k">质检员</td><td>1</td><td>工序检查、隐蔽工程验收、资料归档</td></tr>
-    </tbody>
-  </table>
+      <h3>8.1 组织架构与职责</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">角色</th>
+            <th style="width: 10%">人数</th>
+            <th>职责</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">项目经理</td>
+            <td>1</td>
+            <td>总体进度、质量、安全与对外协调，负责验收组织</td>
+          </tr>
+          <tr>
+            <td class="k">技术负责人</td>
+            <td>1</td>
+            <td>方案落地、技术把关、重大问题决策</td>
+          </tr>
+          <tr>
+            <td class="k">算法工程师</td>
+            <td>2</td>
+            <td>数据、训练、边缘部署与精度调优</td>
+          </tr>
+          <tr>
+            <td class="k">实施工程师</td>
+            <td>2</td>
+            <td>平台部署、点位标定、现场调试与培训</td>
+          </tr>
+          <tr>
+            <td class="k">施工队</td>
+            <td>4~6</td>
+            <td>桥架、布线、立杆、设备安装</td>
+          </tr>
+          <tr>
+            <td class="k">质检员</td>
+            <td>1</td>
+            <td>工序检查、隐蔽工程验收、资料归档</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>8.2 进度计划</h3>
-  <table>
-    <thead><tr><th style="width:14%">周次</th><th style="width:26%">施工线</th><th style="width:30%">算法线</th><th>阶段成果</th></tr></thead>
-    <tbody>
-      <tr><td class="k">第 1~2 周</td><td>现场勘察、点位确认</td><td>需求冻结、收集现场视频</td><td>点位图、告警清单</td></tr>
-      <tr><td class="k">第 3~5 周</td><td>桥架、布线、立杆、装设备</td><td>数据标注、首轮模型训练</td><td>隐蔽工程验收</td></tr>
-      <tr><td class="k">第 6~7 周</td><td>网络调试、平台接入</td><td>模型调优、导出部署版本</td><td>通道全部在线</td></tr>
-      <tr><td class="k">第 8 周</td><td>逐点标定、ROI 绘制</td><td>边缘部署、精度验证</td><td>点位标定表</td></tr>
-      <tr><td class="k">第 9~12 周</td><td>试运行、误报收集</td><td>按误报归类持续调优</td><td>试运行报告</td></tr>
-      <tr><td class="k">第 13 周</td><td>验收、培训、移交</td><td>资料归档、模型定版</td><td>验收报告</td></tr>
-    </tbody>
-  </table>
-  <p><b>总工期 13 周。</b>关键路径为「布线完成 → 数据采集 → 模型达标」，施工与算法并行推进，第 8 周汇合联调。</p>
+      <h3>8.2 进度计划</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 14%">周次</th>
+            <th style="width: 26%">施工线</th>
+            <th style="width: 30%">算法线</th>
+            <th>阶段成果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">第 1~2 周</td>
+            <td>现场勘察、点位确认</td>
+            <td>需求冻结、收集现场视频</td>
+            <td>点位图、告警清单</td>
+          </tr>
+          <tr>
+            <td class="k">第 3~5 周</td>
+            <td>桥架、布线、立杆、装设备</td>
+            <td>数据标注、首轮模型训练</td>
+            <td>隐蔽工程验收</td>
+          </tr>
+          <tr>
+            <td class="k">第 6~7 周</td>
+            <td>网络调试、平台接入</td>
+            <td>模型调优、导出部署版本</td>
+            <td>通道全部在线</td>
+          </tr>
+          <tr>
+            <td class="k">第 8 周</td>
+            <td>逐点标定、ROI 绘制</td>
+            <td>边缘部署、精度验证</td>
+            <td>点位标定表</td>
+          </tr>
+          <tr>
+            <td class="k">第 9~12 周</td>
+            <td>试运行、误报收集</td>
+            <td>按误报归类持续调优</td>
+            <td>试运行报告</td>
+          </tr>
+          <tr>
+            <td class="k">第 13 周</td>
+            <td>验收、培训、移交</td>
+            <td>资料归档、模型定版</td>
+            <td>验收报告</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><b>总工期 13 周。</b>关键路径为「布线完成 → 数据采集 → 模型达标」，施工与算法并行推进，第 8 周汇合联调。</p>
 
-  <h3>8.3 里程碑</h3>
-  <table>
-    <thead><tr><th style="width:12%">节点</th><th style="width:34%">里程碑</th><th style="width:24%">时间</th><th>确认方式</th></tr></thead>
-    <tbody>
-      <tr><td class="k">M1</td><td>点位与告警清单冻结</td><td>第 2 周末</td><td>甲方签字确认</td></tr>
-      <tr><td class="k">M2</td><td>全部点位安装完成、画面可用</td><td>第 6 周末</td><td>在线率 100%</td></tr>
-      <tr><td class="k">M3</td><td>模型测试集召回达标</td><td>第 8 周</td><td>测试报告</td></tr>
-      <tr><td class="k">M4</td><td>误报率连续 7 天达标</td><td>第 12 周</td><td>试运行统计</td></tr>
-      <tr><td class="k">M5</td><td>验收交付</td><td>第 13 周</td><td>验收报告</td></tr>
-    </tbody>
-  </table>
+      <h3>8.3 里程碑</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 12%">节点</th>
+            <th style="width: 34%">里程碑</th>
+            <th style="width: 24%">时间</th>
+            <th>确认方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">M1</td>
+            <td>点位与告警清单冻结</td>
+            <td>第 2 周末</td>
+            <td>甲方签字确认</td>
+          </tr>
+          <tr>
+            <td class="k">M2</td>
+            <td>全部点位安装完成、画面可用</td>
+            <td>第 6 周末</td>
+            <td>在线率 100%</td>
+          </tr>
+          <tr>
+            <td class="k">M3</td>
+            <td>模型测试集召回达标</td>
+            <td>第 8 周</td>
+            <td>测试报告</td>
+          </tr>
+          <tr>
+            <td class="k">M4</td>
+            <td>误报率连续 7 天达标</td>
+            <td>第 12 周</td>
+            <td>试运行统计</td>
+          </tr>
+          <tr>
+            <td class="k">M5</td>
+            <td>验收交付</td>
+            <td>第 13 周</td>
+            <td>验收报告</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>8.4 变更管理</h3>
-  <ul>
-    <li>需求、点位、设备型号的任何变更均须提交变更单，说明原因、影响范围与工期调整。</li>
-    <li>变更单经甲乙双方项目经理签字后生效，作为结算依据。</li>
-    <li>涉及新增算法场景的变更，按新增工作量单独评估，不并入本期工期。</li>
-  </ul>
+      <h3>8.4 变更管理</h3>
+      <ul>
+        <li>需求、点位、设备型号的任何变更均须提交变更单，说明原因、影响范围与工期调整。</li>
+        <li>变更单经甲乙双方项目经理签字后生效，作为结算依据。</li>
+        <li>涉及新增算法场景的变更，按新增工作量单独评估，不并入本期工期。</li>
+      </ul>
 
-  <h3>8.5 风险管理</h3>
-  <table>
-    <thead><tr><th style="width:28%">风险</th><th style="width:10%">概率</th><th>应对措施</th></tr></thead>
-    <tbody>
-      <tr><td class="k">车间逆光、夜间画面差</td><td>高</td><td>勘察阶段实拍验证；必要时补光或调整机位，预算含补光辅材</td></tr>
-      <tr><td class="k">头部目标过小</td><td>中</td><td>按像素核算布点，必要时增加点位或更换长焦镜头</td></tr>
-      <tr><td class="k">工人弯腰、遮挡频繁</td><td>中</td><td>多帧确认，漏检不判定，宁可漏报不误报</td></tr>
-      <tr><td class="k">岗位与区域调整</td><td>高</td><td>区域与阈值全部平台可配，现场自行调整</td></tr>
-      <tr><td class="k">换班导致离岗误报</td><td>中</td><td>设置换班重叠豁免规则</td></tr>
-      <tr><td class="k">网络不稳定</td><td>中</td><td>边缘本地缓存 7 天，断网续传</td></tr>
-      <tr><td class="k">施工影响生产</td><td>中</td><td>与甲方确认作业时段，分区错峰施工</td></tr>
-      <tr><td class="k">隐私合规</td><td>低</td><td>厂区公示，不采集人脸，权限与审计留痕</td></tr>
-    </tbody>
-  </table>
+      <h3>8.5 风险管理</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%">风险</th>
+            <th style="width: 10%">概率</th>
+            <th>应对措施</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">车间逆光、夜间画面差</td>
+            <td>高</td>
+            <td>勘察阶段实拍验证；必要时补光或调整机位，预算含补光辅材</td>
+          </tr>
+          <tr>
+            <td class="k">头部目标过小</td>
+            <td>中</td>
+            <td>按像素核算布点，必要时增加点位或更换长焦镜头</td>
+          </tr>
+          <tr>
+            <td class="k">工人弯腰、遮挡频繁</td>
+            <td>中</td>
+            <td>多帧确认，漏检不判定，宁可漏报不误报</td>
+          </tr>
+          <tr>
+            <td class="k">岗位与区域调整</td>
+            <td>高</td>
+            <td>区域与阈值全部平台可配，现场自行调整</td>
+          </tr>
+          <tr>
+            <td class="k">换班导致离岗误报</td>
+            <td>中</td>
+            <td>设置换班重叠豁免规则</td>
+          </tr>
+          <tr>
+            <td class="k">网络不稳定</td>
+            <td>中</td>
+            <td>边缘本地缓存 7 天，断网续传</td>
+          </tr>
+          <tr>
+            <td class="k">施工影响生产</td>
+            <td>中</td>
+            <td>与甲方确认作业时段，分区错峰施工</td>
+          </tr>
+          <tr>
+            <td class="k">隐私合规</td>
+            <td>低</td>
+            <td>厂区公示，不采集人脸，权限与审计留痕</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>8.6 沟通与报告机制</h3>
-  <table>
-    <thead><tr><th style="width:22%">机制</th><th style="width:14%">频次</th><th style="width:26%">参与方</th><th>输出</th></tr></thead>
-    <tbody>
-      <tr><td class="k">项目周报</td><td>每周</td><td>双方项目经理</td><td>进度、问题清单、下周计划</td></tr>
-      <tr><td class="k">月度例会</td><td>每月</td><td>双方项目组</td><td>里程碑达成情况、风险与变更评审</td></tr>
-      <tr><td class="k">问题升级</td><td>即时</td><td>现场 → 项目经理 → 技术负责人</td><td>重大问题 24 小时内给出处理方案</td></tr>
-      <tr><td class="k">文档管理</td><td>持续</td><td>乙方资料员</td><td>图纸、记录、报告统一编号与版本归档</td></tr>
-    </tbody>
-  </table>
-  <p>所有会议形成纪要，变更以书面形式确认。施工期间每周至少一次现场沟通，试运行期间每三天反馈一次误报统计。</p>
-</section>
+      <h3>8.6 沟通与报告机制</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">机制</th>
+            <th style="width: 14%">频次</th>
+            <th style="width: 26%">参与方</th>
+            <th>输出</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">项目周报</td>
+            <td>每周</td>
+            <td>双方项目经理</td>
+            <td>进度、问题清单、下周计划</td>
+          </tr>
+          <tr>
+            <td class="k">月度例会</td>
+            <td>每月</td>
+            <td>双方项目组</td>
+            <td>里程碑达成情况、风险与变更评审</td>
+          </tr>
+          <tr>
+            <td class="k">问题升级</td>
+            <td>即时</td>
+            <td>现场 → 项目经理 → 技术负责人</td>
+            <td>重大问题 24 小时内给出处理方案</td>
+          </tr>
+          <tr>
+            <td class="k">文档管理</td>
+            <td>持续</td>
+            <td>乙方资料员</td>
+            <td>图纸、记录、报告统一编号与版本归档</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>所有会议形成纪要，变更以书面形式确认。施工期间每周至少一次现场沟通，试运行期间每三天反馈一次误报统计。</p>
+    </section>
 
-<!-- ================= 9 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">9</span>培训与交付</h2>
+    <!-- ================= 9 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">9</span>培训与交付</h2>
 
-  <h3>9.1 培训安排</h3>
-  <table>
-    <thead><tr><th style="width:20%">培训对象</th><th style="width:44%">培训内容</th><th style="width:12%">课时</th><th>方式</th></tr></thead>
-    <tbody>
-      <tr><td class="k">值班人员</td><td>告警查看与复核、误报标记、事件处置流程</td><td>4</td><td>现场实操</td></tr>
-      <tr><td class="k">系统管理员</td><td>区域绘制、阈值配置、用户与权限管理、录像回查</td><td>8</td><td>现场实操</td></tr>
-      <tr><td class="k">运维人员</td><td>日常巡检、故障判断、镜头清洁、日志导出</td><td>4</td><td>现场实操</td></tr>
-      <tr><td class="k">管理人员</td><td>报表解读、考核数据使用、误报处理机制</td><td>2</td><td>集中讲解</td></tr>
-    </tbody>
-  </table>
-  <p>培训在验收前完成，提供操作手册与培训记录，培训后一周内提供一次远程答疑。</p>
+      <h3>9.1 培训安排</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%">培训对象</th>
+            <th style="width: 44%">培训内容</th>
+            <th style="width: 12%">课时</th>
+            <th>方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">值班人员</td>
+            <td>告警查看与复核、误报标记、事件处置流程</td>
+            <td>4</td>
+            <td>现场实操</td>
+          </tr>
+          <tr>
+            <td class="k">系统管理员</td>
+            <td>区域绘制、阈值配置、用户与权限管理、录像回查</td>
+            <td>8</td>
+            <td>现场实操</td>
+          </tr>
+          <tr>
+            <td class="k">运维人员</td>
+            <td>日常巡检、故障判断、镜头清洁、日志导出</td>
+            <td>4</td>
+            <td>现场实操</td>
+          </tr>
+          <tr>
+            <td class="k">管理人员</td>
+            <td>报表解读、考核数据使用、误报处理机制</td>
+            <td>2</td>
+            <td>集中讲解</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>培训在验收前完成，提供操作手册与培训记录，培训后一周内提供一次远程答疑。</p>
 
-  <h3>9.2 交付文档</h3>
-  <table>
-    <thead><tr><th style="width:28%">类别</th><th>文档清单</th></tr></thead>
-    <tbody>
-      <tr><td class="k">设计文件</td><td>施工图、点位图、系统拓扑图、线缆表、IP 规划表</td></tr>
-      <tr><td class="k">施工记录</td><td>隐蔽工程验收单、链路测试报告、接地电阻测试记录、施工照片</td></tr>
-      <tr><td class="k">算法资料</td><td>训练与测试报告、精度评估表、模型版本说明</td></tr>
-      <tr><td class="k">平台资料</td><td>操作手册、管理员手册、接口说明</td></tr>
-      <tr><td class="k">验收资料</td><td>试运行报告、验收测试记录、培训记录与签到表</td></tr>
-    </tbody>
-  </table>
-</section>
+      <h3>9.2 交付文档</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%">类别</th>
+            <th>文档清单</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">设计文件</td>
+            <td>施工图、点位图、系统拓扑图、线缆表、IP 规划表</td>
+          </tr>
+          <tr>
+            <td class="k">施工记录</td>
+            <td>隐蔽工程验收单、链路测试报告、接地电阻测试记录、施工照片</td>
+          </tr>
+          <tr>
+            <td class="k">算法资料</td>
+            <td>训练与测试报告、精度评估表、模型版本说明</td>
+          </tr>
+          <tr>
+            <td class="k">平台资料</td>
+            <td>操作手册、管理员手册、接口说明</td>
+          </tr>
+          <tr>
+            <td class="k">验收资料</td>
+            <td>试运行报告、验收测试记录、培训记录与签到表</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-<!-- ================= 10 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">10</span>测试与验收</h2>
+    <!-- ================= 10 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">10</span>测试与验收</h2>
 
-  <h3>10.1 验收流程</h3>
-  <pre class="flow">自检（乙方）
+      <h3>10.1 验收流程</h3>
+      <pre class="flow">
+自检（乙方）
    ↓ 提交验收申请与资料
 初验（试运行前）：设备安装、链路、通道在线、功能可用
    ↓
@@ -755,221 +1897,711 @@ yolo val model=best.engine data=helmet.yaml imgsz=960</pre>
    ↓
 签署验收报告，进入质保期</pre>
 
-  <h3>10.2 功能验收</h3>
-  <table>
-    <thead><tr><th style="width:28%">验收项</th><th>标准</th></tr></thead>
-    <tbody>
-      <tr><td class="k">点位覆盖</td><td>60 个点位全部在线，画面清晰，角度符合标定表</td></tr>
-      <tr><td class="k">安全帽告警</td><td>作业区未戴帽可正确告警，抓拍图与视频完整可回放</td></tr>
-      <tr><td class="k">离岗告警</td><td>超阈值正确告警，人员返岗后自动复位</td></tr>
-      <tr><td class="k">规则配置</td><td>平台修改区域与阈值，5 分钟内下发生效</td></tr>
-      <tr><td class="k">复核闭环</td><td>告警可标记属实或误报，记录可查询、可统计</td></tr>
-      <tr><td class="k">报表</td><td>日报、月报、误报周报可正常生成与导出</td></tr>
-      <tr><td class="k">断网测试</td><td>断开外网 30 分钟，本地告警正常，恢复后事件补传完整</td></tr>
-      <tr><td class="k">录像完整性</td><td>随机抽查 7 天录像，无缺失片段</td></tr>
-    </tbody>
-  </table>
+      <h3>10.2 功能验收</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%">验收项</th>
+            <th>标准</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">点位覆盖</td>
+            <td>60 个点位全部在线，画面清晰，角度符合标定表</td>
+          </tr>
+          <tr>
+            <td class="k">安全帽告警</td>
+            <td>作业区未戴帽可正确告警，抓拍图与视频完整可回放</td>
+          </tr>
+          <tr>
+            <td class="k">离岗告警</td>
+            <td>超阈值正确告警，人员返岗后自动复位</td>
+          </tr>
+          <tr>
+            <td class="k">规则配置</td>
+            <td>平台修改区域与阈值，5 分钟内下发生效</td>
+          </tr>
+          <tr>
+            <td class="k">复核闭环</td>
+            <td>告警可标记属实或误报，记录可查询、可统计</td>
+          </tr>
+          <tr>
+            <td class="k">报表</td>
+            <td>日报、月报、误报周报可正常生成与导出</td>
+          </tr>
+          <tr>
+            <td class="k">断网测试</td>
+            <td>断开外网 30 分钟，本地告警正常，恢复后事件补传完整</td>
+          </tr>
+          <tr>
+            <td class="k">录像完整性</td>
+            <td>随机抽查 7 天录像，无缺失片段</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>10.3 性能验收</h3>
-  <table>
-    <thead><tr><th style="width:30%">指标</th><th style="width:28%">标准</th><th>方法</th></tr></thead>
-    <tbody>
-      <tr><td class="k">安全帽召回</td><td>≥ 95%</td><td>7 天全量事件人工复核</td></tr>
-      <tr><td class="k">安全帽误报</td><td>≤ 3 次/路/天</td><td>连续 7 天统计</td></tr>
-      <tr><td class="k">离岗检出</td><td>≥ 95%</td><td>按岗位逐一核对</td></tr>
-      <tr><td class="k">离岗误报</td><td>≤ 2 次/岗/班</td><td>连续 7 天统计</td></tr>
-      <tr><td class="k">告警延迟</td><td>≤ 5 秒</td><td>现场秒表抽测 20 次</td></tr>
-      <tr><td class="k">通道在线率</td><td>≥ 99%</td><td>7×24 统计</td></tr>
-      <tr><td class="k">系统可用性</td><td>≥ 99.5%</td><td>平台自身监控</td></tr>
-    </tbody>
-  </table>
+      <h3>10.3 性能验收</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%">指标</th>
+            <th style="width: 28%">标准</th>
+            <th>方法</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">安全帽召回</td>
+            <td>≥ 95%</td>
+            <td>7 天全量事件人工复核</td>
+          </tr>
+          <tr>
+            <td class="k">安全帽误报</td>
+            <td>≤ 3 次/路/天</td>
+            <td>连续 7 天统计</td>
+          </tr>
+          <tr>
+            <td class="k">离岗检出</td>
+            <td>≥ 95%</td>
+            <td>按岗位逐一核对</td>
+          </tr>
+          <tr>
+            <td class="k">离岗误报</td>
+            <td>≤ 2 次/岗/班</td>
+            <td>连续 7 天统计</td>
+          </tr>
+          <tr>
+            <td class="k">告警延迟</td>
+            <td>≤ 5 秒</td>
+            <td>现场秒表抽测 20 次</td>
+          </tr>
+          <tr>
+            <td class="k">通道在线率</td>
+            <td>≥ 99%</td>
+            <td>7×24 统计</td>
+          </tr>
+          <tr>
+            <td class="k">系统可用性</td>
+            <td>≥ 99.5%</td>
+            <td>平台自身监控</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <div class="box warn">
-    <span class="lab">验收口径</span>
-    所有指标以现场连续 7 天真实运行数据为准，不以实验室测试集结果替代。因点位调整或光照变化导致的指标波动，在试运行期内完成调优后再行终验。
-  </div>
-</section>
+      <div class="box warn">
+        <span class="lab">验收口径</span>
+        所有指标以现场连续 7
+        天真实运行数据为准，不以实验室测试集结果替代。因点位调整或光照变化导致的指标波动，在试运行期内完成调优后再行终验。
+      </div>
+    </section>
 
-<!-- ================= 11 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">11</span>售后服务与质量保证</h2>
+    <!-- ================= 11 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">11</span>售后服务与质量保证</h2>
 
-  <h3>11.1 质保范围</h3>
-  <table>
-    <thead><tr><th style="width:22%">项目</th><th>内容</th></tr></thead>
-    <tbody>
-      <tr><td class="k">质保期</td><td>验收之日起 24 个月</td></tr>
-      <tr><td class="k">硬件</td><td>摄像机、交换机、边缘盒、服务器、存储免费维修或更换</td></tr>
-      <tr><td class="k">软件</td><td>平台缺陷修复与小版本升级</td></tr>
-      <tr><td class="k">模型迭代</td><td>每年 2 次，基于现场误报数据优化</td></tr>
-      <tr><td class="k">备件</td><td>常备摄像机 2 台、交换机 1 台、边缘盒 1 台，故障时先换后修</td></tr>
-    </tbody>
-  </table>
+      <h3>11.1 质保范围</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">项目</th>
+            <th>内容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">质保期</td>
+            <td>验收之日起 24 个月</td>
+          </tr>
+          <tr>
+            <td class="k">硬件</td>
+            <td>摄像机、交换机、边缘盒、服务器、存储免费维修或更换</td>
+          </tr>
+          <tr>
+            <td class="k">软件</td>
+            <td>平台缺陷修复与小版本升级</td>
+          </tr>
+          <tr>
+            <td class="k">模型迭代</td>
+            <td>每年 2 次，基于现场误报数据优化</td>
+          </tr>
+          <tr>
+            <td class="k">备件</td>
+            <td>常备摄像机 2 台、交换机 1 台、边缘盒 1 台，故障时先换后修</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>11.2 服务级别</h3>
-  <table>
-    <thead><tr><th style="width:26%">故障级别</th><th style="width:18%">响应时间</th><th style="width:18%">到场时间</th><th>恢复目标</th></tr></thead>
-    <tbody>
-      <tr><td class="k">紧急（系统不可用、告警全部中断）</td><td>30 分钟</td><td>4 小时</td><td>8 小时内恢复</td></tr>
-      <tr><td class="k">重要（部分通道中断、推送异常）</td><td>2 小时</td><td>24 小时</td><td>48 小时内恢复</td></tr>
-      <tr><td class="k">一般（单路故障、使用咨询）</td><td>8 小时</td><td>48 小时</td><td>5 个工作日内解决</td></tr>
-    </tbody>
-  </table>
+      <h3>11.2 服务级别</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%">故障级别</th>
+            <th style="width: 18%">响应时间</th>
+            <th style="width: 18%">到场时间</th>
+            <th>恢复目标</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">紧急（系统不可用、告警全部中断）</td>
+            <td>30 分钟</td>
+            <td>4 小时</td>
+            <td>8 小时内恢复</td>
+          </tr>
+          <tr>
+            <td class="k">重要（部分通道中断、推送异常）</td>
+            <td>2 小时</td>
+            <td>24 小时</td>
+            <td>48 小时内恢复</td>
+          </tr>
+          <tr>
+            <td class="k">一般（单路故障、使用咨询）</td>
+            <td>8 小时</td>
+            <td>48 小时</td>
+            <td>5 个工作日内解决</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>11.3 运维分工</h3>
-  <table>
-    <thead><tr><th style="width:26%">事项</th><th style="width:16%">频次</th><th>责任方</th></tr></thead>
-    <tbody>
-      <tr><td class="k">告警复核与处置</td><td>每日</td><td>甲方值班人员</td></tr>
-      <tr><td class="k">镜头清洁</td><td>每月</td><td>甲方（乙方提供方法）</td></tr>
-      <tr><td class="k">误报归类汇总</td><td>每周</td><td>双方共同</td></tr>
-      <tr><td class="k">设备与存储健康检查</td><td>每月</td><td>乙方远程</td></tr>
-      <tr><td class="k">现场巡检</td><td>每季度</td><td>乙方</td></tr>
-      <tr><td class="k">模型与规则优化</td><td>每季度</td><td>乙方</td></tr>
-    </tbody>
-  </table>
+      <h3>11.3 运维分工</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%">事项</th>
+            <th style="width: 16%">频次</th>
+            <th>责任方</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">告警复核与处置</td>
+            <td>每日</td>
+            <td>甲方值班人员</td>
+          </tr>
+          <tr>
+            <td class="k">镜头清洁</td>
+            <td>每月</td>
+            <td>甲方（乙方提供方法）</td>
+          </tr>
+          <tr>
+            <td class="k">误报归类汇总</td>
+            <td>每周</td>
+            <td>双方共同</td>
+          </tr>
+          <tr>
+            <td class="k">设备与存储健康检查</td>
+            <td>每月</td>
+            <td>乙方远程</td>
+          </tr>
+          <tr>
+            <td class="k">现场巡检</td>
+            <td>每季度</td>
+            <td>乙方</td>
+          </tr>
+          <tr>
+            <td class="k">模型与规则优化</td>
+            <td>每季度</td>
+            <td>乙方</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <div class="box">
-    <span class="lab">效果保持</span>
-    系统效果能否长期保持，取决于「误报复核 → 规则调整 → 数据回流」这一循环是否有人执行。建议合同明确甲方每周提供一次误报统计，乙方据此进行规则与模型优化。
-  </div>
-</section>
+      <div class="box">
+        <span class="lab">效果保持</span>
+        系统效果能否长期保持，取决于「误报复核 → 规则调整 →
+        数据回流」这一循环是否有人执行。建议合同明确甲方每周提供一次误报统计，乙方据此进行规则与模型优化。
+      </div>
+    </section>
 
-<!-- ================= 12 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">12</span>投资概算</h2>
+    <!-- ================= 12 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">12</span>投资概算</h2>
 
-  <div class="lead">
-    工程总投资 100 万元，含前端设备、网络传输、边缘计算、存储、施工材料与人工、算法开发、平台软件、集成联调、试运行培训、项目管理与两年质保，并预留 8% 预备费。
-  </div>
+      <div class="lead">
+        工程总投资 100
+        万元，含前端设备、网络传输、边缘计算、存储、施工材料与人工、算法开发、平台软件、集成联调、试运行培训、项目管理与两年质保，并预留
+        8% 预备费。
+      </div>
 
-  <h3>12.1 总概算</h3>
-  <table>
-    <thead><tr><th style="width:6%">序</th><th style="width:22%">费用项</th><th style="width:42%">主要内容</th><th style="width:15%">金额（万元）</th><th>占比</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td class="k">前端设备</td><td>400 万枪机 52 台、球机 8 台、支架电源</td><td>9.5</td><td>9.5%</td></tr>
-      <tr><td>2</td><td class="k">网络设备</td><td>24 口 PoE 交换机 4 台、万兆汇聚 2 台、光模块</td><td>3.5</td><td>3.5%</td></tr>
-      <tr><td>3</td><td class="k">边缘推理</td><td>AI 边缘盒 4 台（每台约 15 路）</td><td>3.8</td><td>3.8%</td></tr>
-      <tr><td>4</td><td class="k">管理服务器</td><td>平台与事件库服务器 1 台</td><td>2.8</td><td>2.8%</td></tr>
-      <tr><td>5</td><td class="k">存储</td><td>RAID6，裸容量 96TB，30 天录像</td><td>9.5</td><td>9.5%</td></tr>
-      <tr><td>6</td><td class="k">机房与供电</td><td>机柜、PDU、UPS、理线</td><td>1.6</td><td>1.6%</td></tr>
-      <tr><td>7</td><td class="k">施工材料</td><td>网线、桥架、穿管、立杆、辅材</td><td>10.8</td><td>10.8%</td></tr>
-      <tr><td>8</td><td class="k">施工人工</td><td>布管布线、设备安装、调试人工</td><td>7.5</td><td>7.5%</td></tr>
-      <tr><td>9</td><td class="k">算法开发</td><td>数据标注、模型训练、测试评估、边缘适配</td><td>19.0</td><td>19.0%</td></tr>
-      <tr><td>10</td><td class="k">平台软件</td><td>视频管理、告警平台、60 路授权</td><td>9.0</td><td>9.0%</td></tr>
-      <tr><td>11</td><td class="k">集成联调</td><td>系统对接、逐点标定、压力测试</td><td>4.5</td><td>4.5%</td></tr>
-      <tr><td>12</td><td class="k">试运行与培训</td><td>4 周试运行、误报复核、操作培训</td><td>2.5</td><td>2.5%</td></tr>
-      <tr><td>13</td><td class="k">项目管理与质保</td><td>项目管理、资料整理、两年质保服务</td><td>8.0</td><td>8.0%</td></tr>
-      <tr><td>14</td><td class="k">预备费</td><td>现场变更、材料价格波动</td><td>8.0</td><td>8.0%</td></tr>
-      <tr><td></td><td class="k">合计</td><td>—</td><td><b>100.0</b></td><td><b>100%</b></td></tr>
-    </tbody>
-  </table>
+      <h3>12.1 总概算</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 6%">序</th>
+            <th style="width: 22%">费用项</th>
+            <th style="width: 42%">主要内容</th>
+            <th style="width: 15%">金额（万元）</th>
+            <th>占比</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="k">前端设备</td>
+            <td>400 万枪机 52 台、球机 8 台、支架电源</td>
+            <td>9.5</td>
+            <td>9.5%</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="k">网络设备</td>
+            <td>24 口 PoE 交换机 4 台、万兆汇聚 2 台、光模块</td>
+            <td>3.5</td>
+            <td>3.5%</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="k">边缘推理</td>
+            <td>AI 边缘盒 4 台（每台约 15 路）</td>
+            <td>3.8</td>
+            <td>3.8%</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="k">管理服务器</td>
+            <td>平台与事件库服务器 1 台</td>
+            <td>2.8</td>
+            <td>2.8%</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td class="k">存储</td>
+            <td>RAID6，裸容量 96TB，30 天录像</td>
+            <td>9.5</td>
+            <td>9.5%</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="k">机房与供电</td>
+            <td>机柜、PDU、UPS、理线</td>
+            <td>1.6</td>
+            <td>1.6%</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td class="k">施工材料</td>
+            <td>网线、桥架、穿管、立杆、辅材</td>
+            <td>10.8</td>
+            <td>10.8%</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td class="k">施工人工</td>
+            <td>布管布线、设备安装、调试人工</td>
+            <td>7.5</td>
+            <td>7.5%</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td class="k">算法开发</td>
+            <td>数据标注、模型训练、测试评估、边缘适配</td>
+            <td>19.0</td>
+            <td>19.0%</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td class="k">平台软件</td>
+            <td>视频管理、告警平台、60 路授权</td>
+            <td>9.0</td>
+            <td>9.0%</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td class="k">集成联调</td>
+            <td>系统对接、逐点标定、压力测试</td>
+            <td>4.5</td>
+            <td>4.5%</td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td class="k">试运行与培训</td>
+            <td>4 周试运行、误报复核、操作培训</td>
+            <td>2.5</td>
+            <td>2.5%</td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td class="k">项目管理与质保</td>
+            <td>项目管理、资料整理、两年质保服务</td>
+            <td>8.0</td>
+            <td>8.0%</td>
+          </tr>
+          <tr>
+            <td>14</td>
+            <td class="k">预备费</td>
+            <td>现场变更、材料价格波动</td>
+            <td>8.0</td>
+            <td>8.0%</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td class="k">合计</td>
+            <td>—</td>
+            <td><b>100.0</b></td>
+            <td><b>100%</b></td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>12.2 主要设备单价明细</h3>
-  <table>
-    <thead><tr><th style="width:30%">设备 / 服务</th><th style="width:12%">数量</th><th style="width:14%">单价（元）</th><th>说明</th></tr></thead>
-    <tbody>
-      <tr><td class="k">400 万星光枪机</td><td>52 台</td><td>1,250</td><td>含支架，按点位调整</td></tr>
-      <tr><td class="k">400 万球机</td><td>8 台</td><td>3,000</td><td>装卸区与室外大范围</td></tr>
-      <tr><td class="k">24 口千兆 PoE 交换机</td><td>4 台</td><td>5,200</td><td>按区域分布</td></tr>
-      <tr><td class="k">万兆汇聚交换机</td><td>2 台</td><td>6,000</td><td>双链路冗余</td></tr>
-      <tr><td class="k">AI 边缘盒（Orin NX 16GB）</td><td>4 台</td><td>9,500</td><td>每台约 15 路</td></tr>
-      <tr><td class="k">管理服务器</td><td>1 台</td><td>28,000</td><td>平台、事件库、NTP</td></tr>
-      <tr><td class="k">存储阵列（96TB 裸容量）</td><td>1 套</td><td>95,000</td><td>RAID6，30 天录像</td></tr>
-      <tr><td class="k">机柜 / UPS / PDU</td><td>1 套</td><td>16,000</td><td>UPS 支撑 30 分钟</td></tr>
-      <tr><td class="k">Cat6 网线</td><td>5,500m</td><td>3 / m</td><td>按实际路由调整</td></tr>
-      <tr><td class="k">桥架</td><td>600m</td><td>80 / m</td><td>车间与室外主通道</td></tr>
-      <tr><td class="k">穿管</td><td>700m</td><td>25 / m</td><td>室外与埋地</td></tr>
-      <tr><td class="k">立杆（含基础）</td><td>8 根</td><td>1,800</td><td>室外作业区与道路</td></tr>
-    </tbody>
-  </table>
+      <h3>12.2 主要设备单价明细</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%">设备 / 服务</th>
+            <th style="width: 12%">数量</th>
+            <th style="width: 14%">单价（元）</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">400 万星光枪机</td>
+            <td>52 台</td>
+            <td>1,250</td>
+            <td>含支架，按点位调整</td>
+          </tr>
+          <tr>
+            <td class="k">400 万球机</td>
+            <td>8 台</td>
+            <td>3,000</td>
+            <td>装卸区与室外大范围</td>
+          </tr>
+          <tr>
+            <td class="k">24 口千兆 PoE 交换机</td>
+            <td>4 台</td>
+            <td>5,200</td>
+            <td>按区域分布</td>
+          </tr>
+          <tr>
+            <td class="k">万兆汇聚交换机</td>
+            <td>2 台</td>
+            <td>6,000</td>
+            <td>双链路冗余</td>
+          </tr>
+          <tr>
+            <td class="k">AI 边缘盒（Orin NX 16GB）</td>
+            <td>4 台</td>
+            <td>9,500</td>
+            <td>每台约 15 路</td>
+          </tr>
+          <tr>
+            <td class="k">管理服务器</td>
+            <td>1 台</td>
+            <td>28,000</td>
+            <td>平台、事件库、NTP</td>
+          </tr>
+          <tr>
+            <td class="k">存储阵列（96TB 裸容量）</td>
+            <td>1 套</td>
+            <td>95,000</td>
+            <td>RAID6，30 天录像</td>
+          </tr>
+          <tr>
+            <td class="k">机柜 / UPS / PDU</td>
+            <td>1 套</td>
+            <td>16,000</td>
+            <td>UPS 支撑 30 分钟</td>
+          </tr>
+          <tr>
+            <td class="k">Cat6 网线</td>
+            <td>5,500m</td>
+            <td>3 / m</td>
+            <td>按实际路由调整</td>
+          </tr>
+          <tr>
+            <td class="k">桥架</td>
+            <td>600m</td>
+            <td>80 / m</td>
+            <td>车间与室外主通道</td>
+          </tr>
+          <tr>
+            <td class="k">穿管</td>
+            <td>700m</td>
+            <td>25 / m</td>
+            <td>室外与埋地</td>
+          </tr>
+          <tr>
+            <td class="k">立杆（含基础）</td>
+            <td>8 根</td>
+            <td>1,800</td>
+            <td>室外作业区与道路</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>12.3 概算说明</h3>
-  <table>
-    <thead><tr><th style="width:24%">项目</th><th>说明</th></tr></thead>
-    <tbody>
-      <tr><td class="k">价格口径</td><td>2026 年市场参考价，含税，含运输与安装辅材</td></tr>
-      <tr><td class="k">算法占比</td><td>19%，主要成本为标注（约 1.4 万个头部与帽子实例）与三轮训练调优</td></tr>
-      <tr><td class="k">不含内容</td><td>土建与装修、原有网络改造、电力增容、人员身份识别功能</td></tr>
-      <tr><td class="k">预备费</td><td>8%，用于现场点位调整、立杆增减等不可预见项</td></tr>
-      <tr><td class="k">质保</td><td>两年，含硬件质保、软件维护、每年两次模型迭代</td></tr>
-    </tbody>
-  </table>
+      <h3>12.3 概算说明</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">项目</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">价格口径</td>
+            <td>2026 年市场参考价，含税，含运输与安装辅材</td>
+          </tr>
+          <tr>
+            <td class="k">算法占比</td>
+            <td>19%，主要成本为标注（约 1.4 万个头部与帽子实例）与三轮训练调优</td>
+          </tr>
+          <tr>
+            <td class="k">不含内容</td>
+            <td>土建与装修、原有网络改造、电力增容、人员身份识别功能</td>
+          </tr>
+          <tr>
+            <td class="k">预备费</td>
+            <td>8%，用于现场点位调整、立杆增减等不可预见项</td>
+          </tr>
+          <tr>
+            <td class="k">质保</td>
+            <td>两年，含硬件质保、软件维护、每年两次模型迭代</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>12.4 付款方式</h3>
-  <table>
-    <thead><tr><th style="width:22%">节点</th><th style="width:14%">比例</th><th>触发条件</th></tr></thead>
-    <tbody>
-      <tr><td class="k">预付款</td><td>30%</td><td>合同签订、施工图确认</td></tr>
-      <tr><td class="k">到货款</td><td>30%</td><td>设备到场并验收合格</td></tr>
-      <tr><td class="k">初验款</td><td>30%</td><td>系统联调完成、试运行达标</td></tr>
-      <tr><td class="k">终验款</td><td>10%</td><td>验收报告签字、资料移交完成</td></tr>
-    </tbody>
-  </table>
+      <h3>12.4 付款方式</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">节点</th>
+            <th style="width: 14%">比例</th>
+            <th>触发条件</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">预付款</td>
+            <td>30%</td>
+            <td>合同签订、施工图确认</td>
+          </tr>
+          <tr>
+            <td class="k">到货款</td>
+            <td>30%</td>
+            <td>设备到场并验收合格</td>
+          </tr>
+          <tr>
+            <td class="k">初验款</td>
+            <td>30%</td>
+            <td>系统联调完成、试运行达标</td>
+          </tr>
+          <tr>
+            <td class="k">终验款</td>
+            <td>10%</td>
+            <td>验收报告签字、资料移交完成</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>12.5 甲方配合事项</h3>
-  <table>
-    <thead><tr><th style="width:26%">事项</th><th>说明</th></tr></thead>
-    <tbody>
-      <tr><td class="k">场地与通道</td><td>提供施工场地、机房位置、登高与动火作业许可</td></tr>
-      <tr><td class="k">供电与网络</td><td>提供机房供电接入点与可用网络链路</td></tr>
-      <tr><td class="k">数据配合</td><td>提供不少于 3 天的现场视频用于算法验证与训练</td></tr>
-      <tr><td class="k">人员配合</td><td>指定项目对接人，组织人员参加培训与验收</td></tr>
-      <tr><td class="k">运行配合</td><td>安排人员每日复核告警，每周提供误报统计</td></tr>
-    </tbody>
-  </table>
-</section>
+      <h3>12.5 甲方配合事项</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%">事项</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">场地与通道</td>
+            <td>提供施工场地、机房位置、登高与动火作业许可</td>
+          </tr>
+          <tr>
+            <td class="k">供电与网络</td>
+            <td>提供机房供电接入点与可用网络链路</td>
+          </tr>
+          <tr>
+            <td class="k">数据配合</td>
+            <td>提供不少于 3 天的现场视频用于算法验证与训练</td>
+          </tr>
+          <tr>
+            <td class="k">人员配合</td>
+            <td>指定项目对接人，组织人员参加培训与验收</td>
+          </tr>
+          <tr>
+            <td class="k">运行配合</td>
+            <td>安排人员每日复核告警，每周提供误报统计</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-<!-- ================= 附录 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">A</span>附录</h2>
+    <!-- ================= 附录 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">A</span>附录</h2>
 
-  <h3>A.1 主要设备材料清单</h3>
-  <table>
-    <thead><tr><th style="width:32%">名称</th><th style="width:16%">数量</th><th>备注</th></tr></thead>
-    <tbody>
-      <tr><td class="k">400 万星光枪机</td><td>52 台</td><td>含支架，按点位实际微调</td></tr>
-      <tr><td class="k">400 万球机</td><td>8 台</td><td>装卸区与室外大范围</td></tr>
-      <tr><td class="k">24 口千兆 PoE 交换机</td><td>4 台</td><td>按区域分布</td></tr>
-      <tr><td class="k">万兆汇聚交换机</td><td>2 台</td><td>双链路冗余</td></tr>
-      <tr><td class="k">AI 边缘盒</td><td>4 台</td><td>每台约 15 路</td></tr>
-      <tr><td class="k">管理服务器</td><td>1 台</td><td>平台、事件库、NTP</td></tr>
-      <tr><td class="k">存储阵列</td><td>96TB 裸容量</td><td>RAID6，30 天录像</td></tr>
-      <tr><td class="k">机柜 / UPS / PDU</td><td>1 套</td><td>UPS 支撑 30 分钟</td></tr>
-      <tr><td class="k">Cat6 网线</td><td>约 5,500m</td><td>按实际路由调整</td></tr>
-      <tr><td class="k">桥架 / 穿管</td><td>约 1,300m</td><td>车间与室外主通道</td></tr>
-      <tr><td class="k">立杆（含基础）</td><td>8 根</td><td>室外作业区与道路</td></tr>
-      <tr><td class="k">防雷器 / 接地材料</td><td>1 批</td><td>立杆与室外点位</td></tr>
-    </tbody>
-  </table>
+      <h3>A.1 主要设备材料清单</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 32%">名称</th>
+            <th style="width: 16%">数量</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">400 万星光枪机</td>
+            <td>52 台</td>
+            <td>含支架，按点位实际微调</td>
+          </tr>
+          <tr>
+            <td class="k">400 万球机</td>
+            <td>8 台</td>
+            <td>装卸区与室外大范围</td>
+          </tr>
+          <tr>
+            <td class="k">24 口千兆 PoE 交换机</td>
+            <td>4 台</td>
+            <td>按区域分布</td>
+          </tr>
+          <tr>
+            <td class="k">万兆汇聚交换机</td>
+            <td>2 台</td>
+            <td>双链路冗余</td>
+          </tr>
+          <tr>
+            <td class="k">AI 边缘盒</td>
+            <td>4 台</td>
+            <td>每台约 15 路</td>
+          </tr>
+          <tr>
+            <td class="k">管理服务器</td>
+            <td>1 台</td>
+            <td>平台、事件库、NTP</td>
+          </tr>
+          <tr>
+            <td class="k">存储阵列</td>
+            <td>96TB 裸容量</td>
+            <td>RAID6，30 天录像</td>
+          </tr>
+          <tr>
+            <td class="k">机柜 / UPS / PDU</td>
+            <td>1 套</td>
+            <td>UPS 支撑 30 分钟</td>
+          </tr>
+          <tr>
+            <td class="k">Cat6 网线</td>
+            <td>约 5,500m</td>
+            <td>按实际路由调整</td>
+          </tr>
+          <tr>
+            <td class="k">桥架 / 穿管</td>
+            <td>约 1,300m</td>
+            <td>车间与室外主通道</td>
+          </tr>
+          <tr>
+            <td class="k">立杆（含基础）</td>
+            <td>8 根</td>
+            <td>室外作业区与道路</td>
+          </tr>
+          <tr>
+            <td class="k">防雷器 / 接地材料</td>
+            <td>1 批</td>
+            <td>立杆与室外点位</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>A.2 点位清单模板</h3>
-  <table>
-    <thead><tr><th style="width:10%">编号</th><th style="width:18%">区域</th><th style="width:12%">类型</th><th style="width:12%">高度</th><th style="width:10%">焦距</th><th>IP 地址</th><th>规则</th></tr></thead>
-    <tbody>
-      <tr><td>P-01</td><td>1# 车间东</td><td>枪机</td><td>3.8m</td><td>6mm</td><td>10.10.1.11</td><td>安全帽</td></tr>
-      <tr><td>P-02</td><td>1# 车间中</td><td>枪机</td><td>3.8m</td><td>6mm</td><td>10.10.1.12</td><td>安全帽</td></tr>
-      <tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
-      <tr><td>P-55</td><td>门岗</td><td>半球</td><td>3.0m</td><td>4mm</td><td>10.10.4.11</td><td>离岗 3min</td></tr>
-    </tbody>
-  </table>
-  <p>点位清单在勘察完成后逐点填写，作为施工与标定的依据，验收时逐项核对。</p>
+      <h3>A.2 点位清单模板</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 10%">编号</th>
+            <th style="width: 18%">区域</th>
+            <th style="width: 12%">类型</th>
+            <th style="width: 12%">高度</th>
+            <th style="width: 10%">焦距</th>
+            <th>IP 地址</th>
+            <th>规则</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>P-01</td>
+            <td>1# 车间东</td>
+            <td>枪机</td>
+            <td>3.8m</td>
+            <td>6mm</td>
+            <td>10.10.1.11</td>
+            <td>安全帽</td>
+          </tr>
+          <tr>
+            <td>P-02</td>
+            <td>1# 车间中</td>
+            <td>枪机</td>
+            <td>3.8m</td>
+            <td>6mm</td>
+            <td>10.10.1.12</td>
+            <td>安全帽</td>
+          </tr>
+          <tr>
+            <td>…</td>
+            <td>…</td>
+            <td>…</td>
+            <td>…</td>
+            <td>…</td>
+            <td>…</td>
+            <td>…</td>
+          </tr>
+          <tr>
+            <td>P-55</td>
+            <td>门岗</td>
+            <td>半球</td>
+            <td>3.0m</td>
+            <td>4mm</td>
+            <td>10.10.4.11</td>
+            <td>离岗 3min</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>点位清单在勘察完成后逐点填写，作为施工与标定的依据，验收时逐项核对。</p>
 
-  <h3>A.3 术语表</h3>
-  <table>
-    <thead><tr><th style="width:22%">术语</th><th>说明</th></tr></thead>
-    <tbody>
-      <tr><td class="k">YOLO11</td><td>单阶段目标检测模型，一次推理同时输出目标位置与类别</td></tr>
-      <tr><td class="k">track_id</td><td>跟踪器为同一目标在连续帧中分配的固定编号</td></tr>
-      <tr><td class="k">召回率</td><td>真实事件中被检出的比例，衡量漏报</td></tr>
-      <tr><td class="k">误报率</td><td>送出的告警中实际不成立的比例</td></tr>
-      <tr><td class="k">ROI</td><td>感兴趣区域，本方案中指作业区或岗位区域的多边形</td></tr>
-      <tr><td class="k">TensorRT</td><td>NVIDIA 推理加速引擎，与设备型号绑定</td></tr>
-      <tr><td class="k">PoE</td><td>以太网供电，一根网线同时传输数据与电力</td></tr>
-      <tr><td class="k">NTP</td><td>网络时间协议，用于全设备统一授时</td></tr>
-    </tbody>
-  </table>
-</section>
-
-</body>
+      <h3>A.3 术语表</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">术语</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">YOLO11</td>
+            <td>单阶段目标检测模型，一次推理同时输出目标位置与类别</td>
+          </tr>
+          <tr>
+            <td class="k">track_id</td>
+            <td>跟踪器为同一目标在连续帧中分配的固定编号</td>
+          </tr>
+          <tr>
+            <td class="k">召回率</td>
+            <td>真实事件中被检出的比例，衡量漏报</td>
+          </tr>
+          <tr>
+            <td class="k">误报率</td>
+            <td>送出的告警中实际不成立的比例</td>
+          </tr>
+          <tr>
+            <td class="k">ROI</td>
+            <td>感兴趣区域，本方案中指作业区或岗位区域的多边形</td>
+          </tr>
+          <tr>
+            <td class="k">TensorRT</td>
+            <td>NVIDIA 推理加速引擎，与设备型号绑定</td>
+          </tr>
+          <tr>
+            <td class="k">PoE</td>
+            <td>以太网供电，一根网线同时传输数据与电力</td>
+          </tr>
+          <tr>
+            <td class="k">NTP</td>
+            <td>网络时间协议，用于全设备统一授时</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </body>
 </html>
