@@ -1,379 +1,881 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<title>工厂安防视觉算法系统技术方案</title>
-<style>
-  * { box-sizing: border-box; }
-  @page { size: A4; margin: 17mm 15mm 16mm 15mm; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
-    font-size: 10pt; line-height: 1.72; color: #1f2933;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-  }
-  p { margin: 6px 0 10px; text-align: justify; }
-  b, strong { color: #0f2d4a; }
-  ul, ol { margin: 6px 0 12px; padding-left: 20px; }
-  li { margin: 3px 0; }
+  <head>
+    <meta charset="utf-8" />
+    <title>工厂安防视觉算法系统技术方案</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      @page {
+        size: A4;
+        margin: 17mm 15mm 16mm 15mm;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        font-size: 10pt;
+        line-height: 1.72;
+        color: #1f2933;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      p {
+        margin: 6px 0 10px;
+        text-align: justify;
+      }
+      b,
+      strong {
+        color: #0f2d4a;
+      }
+      ul,
+      ol {
+        margin: 6px 0 12px;
+        padding-left: 20px;
+      }
+      li {
+        margin: 3px 0;
+      }
 
-  /* ---------- 封面 ---------- */
-  .cover { height: 256mm; display: flex; flex-direction: column; page-break-after: always; }
-  .cover .topbar { height: 7mm; background: #12324f; }
-  .cover .accent { height: 2mm; background: #2b6cb0; margin-bottom: 40mm; }
-  .cover .tag {
-    display: inline-block; font-size: 9pt; letter-spacing: 3px; color: #2b6cb0;
-    border: 1px solid #b9cfe6; padding: 3px 10px; margin-bottom: 14mm;
-  }
-  .cover h1 { font-size: 30pt; line-height: 1.35; color: #0f2d4a; margin: 0 0 6mm; letter-spacing: 1px; }
-  .cover h2 { font-size: 12pt; font-weight: 400; color: #4a5f73; margin: 0 0 26mm; line-height: 1.9; }
-  .cover .meta { width: 88mm; border-collapse: collapse; font-size: 9.5pt; }
-  .cover .meta td { padding: 5px 0; border-bottom: 1px solid #e3e9ef; }
-  .cover .meta td:first-child { color: #7b8b9a; width: 26mm; }
-  .cover .spacer { flex: 1; }
-  .cover .foot { font-size: 8.5pt; color: #8a97a4; border-top: 2px solid #12324f; padding-top: 8px; }
+      /* ---------- 封面 ---------- */
+      .cover {
+        height: 256mm;
+        display: flex;
+        flex-direction: column;
+        page-break-after: always;
+      }
+      .cover .topbar {
+        height: 7mm;
+        background: #12324f;
+      }
+      .cover .accent {
+        height: 2mm;
+        background: #2b6cb0;
+        margin-bottom: 40mm;
+      }
+      .cover .tag {
+        display: inline-block;
+        font-size: 9pt;
+        letter-spacing: 3px;
+        color: #2b6cb0;
+        border: 1px solid #b9cfe6;
+        padding: 3px 10px;
+        margin-bottom: 14mm;
+      }
+      .cover h1 {
+        font-size: 30pt;
+        line-height: 1.35;
+        color: #0f2d4a;
+        margin: 0 0 6mm;
+        letter-spacing: 1px;
+      }
+      .cover h2 {
+        font-size: 12pt;
+        font-weight: 400;
+        color: #4a5f73;
+        margin: 0 0 26mm;
+        line-height: 1.9;
+      }
+      .cover .meta {
+        width: 88mm;
+        border-collapse: collapse;
+        font-size: 9.5pt;
+      }
+      .cover .meta td {
+        padding: 5px 0;
+        border-bottom: 1px solid #e3e9ef;
+      }
+      .cover .meta td:first-child {
+        color: #7b8b9a;
+        width: 26mm;
+      }
+      .cover .spacer {
+        flex: 1;
+      }
+      .cover .foot {
+        font-size: 8.5pt;
+        color: #8a97a4;
+        border-top: 2px solid #12324f;
+        padding-top: 8px;
+      }
 
-  /* ---------- 章节 ---------- */
-  .chapter { page-break-before: always; }
-  .chapter.first { page-break-before: avoid; }
-  h2.sec {
-    font-size: 17pt; color: #0f2d4a; margin: 0 0 14px; padding: 0 0 8px;
-    border-bottom: 2px solid #12324f; page-break-after: avoid;
-  }
-  h2.sec .num {
-    display: inline-block; background: #12324f; color: #fff; font-size: 11pt;
-    padding: 2px 9px; margin-right: 10px; vertical-align: 3px; border-radius: 2px;
-  }
-  h3 {
-    font-size: 12pt; color: #1a4a7a; margin: 18px 0 8px;
-    padding-left: 9px; border-left: 4px solid #2b6cb0; page-break-after: avoid;
-  }
-  h4 { font-size: 10.5pt; color: #26405a; margin: 14px 0 6px; page-break-after: avoid; }
+      /* ---------- 章节 ---------- */
+      .chapter {
+        page-break-before: always;
+      }
+      .chapter.first {
+        page-break-before: avoid;
+      }
+      h2.sec {
+        font-size: 17pt;
+        color: #0f2d4a;
+        margin: 0 0 14px;
+        padding: 0 0 8px;
+        border-bottom: 2px solid #12324f;
+        page-break-after: avoid;
+      }
+      h2.sec .num {
+        display: inline-block;
+        background: #12324f;
+        color: #fff;
+        font-size: 11pt;
+        padding: 2px 9px;
+        margin-right: 10px;
+        vertical-align: 3px;
+        border-radius: 2px;
+      }
+      h3 {
+        font-size: 12pt;
+        color: #1a4a7a;
+        margin: 18px 0 8px;
+        padding-left: 9px;
+        border-left: 4px solid #2b6cb0;
+        page-break-after: avoid;
+      }
+      h4 {
+        font-size: 10.5pt;
+        color: #26405a;
+        margin: 14px 0 6px;
+        page-break-after: avoid;
+      }
 
-  /* ---------- 表格 ---------- */
-  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 8px 0 14px; line-height: 1.55; }
-  th {
-    background: #e9f1f8; color: #0f2d4a; font-weight: 600; text-align: left;
-    border: 1px solid #c7d8e8; padding: 5px 7px;
-  }
-  td { border: 1px solid #d8e1ea; padding: 5px 7px; vertical-align: top; }
-  tr { page-break-inside: avoid; }
-  tbody tr:nth-child(even) td { background: #fafcfe; }
-  td.k { color: #26405a; font-weight: 600; background: #f4f8fc; }
+      /* ---------- 表格 ---------- */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.8pt;
+        margin: 8px 0 14px;
+        line-height: 1.55;
+      }
+      th {
+        background: #e9f1f8;
+        color: #0f2d4a;
+        font-weight: 600;
+        text-align: left;
+        border: 1px solid #c7d8e8;
+        padding: 5px 7px;
+      }
+      td {
+        border: 1px solid #d8e1ea;
+        padding: 5px 7px;
+        vertical-align: top;
+      }
+      tr {
+        page-break-inside: avoid;
+      }
+      tbody tr:nth-child(even) td {
+        background: #fafcfe;
+      }
+      td.k {
+        color: #26405a;
+        font-weight: 600;
+        background: #f4f8fc;
+      }
 
-  /* ---------- 提示框 ---------- */
-  .box {
-    background: #f4f8fc; border-left: 3px solid #2b6cb0;
-    padding: 8px 12px; margin: 10px 0 12px; font-size: 9.5pt;
-    page-break-inside: avoid;
-  }
-  .box.warn { background: #fdf7ef; border-left-color: #c9821f; }
-  .box .lab { font-weight: 700; color: #0f2d4a; margin-right: 6px; }
-  .box.warn .lab { color: #8a5610; }
+      /* ---------- 提示框 ---------- */
+      .box {
+        background: #f4f8fc;
+        border-left: 3px solid #2b6cb0;
+        padding: 8px 12px;
+        margin: 10px 0 12px;
+        font-size: 9.5pt;
+        page-break-inside: avoid;
+      }
+      .box.warn {
+        background: #fdf7ef;
+        border-left-color: #c9821f;
+      }
+      .box .lab {
+        font-weight: 700;
+        color: #0f2d4a;
+        margin-right: 6px;
+      }
+      .box.warn .lab {
+        color: #8a5610;
+      }
 
-  /* ---------- 架构图 ---------- */
-  .arch { margin: 10px 0 16px; page-break-inside: avoid; }
-  .arch-row { display: flex; align-items: stretch; gap: 5px; margin-bottom: 6px; }
-  .node {
-    flex: 1; border: 1px solid #b9cfe6; background: #f7fafd; text-align: center;
-    padding: 7px 3px; font-size: 8.6pt; font-weight: 600; color: #12324f; line-height: 1.5;
-  }
-  .node span { display: block; font-size: 7.6pt; font-weight: 400; color: #6b7c8c; }
-  .node.hl { background: #e9f1f8; border-color: #2b6cb0; }
-  .arrow { display: flex; align-items: center; color: #2b6cb0; font-size: 11pt; font-weight: 700; }
+      /* ---------- 架构图 ---------- */
+      .arch {
+        margin: 10px 0 16px;
+        page-break-inside: avoid;
+      }
+      .arch-row {
+        display: flex;
+        align-items: stretch;
+        gap: 5px;
+        margin-bottom: 6px;
+      }
+      .node {
+        flex: 1;
+        border: 1px solid #b9cfe6;
+        background: #f7fafd;
+        text-align: center;
+        padding: 7px 3px;
+        font-size: 8.6pt;
+        font-weight: 600;
+        color: #12324f;
+        line-height: 1.5;
+      }
+      .node span {
+        display: block;
+        font-size: 7.6pt;
+        font-weight: 400;
+        color: #6b7c8c;
+      }
+      .node.hl {
+        background: #e9f1f8;
+        border-color: #2b6cb0;
+      }
+      .arrow {
+        display: flex;
+        align-items: center;
+        color: #2b6cb0;
+        font-size: 11pt;
+        font-weight: 700;
+      }
 
-  pre.flow {
-    background: #f7f9fb; border: 1px solid #dfe7ef; padding: 9px 11px;
-    font-family: Consolas, "Microsoft YaHei", monospace; font-size: 8.4pt;
-    line-height: 1.85; color: #26405a; margin: 8px 0 14px; white-space: pre-wrap;
-    page-break-inside: avoid;
-  }
-  pre.code {
-    background: #f7f9fb; border: 1px solid #dfe7ef; padding: 8px 11px;
-    font-family: Consolas, monospace; font-size: 8.4pt; line-height: 1.7;
-    color: #243b53; margin: 8px 0 12px; page-break-inside: avoid;
-  }
-  code { font-family: Consolas, monospace; background: #eef2f6; padding: 1px 4px; font-size: 8.8pt; }
+      pre.flow {
+        background: #f7f9fb;
+        border: 1px solid #dfe7ef;
+        padding: 9px 11px;
+        font-family: Consolas, "Microsoft YaHei", monospace;
+        font-size: 8.4pt;
+        line-height: 1.85;
+        color: #26405a;
+        margin: 8px 0 14px;
+        white-space: pre-wrap;
+        page-break-inside: avoid;
+      }
+      pre.code {
+        background: #f7f9fb;
+        border: 1px solid #dfe7ef;
+        padding: 8px 11px;
+        font-family: Consolas, monospace;
+        font-size: 8.4pt;
+        line-height: 1.7;
+        color: #243b53;
+        margin: 8px 0 12px;
+        page-break-inside: avoid;
+      }
+      code {
+        font-family: Consolas, monospace;
+        background: #eef2f6;
+        padding: 1px 4px;
+        font-size: 8.8pt;
+      }
 
-  /* ---------- 目录 ---------- */
-  .toc { page-break-after: always; }
-  .toc h2 { font-size: 17pt; color: #0f2d4a; border-bottom: 2px solid #12324f; padding-bottom: 8px; margin-bottom: 16px; }
-  .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
-  .toc > ol > li { counter-increment: toc; font-size: 10.5pt; color: #12324f; padding: 6px 0; border-bottom: 1px dashed #dde5ed; }
-  .toc > ol > li::before { content: counter(toc) ". "; font-weight: 700; }
-  .toc .sub { display: block; font-size: 9pt; color: #6b7c8c; padding-left: 16px; margin-top: 3px; }
-  .toc .note { margin-top: 26px; font-size: 9pt; color: #6b7c8c; line-height: 1.9; }
+      /* ---------- 目录 ---------- */
+      .toc {
+        page-break-after: always;
+      }
+      .toc h2 {
+        font-size: 17pt;
+        color: #0f2d4a;
+        border-bottom: 2px solid #12324f;
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+      }
+      .toc ol {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        counter-reset: toc;
+      }
+      .toc > ol > li {
+        counter-increment: toc;
+        font-size: 10.5pt;
+        color: #12324f;
+        padding: 6px 0;
+        border-bottom: 1px dashed #dde5ed;
+      }
+      .toc > ol > li::before {
+        content: counter(toc) ". ";
+        font-weight: 700;
+      }
+      .toc .sub {
+        display: block;
+        font-size: 9pt;
+        color: #6b7c8c;
+        padding-left: 16px;
+        margin-top: 3px;
+      }
+      .toc .note {
+        margin-top: 26px;
+        font-size: 9pt;
+        color: #6b7c8c;
+        line-height: 1.9;
+      }
 
-  .lead { font-size: 10.5pt; color: #33475b; background: #f4f8fc; border-left: 3px solid #12324f; padding: 9px 13px; margin-bottom: 14px; }
-  .tag-sm { display:inline-block; font-size: 7.6pt; color:#2b6cb0; border:1px solid #b9cfe6; padding:0 5px; border-radius:2px; margin-left:4px; vertical-align:1px;}
-</style>
-</head>
-<body>
+      .lead {
+        font-size: 10.5pt;
+        color: #33475b;
+        background: #f4f8fc;
+        border-left: 3px solid #12324f;
+        padding: 9px 13px;
+        margin-bottom: 14px;
+      }
+      .tag-sm {
+        display: inline-block;
+        font-size: 7.6pt;
+        color: #2b6cb0;
+        border: 1px solid #b9cfe6;
+        padding: 0 5px;
+        border-radius: 2px;
+        margin-left: 4px;
+        vertical-align: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= 封面 ================= -->
+    <section class="cover">
+      <div class="topbar"></div>
+      <div class="accent"></div>
+      <div>
+        <div class="tag">技 术 方 案 建 议 书</div>
+        <h1>工厂安防视觉算法系统<br />建设方案</h1>
+        <h2>
+          基于 YOLO11 的算法训练、边缘部署与现场施工一体化设计<br />
+          含「单 YOLO」与「YOLO + 多模态大模型」双路线
+        </h2>
+      </div>
+      <div class="spacer"></div>
+      <table class="meta">
+        <tr>
+          <td>文档版本</td>
+          <td>V1.0</td>
+        </tr>
+        <tr>
+          <td>编制日期</td>
+          <td>2026 年 11 月 12 日</td>
+        </tr>
+        <tr>
+          <td>方案基线</td>
+          <td>单厂区 100 路 1080P（可按比例缩放）</td>
+        </tr>
+        <tr>
+          <td>算法框架</td>
+          <td>Ultralytics YOLO11（v8.3.163）</td>
+        </tr>
+        <tr>
+          <td>文档性质</td>
+          <td>技术方案，供立项评审与实施参考</td>
+        </tr>
+      </table>
+      <div class="foot">
+        本方案中的硬件承载路数、工期与造价均为工程估算值，须以现场勘察与 POC 实测结果校准后形成最终报价。
+      </div>
+    </section>
 
-<!-- ================= 封面 ================= -->
-<section class="cover">
-  <div class="topbar"></div>
-  <div class="accent"></div>
-  <div>
-    <div class="tag">技 术 方 案 建 议 书</div>
-    <h1>工厂安防视觉算法系统<br>建设方案</h1>
-    <h2>基于 YOLO11 的算法训练、边缘部署与现场施工一体化设计<br>
-        含「单 YOLO」与「YOLO + 多模态大模型」双路线</h2>
-  </div>
-  <div class="spacer"></div>
-  <table class="meta">
-    <tr><td>文档版本</td><td>V1.0</td></tr>
-    <tr><td>编制日期</td><td>2026 年 11 月 12 日</td></tr>
-    <tr><td>方案基线</td><td>单厂区 100 路 1080P（可按比例缩放）</td></tr>
-    <tr><td>算法框架</td><td>Ultralytics YOLO11（v8.3.163）</td></tr>
-    <tr><td>文档性质</td><td>技术方案，供立项评审与实施参考</td></tr>
-  </table>
-  <div class="foot">
-    本方案中的硬件承载路数、工期与造价均为工程估算值，须以现场勘察与 POC 实测结果校准后形成最终报价。
-  </div>
-</section>
+    <!-- ================= 目录 ================= -->
+    <section class="toc">
+      <h2>目 录</h2>
+      <ol>
+        <li>项目概述 <span class="sub">背景 · 建设目标 · 范围与假设</span></li>
+        <li>需求定义与算法能力边界 <span class="sub">告警清单 · 三类技术路线 · 能力结论</span></li>
+        <li>系统总体架构 <span class="sub">分层架构 · 五条设计原则</span></li>
+        <li>方案一：单 YOLO 方案 <span class="sub">技术栈 · 处理流程 · 硬件选型 · 误报控制 · 能力边界</span></li>
+        <li>方案二：YOLO + 多模态大模型 <span class="sub">分工原则 · 架构 · 场景 · 硬件成本 · 工程要点</span></li>
+        <li>
+          十阶段实施流程
+          <span class="sub">需求冻结 → 勘察 → 数据 → 训练 → 导出 → 接入 → 规则 → 告警 → 施工 → 试运行</span>
+        </li>
+        <li>
+          摄像头选型与现场施工 <span class="sub">选型标准 · 点位勘察 · 网络供电 · 安装规范 · 施工顺序 · 造价参考</span>
+        </li>
+        <li>资源核算 <span class="sub">算力 · 带宽 · 存储</span></li>
+        <li>项目计划与里程碑</li>
+        <li>验收标准</li>
+        <li>风险清单与合规要求</li>
+        <li>方案对比与实施建议</li>
+        <li>附录：设备清单参考 · 术语表</li>
+      </ol>
+      <div class="note">
+        <b>阅读建议：</b>决策者阅读第 1、2、4、5、9、10、12 章；算法与实施人员重点阅读第 3、6、7、8 章。<br />
+        <b>配套产物：</b>点位勘察表、标注规范、告警清单模板、设备 BOM 表，可在方案确认后同步输出。
+      </div>
+    </section>
 
-<!-- ================= 目录 ================= -->
-<section class="toc">
-  <h2>目 录</h2>
-  <ol>
-    <li>项目概述
-      <span class="sub">背景 · 建设目标 · 范围与假设</span></li>
-    <li>需求定义与算法能力边界
-      <span class="sub">告警清单 · 三类技术路线 · 能力结论</span></li>
-    <li>系统总体架构
-      <span class="sub">分层架构 · 五条设计原则</span></li>
-    <li>方案一：单 YOLO 方案
-      <span class="sub">技术栈 · 处理流程 · 硬件选型 · 误报控制 · 能力边界</span></li>
-    <li>方案二：YOLO + 多模态大模型
-      <span class="sub">分工原则 · 架构 · 场景 · 硬件成本 · 工程要点</span></li>
-    <li>十阶段实施流程
-      <span class="sub">需求冻结 → 勘察 → 数据 → 训练 → 导出 → 接入 → 规则 → 告警 → 施工 → 试运行</span></li>
-    <li>摄像头选型与现场施工
-      <span class="sub">选型标准 · 点位勘察 · 网络供电 · 安装规范 · 施工顺序 · 造价参考</span></li>
-    <li>资源核算
-      <span class="sub">算力 · 带宽 · 存储</span></li>
-    <li>项目计划与里程碑</li>
-    <li>验收标准</li>
-    <li>风险清单与合规要求</li>
-    <li>方案对比与实施建议</li>
-    <li>附录：设备清单参考 · 术语表</li>
-  </ol>
-  <div class="note">
-    <b>阅读建议：</b>决策者阅读第 1、2、4、5、9、10、12 章；算法与实施人员重点阅读第 3、6、7、8 章。<br>
-    <b>配套产物：</b>点位勘察表、标注规范、告警清单模板、设备 BOM 表，可在方案确认后同步输出。
-  </div>
-</section>
+    <!-- ================= 1 ================= -->
+    <section class="chapter first">
+      <h2 class="sec"><span class="num">1</span>项目概述</h2>
 
-<!-- ================= 1 ================= -->
-<section class="chapter first">
-  <h2 class="sec"><span class="num">1</span>项目概述</h2>
+      <h3>1.1 建设背景</h3>
+      <p>
+        工厂安防的核心矛盾是「看得见的点位越来越多，看得过来的人越来越少」。传统监控依赖人工盯屏与事后调录像，当点位超过
+        100 路时，人工值守已无法有效覆盖，事件发现往往滞后数小时。
+      </p>
+      <p>
+        基于深度学习的目标检测（YOLO）可以把视频从「需要人看的画面」转换为「结构化的事件」：画面里出现了什么目标、在什么位置、停留多久、是否越界。系统只在满足规则时推送告警，值守人员从「看
+        100 个画面」变成「处理 50 条有效事件」。
+      </p>
 
-  <h3>1.1 建设背景</h3>
-  <p>工厂安防的核心矛盾是「看得见的点位越来越多，看得过来的人越来越少」。传统监控依赖人工盯屏与事后调录像，当点位超过 100 路时，人工值守已无法有效覆盖，事件发现往往滞后数小时。</p>
-  <p>基于深度学习的目标检测（YOLO）可以把视频从「需要人看的画面」转换为「结构化的事件」：画面里出现了什么目标、在什么位置、停留多久、是否越界。系统只在满足规则时推送告警，值守人员从「看 100 个画面」变成「处理 50 条有效事件」。</p>
+      <h3>1.2 建设目标</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">层次</th>
+            <th style="width: 34%">目标</th>
+            <th>衡量方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">看得见</td>
+            <td>重点区域视频全覆盖，通道在线率 ≥ 99%</td>
+            <td>7×24 在线率统计、录像完整性抽查</td>
+          </tr>
+          <tr>
+            <td class="k">报得准</td>
+            <td>核心告警召回率 ≥ 95%，误报 ≤ 3 次/路/天</td>
+            <td>现场 7 天真实运行统计</td>
+          </tr>
+          <tr>
+            <td class="k">用得上</td>
+            <td>告警 3 秒内到达值班终端，支持复核与闭环</td>
+            <td>端到端延迟测量、事件处置记录</td>
+          </tr>
+          <tr>
+            <td class="k">可维护</td>
+            <td>规则可视化配置，模型支持热更新</td>
+            <td>运营人员可独立调整 ROI 与阈值</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>1.2 建设目标</h3>
-  <table>
-    <thead><tr><th style="width:22%">层次</th><th style="width:34%">目标</th><th>衡量方式</th></tr></thead>
-    <tbody>
-      <tr><td class="k">看得见</td><td>重点区域视频全覆盖，通道在线率 ≥ 99%</td><td>7×24 在线率统计、录像完整性抽查</td></tr>
-      <tr><td class="k">报得准</td><td>核心告警召回率 ≥ 95%，误报 ≤ 3 次/路/天</td><td>现场 7 天真实运行统计</td></tr>
-      <tr><td class="k">用得上</td><td>告警 3 秒内到达值班终端，支持复核与闭环</td><td>端到端延迟测量、事件处置记录</td></tr>
-      <tr><td class="k">可维护</td><td>规则可视化配置，模型支持热更新</td><td>运营人员可独立调整 ROI 与阈值</td></tr>
-    </tbody>
-  </table>
+      <h3>1.3 建设范围与前提假设</h3>
+      <ul>
+        <li><b>范围：</b>摄像机接入、边缘推理、规则引擎、告警平台、现场施工与调试。</li>
+        <li><b>规模基线：</b>单厂区 100 路 1080P，可按 32 / 64 / 128 路等比缩放。</li>
+        <li><b>网络前提：</b>厂区具备可施工的局域网条件，摄像头与推理设备同网段或经 VLAN 可达。</li>
+        <li><b>不含内容：</b>土建改造、消防系统改造、人脸身份识别（涉及敏感个人信息，需单独评估与授权）。</li>
+        <li><b>数据前提：</b>甲方提供不少于 3 天的现场真实视频用于算法验证；标注数据由乙方组织生产。</li>
+      </ul>
 
-  <h3>1.3 建设范围与前提假设</h3>
-  <ul>
-    <li><b>范围：</b>摄像机接入、边缘推理、规则引擎、告警平台、现场施工与调试。</li>
-    <li><b>规模基线：</b>单厂区 100 路 1080P，可按 32 / 64 / 128 路等比缩放。</li>
-    <li><b>网络前提：</b>厂区具备可施工的局域网条件，摄像头与推理设备同网段或经 VLAN 可达。</li>
-    <li><b>不含内容：</b>土建改造、消防系统改造、人脸身份识别（涉及敏感个人信息，需单独评估与授权）。</li>
-    <li><b>数据前提：</b>甲方提供不少于 3 天的现场真实视频用于算法验证；标注数据由乙方组织生产。</li>
-  </ul>
+      <div class="box warn">
+        <span class="lab">关键前提</span>
+        算法效果的上限由摄像机画面质量决定。若点位存在严重逆光、目标过小、夜间无补光等问题，任何模型都无法达到指标。因此本方案将「现场勘察与点位设计」列为第一阶段，未经勘察确认的点位不承诺告警准确率。
+      </div>
+    </section>
 
-  <div class="box warn">
-    <span class="lab">关键前提</span>
-    算法效果的上限由摄像机画面质量决定。若点位存在严重逆光、目标过小、夜间无补光等问题，任何模型都无法达到指标。因此本方案将「现场勘察与点位设计」列为第一阶段，未经勘察确认的点位不承诺告警准确率。
-  </div>
+    <!-- ================= 2 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">2</span>需求定义与算法能力边界</h2>
 
-</section>
+      <div class="lead">
+        目标检测回答「有什么、在哪里」，不回答「意味着什么」。所有需求必须先按这条线归类，否则会出现「算法做不了但合同已签」的问题。
+      </div>
 
-<!-- ================= 2 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">2</span>需求定义与算法能力边界</h2>
+      <h3>2.1 告警清单与实现路线</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 21%">客户需求</th>
+            <th style="width: 26%">技术路线</th>
+            <th style="width: 9%">难度</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">周界入侵 / 越界</td>
+            <td>检测 + 跟踪 + 多边形 ROI</td>
+            <td>低</td>
+            <td>最稳定，建议作为首批落地项</td>
+          </tr>
+          <tr>
+            <td class="k">人员滞留 / 离岗 / 睡岗</td>
+            <td>检测 + 跟踪 + 计时规则</td>
+            <td>低-中</td>
+            <td>需标定岗位区域与允许离岗时长</td>
+          </tr>
+          <tr>
+            <td class="k">安全帽 / 反光衣 / 工服</td>
+            <td>检测（PPE 专用类别）</td>
+            <td>中</td>
+            <td>小目标，需 400 万像素以上 + 近场安装</td>
+          </tr>
+          <tr>
+            <td class="k">烟火 / 明火 / 烟雾</td>
+            <td>检测</td>
+            <td>中-高</td>
+            <td>烟雾边界模糊，误报率天然偏高</td>
+          </tr>
+          <tr>
+            <td class="k">通道占用 / 消防通道堵塞</td>
+            <td>检测 + ROI 面积占用率</td>
+            <td>低</td>
+            <td>需配合时间窗确认，避免瞬时误报</td>
+          </tr>
+          <tr>
+            <td class="k">车辆 / 叉车 / 人车分流</td>
+            <td>检测 + 跟踪 + 区域规则</td>
+            <td>中</td>
+            <td>需区分车型，建议补充车辆属性类别</td>
+          </tr>
+          <tr>
+            <td class="k">人流计数 / 排队长度</td>
+            <td>跟踪 + 越线计数</td>
+            <td>低</td>
+            <td>统计类指标，容错较高</td>
+          </tr>
+          <tr>
+            <td class="k">跌倒</td>
+            <td>姿态估计（pose）+ 规则</td>
+            <td>中-高</td>
+            <td>遮挡场景效果下降明显</td>
+          </tr>
+          <tr>
+            <td class="k">攀爬 / 打架 / 吸烟 / 打电话</td>
+            <td><b>视觉大模型</b></td>
+            <td>—</td>
+            <td>YOLO 仅可作为「有人」的门控触发</td>
+          </tr>
+          <tr>
+            <td class="k">未戴手套 / 作业合规</td>
+            <td><b>视觉大模型</b></td>
+            <td>—</td>
+            <td>细粒度属性，检测框无法表达</td>
+          </tr>
+          <tr>
+            <td class="k">遗留物 / 物品移位</td>
+            <td>检测 + 长时序比对</td>
+            <td>高</td>
+            <td>需背景建模配合</td>
+          </tr>
+          <tr>
+            <td class="k">自然语言检索</td>
+            <td><b>视觉大模型</b></td>
+            <td>—</td>
+            <td>如「找出昨天翻越围墙的人」</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <div class="lead">
-    目标检测回答「有什么、在哪里」，不回答「意味着什么」。所有需求必须先按这条线归类，否则会出现「算法做不了但合同已签」的问题。
-  </div>
+      <h3>2.2 三类技术路线</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 18%">路线</th>
+            <th style="width: 32%">典型需求</th>
+            <th>能力与限制</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">检测类</td>
+            <td>人、车、安全帽、烟火、通道占用</td>
+            <td>YOLO 直接输出类别与位置，延迟低、算力省，是系统主干</td>
+          </tr>
+          <tr>
+            <td class="k">时序类</td>
+            <td>越界、滞留、离岗、逆行、计数</td>
+            <td>检测 + 跟踪 ID + 规则引擎，YOLO 负责任务中的「感知」，规则负责「判断」</td>
+          </tr>
+          <tr>
+            <td class="k">语义类</td>
+            <td>打架、攀爬、吸烟、合规检查、自然语言检索</td>
+            <td>必须依赖多模态大模型（VLM），无法用检测框表达，且推理慢、成本高，只能低频触发</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>2.1 告警清单与实现路线</h3>
-  <table>
-    <thead>
-      <tr><th style="width:21%">客户需求</th><th style="width:26%">技术路线</th><th style="width:9%">难度</th><th>说明</th></tr>
-    </thead>
-    <tbody>
-      <tr><td class="k">周界入侵 / 越界</td><td>检测 + 跟踪 + 多边形 ROI</td><td>低</td><td>最稳定，建议作为首批落地项</td></tr>
-      <tr><td class="k">人员滞留 / 离岗 / 睡岗</td><td>检测 + 跟踪 + 计时规则</td><td>低-中</td><td>需标定岗位区域与允许离岗时长</td></tr>
-      <tr><td class="k">安全帽 / 反光衣 / 工服</td><td>检测（PPE 专用类别）</td><td>中</td><td>小目标，需 400 万像素以上 + 近场安装</td></tr>
-      <tr><td class="k">烟火 / 明火 / 烟雾</td><td>检测</td><td>中-高</td><td>烟雾边界模糊，误报率天然偏高</td></tr>
-      <tr><td class="k">通道占用 / 消防通道堵塞</td><td>检测 + ROI 面积占用率</td><td>低</td><td>需配合时间窗确认，避免瞬时误报</td></tr>
-      <tr><td class="k">车辆 / 叉车 / 人车分流</td><td>检测 + 跟踪 + 区域规则</td><td>中</td><td>需区分车型，建议补充车辆属性类别</td></tr>
-      <tr><td class="k">人流计数 / 排队长度</td><td>跟踪 + 越线计数</td><td>低</td><td>统计类指标，容错较高</td></tr>
-      <tr><td class="k">跌倒</td><td>姿态估计（pose）+ 规则</td><td>中-高</td><td>遮挡场景效果下降明显</td></tr>
-      <tr><td class="k">攀爬 / 打架 / 吸烟 / 打电话</td><td><b>视觉大模型</b></td><td>—</td><td>YOLO 仅可作为「有人」的门控触发</td></tr>
-      <tr><td class="k">未戴手套 / 作业合规</td><td><b>视觉大模型</b></td><td>—</td><td>细粒度属性，检测框无法表达</td></tr>
-      <tr><td class="k">遗留物 / 物品移位</td><td>检测 + 长时序比对</td><td>高</td><td>需背景建模配合</td></tr>
-      <tr><td class="k">自然语言检索</td><td><b>视觉大模型</b></td><td>—</td><td>如「找出昨天翻越围墙的人」</td></tr>
-    </tbody>
-  </table>
+      <div class="box">
+        <span class="lab">结论</span>
+        70%~85% 的告警项可由单 YOLO 完成，语义类需求再由多模态补强；两者是主干与增强的关系。
+      </div>
+    </section>
 
-  <h3>2.2 三类技术路线</h3>
-  <table>
-    <thead><tr><th style="width:18%">路线</th><th style="width:32%">典型需求</th><th>能力与限制</th></tr></thead>
-    <tbody>
-      <tr><td class="k">检测类</td><td>人、车、安全帽、烟火、通道占用</td><td>YOLO 直接输出类别与位置，延迟低、算力省，是系统主干</td></tr>
-      <tr><td class="k">时序类</td><td>越界、滞留、离岗、逆行、计数</td><td>检测 + 跟踪 ID + 规则引擎，YOLO 负责任务中的「感知」，规则负责「判断」</td></tr>
-      <tr><td class="k">语义类</td><td>打架、攀爬、吸烟、合规检查、自然语言检索</td><td>必须依赖多模态大模型（VLM），无法用检测框表达，且推理慢、成本高，只能低频触发</td></tr>
-    </tbody>
-  </table>
+    <!-- ================= 3 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">3</span>系统总体架构</h2>
 
-  <div class="box">
-    <span class="lab">结论</span>
-    70%~85% 的告警项可由单 YOLO 完成，语义类需求再由多模态补强；两者是主干与增强的关系。
-  </div>
-</section>
+      <h3>3.1 分层架构</h3>
+      <div class="arch">
+        <div class="arch-row">
+          <div class="node">摄像机层<span>枪机 / 球机 / 半球</span></div>
+          <div class="arrow">→</div>
+          <div class="node">接入层<span>NVR / 流媒体服务</span></div>
+          <div class="arrow">→</div>
+          <div class="node hl">推理层<span>YOLO + TensorRT / RKNN</span></div>
+          <div class="arrow">→</div>
+          <div class="node">规则引擎<span>跟踪 + ROI + 时序</span></div>
+        </div>
+        <div class="arch-row">
+          <div class="node hl">平台层<span>事件库 / 录像 / 权限 / 审计</span></div>
+          <div class="arrow">←</div>
+          <div class="node">告警通道<span>WebSocket / 企业微信 / 短信</span></div>
+          <div class="arrow">←</div>
+          <div class="node">应用层<span>大屏 / PC / 移动端</span></div>
+          <div class="arrow">←</div>
+          <div class="node">上级平台<span>GB/T 28181 / 甲方系统</span></div>
+        </div>
+      </div>
 
-<!-- ================= 3 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">3</span>系统总体架构</h2>
+      <h3>3.2 五条设计原则</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">原则</th>
+            <th style="width: 38%">做法</th>
+            <th>原因</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">视频不上云</td>
+            <td>摄像头到边缘走局域网，只回传结构化事件与短视频</td>
+            <td>100 路全量上行的带宽与存储成本不可接受</td>
+          </tr>
+          <tr>
+            <td class="k">推理不跑满帧</td>
+            <td>抽帧 1~5 fps 后送入模型</td>
+            <td>安防事件是秒级尺度，满帧推理浪费 5~25 倍算力</td>
+          </tr>
+          <tr>
+            <td class="k">边缘自治</td>
+            <td>断网时本地继续推理、告警、缓存，恢复后补传</td>
+            <td>厂区网络不稳定是常态，不能因断网丢事件</td>
+          </tr>
+          <tr>
+            <td class="k">时间统一</td>
+            <td>所有设备指向同一台 NTP 服务器</td>
+            <td>跨摄像头事件关联、录像回查依赖时间戳一致</td>
+          </tr>
+          <tr>
+            <td class="k">规则可配</td>
+            <td>ROI、阈值、时长均在平台配置，不写死在代码</td>
+            <td>客户会持续调整规则，硬编码等于每次都要发版</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-  <h3>3.1 分层架构</h3>
-  <div class="arch">
-    <div class="arch-row">
-      <div class="node">摄像机层<span>枪机 / 球机 / 半球</span></div>
-      <div class="arrow">→</div>
-      <div class="node">接入层<span>NVR / 流媒体服务</span></div>
-      <div class="arrow">→</div>
-      <div class="node hl">推理层<span>YOLO + TensorRT / RKNN</span></div>
-      <div class="arrow">→</div>
-      <div class="node">规则引擎<span>跟踪 + ROI + 时序</span></div>
-    </div>
-    <div class="arch-row">
-      <div class="node hl">平台层<span>事件库 / 录像 / 权限 / 审计</span></div>
-      <div class="arrow">←</div>
-      <div class="node">告警通道<span>WebSocket / 企业微信 / 短信</span></div>
-      <div class="arrow">←</div>
-      <div class="node">应用层<span>大屏 / PC / 移动端</span></div>
-      <div class="arrow">←</div>
-      <div class="node">上级平台<span>GB/T 28181 / 甲方系统</span></div>
-    </div>
-  </div>
+    <!-- ================= 4 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">4</span>方案一：单 YOLO 方案</h2>
 
-  <h3>3.2 五条设计原则</h3>
-  <table>
-    <thead><tr><th style="width:22%">原则</th><th style="width:38%">做法</th><th>原因</th></tr></thead>
-    <tbody>
-      <tr><td class="k">视频不上云</td><td>摄像头到边缘走局域网，只回传结构化事件与短视频</td><td>100 路全量上行的带宽与存储成本不可接受</td></tr>
-      <tr><td class="k">推理不跑满帧</td><td>抽帧 1~5 fps 后送入模型</td><td>安防事件是秒级尺度，满帧推理浪费 5~25 倍算力</td></tr>
-      <tr><td class="k">边缘自治</td><td>断网时本地继续推理、告警、缓存，恢复后补传</td><td>厂区网络不稳定是常态，不能因断网丢事件</td></tr>
-      <tr><td class="k">时间统一</td><td>所有设备指向同一台 NTP 服务器</td><td>跨摄像头事件关联、录像回查依赖时间戳一致</td></tr>
-      <tr><td class="k">规则可配</td><td>ROI、阈值、时长均在平台配置，不写死在代码</td><td>客户会持续调整规则，硬编码等于每次都要发版</td></tr>
-    </tbody>
-  </table>
-</section>
+      <div class="lead">
+        以 YOLO11
+        目标检测为核心，配合多目标跟踪与规则引擎完成绝大多数安防告警。硬件成本低、延迟低、可维护性好，是项目的必选主干。
+      </div>
 
-<!-- ================= 4 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">4</span>方案一：单 YOLO 方案</h2>
+      <h3>4.1 技术栈</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 18%">层次</th>
+            <th style="width: 34%">选型</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">检测模型</td>
+            <td>YOLO11n / s / m</td>
+            <td>安防以 n、s 为主；m 用于小目标（PPE、烟火）</td>
+          </tr>
+          <tr>
+            <td class="k">任务类型</td>
+            <td>detect / pose / seg / obb</td>
+            <td>跌倒用 pose，区域占用用 seg，料堆识别用 obb</td>
+          </tr>
+          <tr>
+            <td class="k">多目标跟踪</td>
+            <td>ByteTrack 或 BoT-SORT</td>
+            <td>为每个目标分配稳定 track_id，时序规则的前提</td>
+          </tr>
+          <tr>
+            <td class="k">推理后端</td>
+            <td>TensorRT / RKNN / OpenVINO</td>
+            <td>Ultralytics v8.3.163 已内置全部导出格式</td>
+          </tr>
+          <tr>
+            <td class="k">视频接入</td>
+            <td>FFmpeg + PyAV / GStreamer</td>
+            <td>需启用硬件解码（NVDEC / MPP / QSV）</td>
+          </tr>
+          <tr>
+            <td class="k">规则引擎</td>
+            <td>自研服务或现成 VMS 平台</td>
+            <td>ROI、越线、停留、多帧确认、去重</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <div class="lead">
-    以 YOLO11 目标检测为核心，配合多目标跟踪与规则引擎完成绝大多数安防告警。硬件成本低、延迟低、可维护性好，是项目的必选主干。
-  </div>
+      <h3>4.2 处理流程</h3>
+      <pre class="flow">
+RTSP 拉流 → 硬解码 → 抽帧队列（丢旧保新）→ 批推理 → NMS 后处理 → 跟踪 → 规则判断 → 事件落库 → 告警推送</pre>
+      <ul>
+        <li><b>抽帧：</b>2~5 fps，事件触发后切换到该路 10~15 fps 精细分析，持续 10 秒。</li>
+        <li><b>环形缓冲：</b>每路常驻最近 15 秒视频，触发时截取前 10 秒 + 后 5 秒。</li>
+        <li><b>隔离：</b>每路独立协程/进程，单路卡死不影响其他通道。</li>
+      </ul>
 
-  <h3>4.1 技术栈</h3>
-  <table>
-    <thead><tr><th style="width:18%">层次</th><th style="width:34%">选型</th><th>说明</th></tr></thead>
-    <tbody>
-      <tr><td class="k">检测模型</td><td>YOLO11n / s / m</td><td>安防以 n、s 为主；m 用于小目标（PPE、烟火）</td></tr>
-      <tr><td class="k">任务类型</td><td>detect / pose / seg / obb</td><td>跌倒用 pose，区域占用用 seg，料堆识别用 obb</td></tr>
-      <tr><td class="k">多目标跟踪</td><td>ByteTrack 或 BoT-SORT</td><td>为每个目标分配稳定 track_id，时序规则的前提</td></tr>
-      <tr><td class="k">推理后端</td><td>TensorRT / RKNN / OpenVINO</td><td>Ultralytics v8.3.163 已内置全部导出格式</td></tr>
-      <tr><td class="k">视频接入</td><td>FFmpeg + PyAV / GStreamer</td><td>需启用硬件解码（NVDEC / MPP / QSV）</td></tr>
-      <tr><td class="k">规则引擎</td><td>自研服务或现成 VMS 平台</td><td>ROI、越线、停留、多帧确认、去重</td></tr>
-    </tbody>
-  </table>
+      <h3>4.3 硬件选型（100 路基线）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%">设备</th>
+            <th style="width: 14%">推理算力</th>
+            <th style="width: 26%">可承载路数（1080P，2fps）</th>
+            <th>参考价（元）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">Jetson Orin Nano 8GB 整机</td>
+            <td>40 TOPS</td>
+            <td>8~16 路</td>
+            <td>3,000~5,500</td>
+          </tr>
+          <tr>
+            <td class="k">Jetson Orin NX 16GB 边缘盒</td>
+            <td>100 TOPS</td>
+            <td>20~32 路</td>
+            <td>6,000~12,000</td>
+          </tr>
+          <tr>
+            <td class="k">Jetson AGX Orin 64GB</td>
+            <td>275 TOPS</td>
+            <td>60~100 路</td>
+            <td>20,000~35,000</td>
+          </tr>
+          <tr>
+            <td class="k">瑞芯微 RK3588 16GB 盒子</td>
+            <td>6 TOPS INT8</td>
+            <td>16~24 路（yolo11n）</td>
+            <td>1,500~3,500</td>
+          </tr>
+          <tr>
+            <td class="k">x86 i7 + OpenVINO（纯 CPU）</td>
+            <td>—</td>
+            <td>6~12 路</td>
+            <td>4,000~8,000</td>
+          </tr>
+          <tr>
+            <td class="k">服务器 + RTX 4090 24GB</td>
+            <td>—</td>
+            <td>150~250 路</td>
+            <td>25,000~45,000</td>
+          </tr>
+          <tr>
+            <td class="k">服务器 + L20 / A10</td>
+            <td>—</td>
+            <td>120~200 路</td>
+            <td>30,000~60,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box warn">
+        <span class="lab">说明</span>
+        表内路数为工程估算值，实际受分辨率、帧率、模型尺寸、是否并行多任务影响，必须以真实点位视频 POC
+        实测校准。边缘盒子最低配置：≥ 6 核 CPU、≥ 8GB 内存（推荐 16GB）、≥ 256GB SSD、双网口、宽温
+        -20~60℃、支持断电自恢复。
+      </div>
 
-  <h3>4.2 处理流程</h3>
-  <pre class="flow">RTSP 拉流 → 硬解码 → 抽帧队列（丢旧保新）→ 批推理 → NMS 后处理 → 跟踪 → 规则判断 → 事件落库 → 告警推送</pre>
-  <ul>
-    <li><b>抽帧：</b>2~5 fps，事件触发后切换到该路 10~15 fps 精细分析，持续 10 秒。</li>
-    <li><b>环形缓冲：</b>每路常驻最近 15 秒视频，触发时截取前 10 秒 + 后 5 秒。</li>
-    <li><b>隔离：</b>每路独立协程/进程，单路卡死不影响其他通道。</li>
-  </ul>
+      <h3>4.4 误报控制的七种手段</h3>
+      <p>按投入产出排序，前四条可解决约 80% 的误报：</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 6%">序</th>
+            <th style="width: 26%">手段</th>
+            <th>原理与效果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="k">点位与角度优化</td>
+            <td>避开逆光、树影、积水倒影、广告牌。成本最低、收益最高</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="k">目标尺寸过滤</td>
+            <td>小于 40 像素高的目标直接丢弃，不参与跟踪与告警</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="k">多帧确认</td>
+            <td>连续 3~5 帧命中才告警，误检率按幂次下降</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="k">时间窗去重</td>
+            <td>同一 track_id 同一事件 60 秒内只报一次</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td class="k">ROI 与掩膜</td>
+            <td>排除马路、反光区、设备遮挡区等无关区域</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="k">置信度分级</td>
+            <td>高置信直接告警，中置信转人工复核，低置信丢弃</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td class="k">难例回灌</td>
+            <td>现场误报自动入库，每周增量重训</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>4.3 硬件选型（100 路基线）</h3>
-  <table>
-    <thead>
-      <tr><th style="width:28%">设备</th><th style="width:14%">推理算力</th><th style="width:26%">可承载路数（1080P，2fps）</th><th>参考价（元）</th></tr>
-    </thead>
-    <tbody>
-      <tr><td class="k">Jetson Orin Nano 8GB 整机</td><td>40 TOPS</td><td>8~16 路</td><td>3,000~5,500</td></tr>
-      <tr><td class="k">Jetson Orin NX 16GB 边缘盒</td><td>100 TOPS</td><td>20~32 路</td><td>6,000~12,000</td></tr>
-      <tr><td class="k">Jetson AGX Orin 64GB</td><td>275 TOPS</td><td>60~100 路</td><td>20,000~35,000</td></tr>
-      <tr><td class="k">瑞芯微 RK3588 16GB 盒子</td><td>6 TOPS INT8</td><td>16~24 路（yolo11n）</td><td>1,500~3,500</td></tr>
-      <tr><td class="k">x86 i7 + OpenVINO（纯 CPU）</td><td>—</td><td>6~12 路</td><td>4,000~8,000</td></tr>
-      <tr><td class="k">服务器 + RTX 4090 24GB</td><td>—</td><td>150~250 路</td><td>25,000~45,000</td></tr>
-      <tr><td class="k">服务器 + L20 / A10</td><td>—</td><td>120~200 路</td><td>30,000~60,000</td></tr>
-    </tbody>
-  </table>
-  <div class="box warn">
-    <span class="lab">说明</span>
-    表内路数为工程估算值，实际受分辨率、帧率、模型尺寸、是否并行多任务影响，必须以真实点位视频 POC 实测校准。边缘盒子最低配置：≥ 6 核 CPU、≥ 8GB 内存（推荐 16GB）、≥ 256GB SSD、双网口、宽温 -20~60℃、支持断电自恢复。
-  </div>
+      <h3>4.5 能力边界</h3>
+      <p><b>擅长：</b>位置、类别、数量、轨迹、简单时序规则（越界、滞留、离岗、计数）。</p>
+      <p>
+        <b>不擅长：</b
+        >语义判断（打架、攀爬、吸烟）、细粒度属性（是否戴手套、是否挂牌）、跨摄像头行为链路、自然语言检索。随着需求增加，规则会膨胀为数百条判断，长期维护成本显著上升——这正是方案二要解决的问题。
+      </p>
+    </section>
 
-  <h3>4.4 误报控制的七种手段</h3>
-  <p>按投入产出排序，前四条可解决约 80% 的误报：</p>
-  <table>
-    <thead><tr><th style="width:6%">序</th><th style="width:26%">手段</th><th>原理与效果</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td class="k">点位与角度优化</td><td>避开逆光、树影、积水倒影、广告牌。成本最低、收益最高</td></tr>
-      <tr><td>2</td><td class="k">目标尺寸过滤</td><td>小于 40 像素高的目标直接丢弃，不参与跟踪与告警</td></tr>
-      <tr><td>3</td><td class="k">多帧确认</td><td>连续 3~5 帧命中才告警，误检率按幂次下降</td></tr>
-      <tr><td>4</td><td class="k">时间窗去重</td><td>同一 track_id 同一事件 60 秒内只报一次</td></tr>
-      <tr><td>5</td><td class="k">ROI 与掩膜</td><td>排除马路、反光区、设备遮挡区等无关区域</td></tr>
-      <tr><td>6</td><td class="k">置信度分级</td><td>高置信直接告警，中置信转人工复核，低置信丢弃</td></tr>
-      <tr><td>7</td><td class="k">难例回灌</td><td>现场误报自动入库，每周增量重训</td></tr>
-    </tbody>
-  </table>
+    <!-- ================= 5 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">5</span>方案二：YOLO + 多模态大模型</h2>
 
-  <h3>4.5 能力边界</h3>
-  <p><b>擅长：</b>位置、类别、数量、轨迹、简单时序规则（越界、滞留、离岗、计数）。</p>
-  <p><b>不擅长：</b>语义判断（打架、攀爬、吸烟）、细粒度属性（是否戴手套、是否挂牌）、跨摄像头行为链路、自然语言检索。随着需求增加，规则会膨胀为数百条判断，长期维护成本显著上升——这正是方案二要解决的问题。</p>
-</section>
+      <div class="lead">
+        核心分工：YOLO 做全量高频的「发现」，视觉大模型（VLM）做低频的「确认与理解」。绝不能让大模型跑全量视频——7B
+        级模型单张图 1~3 秒，100 路无法承载。
+      </div>
 
-<!-- ================= 5 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">5</span>方案二：YOLO + 多模态大模型</h2>
+      <h3>5.1 三档分流（方案核心）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%">YOLO 置信度</th>
+            <th style="width: 26%">处理方式</th>
+            <th>典型占比</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">≥ 0.75</td>
+            <td>直接告警</td>
+            <td>约 60%</td>
+          </tr>
+          <tr>
+            <td class="k">0.25 ~ 0.75（灰区）</td>
+            <td>送 VLM 复核后再决定</td>
+            <td>约 30%</td>
+          </tr>
+          <tr>
+            <td class="k">&lt; 0.25</td>
+            <td>丢弃</td>
+            <td>约 10%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>第二类入口：语义类需求（打架、吸烟等）没有 YOLO 门控，直接按 0.2~1 fps 抽帧送 VLM 判断，仅对重点点位开启。</p>
 
-  <div class="lead">
-    核心分工：YOLO 做全量高频的「发现」，视觉大模型（VLM）做低频的「确认与理解」。绝不能让大模型跑全量视频——7B 级模型单张图 1~3 秒，100 路无法承载。
-  </div>
-
-  <h3>5.1 三档分流（方案核心）</h3>
-  <table>
-    <thead><tr><th style="width:26%">YOLO 置信度</th><th style="width:26%">处理方式</th><th>典型占比</th></tr></thead>
-    <tbody>
-      <tr><td class="k">≥ 0.75</td><td>直接告警</td><td>约 60%</td></tr>
-      <tr><td class="k">0.25 ~ 0.75（灰区）</td><td>送 VLM 复核后再决定</td><td>约 30%</td></tr>
-      <tr><td class="k">&lt; 0.25</td><td>丢弃</td><td>约 10%</td></tr>
-    </tbody>
-  </table>
-  <p>第二类入口：语义类需求（打架、吸烟等）没有 YOLO 门控，直接按 0.2~1 fps 抽帧送 VLM 判断，仅对重点点位开启。</p>
-
-  <h3>5.2 架构与数据流</h3>
-  <pre class="flow">YOLO 事件 / 灰区目标
+      <h3>5.2 架构与数据流</h3>
+      <pre class="flow">
+YOLO 事件 / 灰区目标
    ↓
 事件队列（Kafka / Redis Stream）  ← 同 track_id 60 秒内只复核一次
    ↓
@@ -385,8 +887,9 @@ VLM 服务（本地 vLLM / 云端 API 网关）
    ↓
 告警 / 抑制 / 送人工复核台</pre>
 
-  <p>VLM 输出必须为结构化 JSON，禁止自由文本，否则平台无法消费：</p>
-  <pre class="code">{
+      <p>VLM 输出必须为结构化 JSON，禁止自由文本，否则平台无法消费：</p>
+      <pre class="code">
+{
   "is_event": true,
   "type": "no_helmet",
   "severity": "high",
@@ -396,131 +899,323 @@ VLM 服务（本地 vLLM / 云端 API 网关）
   "evidence_frames": [0, 2]
 }</pre>
 
-  <h3>5.3 落地场景</h3>
-  <table>
-    <thead><tr><th style="width:22%">场景</th><th style="width:32%">触发方式</th><th>业务价值</th></tr></thead>
-    <tbody>
-      <tr><td class="k">误报复核</td><td>YOLO 灰区事件</td><td>降低误报 30%~70%（需实测），减少值守负担</td></tr>
-      <tr><td class="k">语义事件识别</td><td>定时抽帧</td><td>打架、攀爬、吸烟、打电话、睡岗、遗留物</td></tr>
-      <tr><td class="k">自然语言检索</td><td>人工提问</td><td>按描述检索历史事件与画面，配合向量库</td></tr>
-      <tr><td class="k">报告自动生成</td><td>定时汇总</td><td>日报、周报的文字描述与事件归类统计</td></tr>
-    </tbody>
-  </table>
+      <h3>5.3 落地场景</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">场景</th>
+            <th style="width: 32%">触发方式</th>
+            <th>业务价值</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">误报复核</td>
+            <td>YOLO 灰区事件</td>
+            <td>降低误报 30%~70%（需实测），减少值守负担</td>
+          </tr>
+          <tr>
+            <td class="k">语义事件识别</td>
+            <td>定时抽帧</td>
+            <td>打架、攀爬、吸烟、打电话、睡岗、遗留物</td>
+          </tr>
+          <tr>
+            <td class="k">自然语言检索</td>
+            <td>人工提问</td>
+            <td>按描述检索历史事件与画面，配合向量库</td>
+          </tr>
+          <tr>
+            <td class="k">报告自动生成</td>
+            <td>定时汇总</td>
+            <td>日报、周报的文字描述与事件归类统计</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>5.4 硬件与成本</h3>
-  <table>
-    <thead>
-      <tr><th style="width:24%">模型规模</th><th style="width:14%">FP16 显存</th><th style="width:14%">INT4 显存</th><th style="width:20%">单次延迟</th><th>可运行平台</th></tr>
-    </thead>
-    <tbody>
-      <tr><td class="k">2B~3B</td><td>8~10 GB</td><td>4~6 GB</td><td>0.4~1.2 秒</td><td>Jetson AGX Orin、RTX 4090、L4</td></tr>
-      <tr><td class="k">7B~8B</td><td>16~18 GB</td><td>8~10 GB</td><td>1~3 秒</td><td>RTX 4090 24GB、L20 48GB、A100</td></tr>
-      <tr><td class="k">32B 以上</td><td>64 GB+</td><td>24 GB+</td><td>5~15 秒</td><td>A100 / H100、多卡服务器</td></tr>
-    </tbody>
-  </table>
+      <h3>5.4 硬件与成本</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">模型规模</th>
+            <th style="width: 14%">FP16 显存</th>
+            <th style="width: 14%">INT4 显存</th>
+            <th style="width: 20%">单次延迟</th>
+            <th>可运行平台</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">2B~3B</td>
+            <td>8~10 GB</td>
+            <td>4~6 GB</td>
+            <td>0.4~1.2 秒</td>
+            <td>Jetson AGX Orin、RTX 4090、L4</td>
+          </tr>
+          <tr>
+            <td class="k">7B~8B</td>
+            <td>16~18 GB</td>
+            <td>8~10 GB</td>
+            <td>1~3 秒</td>
+            <td>RTX 4090 24GB、L20 48GB、A100</td>
+          </tr>
+          <tr>
+            <td class="k">32B 以上</td>
+            <td>64 GB+</td>
+            <td>24 GB+</td>
+            <td>5~15 秒</td>
+            <td>A100 / H100、多卡服务器</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <table>
-    <thead><tr><th style="width:26%">部署方式</th><th style="width:24%">单次成本</th><th style="width:16%">数据出园</th><th>适用阶段</th></tr></thead>
-    <tbody>
-      <tr><td class="k">本地自建 VLM</td><td>电费 + 折旧，边际≈0</td><td>否</td><td>已有 GPU 服务器、数据敏感</td></tr>
-      <tr><td class="k">云端 API</td><td>0.01~0.1 元/次</td><td>是</td><td>POC 阶段、事件量小</td></tr>
-      <tr><td class="k">混合</td><td>低</td><td>仅事件图片</td><td>本地 YOLO + API 复核，最快验证</td></tr>
-    </tbody>
-  </table>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%">部署方式</th>
+            <th style="width: 24%">单次成本</th>
+            <th style="width: 16%">数据出园</th>
+            <th>适用阶段</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">本地自建 VLM</td>
+            <td>电费 + 折旧，边际≈0</td>
+            <td>否</td>
+            <td>已有 GPU 服务器、数据敏感</td>
+          </tr>
+          <tr>
+            <td class="k">云端 API</td>
+            <td>0.01~0.1 元/次</td>
+            <td>是</td>
+            <td>POC 阶段、事件量小</td>
+          </tr>
+          <tr>
+            <td class="k">混合</td>
+            <td>低</td>
+            <td>仅事件图片</td>
+            <td>本地 YOLO + API 复核，最快验证</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <div class="box warn">
-    <span class="lab">容量结论</span>
-    7B 模型在单张 4090 上约 1~3 秒/次。若 100 路每 5 秒抽一帧送检，即 20 次/秒，单卡无法承载。实际设计必须限定「开启语义检测的点位」（通常 10~20 路），其余点位只做高频 YOLO。
-  </div>
+      <div class="box warn">
+        <span class="lab">容量结论</span>
+        7B 模型在单张 4090 上约 1~3 秒/次。若 100 路每 5 秒抽一帧送检，即 20
+        次/秒，单卡无法承载。实际设计必须限定「开启语义检测的点位」（通常 10~20 路），其余点位只做高频 YOLO。
+      </div>
 
-  <h3>5.5 关键工程要点</h3>
-  <ul>
-    <li><b>Prompt 版本管理：</b>Prompt 与代码同等管理，每次修改需跑 200~500 张图回归测试。</li>
-    <li><b>输出约束：</b>使用 JSON Schema 或受限解码，避免模型自由发挥导致解析失败。</li>
-    <li><b>幻觉兜底：</b>VLM 判定「有火」但 YOLO 未检测到任何火焰区域时，降级为待复核而非直接告警。</li>
-    <li><b>多帧优于单帧：</b>同一事件提供 4~6 帧，准确率显著高于单帧输入。</li>
-    <li><b>缓存：</b>相同图片哈希直接命中，避免重复推理与重复计费。</li>
-    <li><b>人工闭环：</b>判错样本回流标注库，用于微调或 Prompt 优化。</li>
-  </ul>
-</section>
+      <h3>5.5 关键工程要点</h3>
+      <ul>
+        <li><b>Prompt 版本管理：</b>Prompt 与代码同等管理，每次修改需跑 200~500 张图回归测试。</li>
+        <li><b>输出约束：</b>使用 JSON Schema 或受限解码，避免模型自由发挥导致解析失败。</li>
+        <li><b>幻觉兜底：</b>VLM 判定「有火」但 YOLO 未检测到任何火焰区域时，降级为待复核而非直接告警。</li>
+        <li><b>多帧优于单帧：</b>同一事件提供 4~6 帧，准确率显著高于单帧输入。</li>
+        <li><b>缓存：</b>相同图片哈希直接命中，避免重复推理与重复计费。</li>
+        <li><b>人工闭环：</b>判错样本回流标注库，用于微调或 Prompt 优化。</li>
+      </ul>
+    </section>
 
-<!-- ================= 6 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">6</span>十阶段实施流程</h2>
+    <!-- ================= 6 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">6</span>十阶段实施流程</h2>
 
-  <div class="lead">
-    每个阶段都遵循同一套方法：先产出可验证的交付物，再进入下一阶段。安防项目延期几乎全部来自「感觉差不多了」就往下走。
-  </div>
+      <div class="lead">
+        每个阶段都遵循同一套方法：先产出可验证的交付物，再进入下一阶段。安防项目延期几乎全部来自「感觉差不多了」就往下走。
+      </div>
 
-  <!-- 6.1 -->
-  <h3>6.1 阶段一：需求冻结</h3>
-  <p><b>做什么：</b>与甲方逐条确认告警清单，一条一行，写清「什么算、什么不算”。例如：进入 A 车间且头顶无安全帽算告警；手里拎着帽子走过不算。</p>
-  <p><b>原理：</b>模型的类别定义等于标注规则，也等于模型能力边界。这行字一旦修改，标注全部作废、模型必须重训。因此必须在最前期冻结并由甲方签字。</p>
-  <table>
-    <thead><tr><th style="width:24%">可能发生的情况</th><th style="width:24%">判断依据</th><th>处理方式</th></tr></thead>
-    <tbody>
-      <tr><td>甲方说「你们看着办」</td><td>需求未定义</td><td>乙方出具清单，甲方签字，作为验收依据</td></tr>
-      <tr><td>中途新增需求</td><td>常见</td><td>走变更单；新增类别通常增加 3~4 周工期</td></tr>
-      <tr><td>要求 100% 准确</td><td>指标不可达</td><td>改写为「召回 ≥95%，误报 ≤3 次/路/天」</td></tr>
-      <tr><td>要求人脸识别</td><td>合规风险</td><td>默认不做，需单独书面授权与必要性论证</td></tr>
-    </tbody>
-  </table>
+      <!-- 6.1 -->
+      <h3>6.1 阶段一：需求冻结</h3>
+      <p>
+        <b>做什么：</b>与甲方逐条确认告警清单，一条一行，写清「什么算、什么不算”。例如：进入 A
+        车间且头顶无安全帽算告警；手里拎着帽子走过不算。
+      </p>
+      <p>
+        <b>原理：</b
+        >模型的类别定义等于标注规则，也等于模型能力边界。这行字一旦修改，标注全部作废、模型必须重训。因此必须在最前期冻结并由甲方签字。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">可能发生的情况</th>
+            <th style="width: 24%">判断依据</th>
+            <th>处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>甲方说「你们看着办」</td>
+            <td>需求未定义</td>
+            <td>乙方出具清单，甲方签字，作为验收依据</td>
+          </tr>
+          <tr>
+            <td>中途新增需求</td>
+            <td>常见</td>
+            <td>走变更单；新增类别通常增加 3~4 周工期</td>
+          </tr>
+          <tr>
+            <td>要求 100% 准确</td>
+            <td>指标不可达</td>
+            <td>改写为「召回 ≥95%，误报 ≤3 次/路/天」</td>
+          </tr>
+          <tr>
+            <td>要求人脸识别</td>
+            <td>合规风险</td>
+            <td>默认不做，需单独书面授权与必要性论证</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <!-- 6.2 -->
-  <h3>6.2 阶段二：现场勘察与点位设计</h3>
-  <p><b>做什么：</b>每个点位现场记录：安装位置、高度、俯角、光照、遮挡、供电、网络、立杆需求，并用真实摄像头在原位拍摄 10 分钟视频带回。</p>
-  <p><b>原理：</b>算法只处理像素。目标在画面中的高度低于 40 像素时无法稳定检出；低于 80 像素时无法可靠判断属性（如是否戴安全帽）。因此必须先用像素反推安装距离与镜头焦距，再确定设备。</p>
-  <pre class="flow">目标像素高度 = 焦距(mm) × 目标实际高度(m) × 1000 ÷ (距离(m) × 像元尺寸(μm))
+      <!-- 6.2 -->
+      <h3>6.2 阶段二：现场勘察与点位设计</h3>
+      <p>
+        <b>做什么：</b
+        >每个点位现场记录：安装位置、高度、俯角、光照、遮挡、供电、网络、立杆需求，并用真实摄像头在原位拍摄 10
+        分钟视频带回。
+      </p>
+      <p>
+        <b>原理：</b>算法只处理像素。目标在画面中的高度低于 40 像素时无法稳定检出；低于 80
+        像素时无法可靠判断属性（如是否戴安全帽）。因此必须先用像素反推安装距离与镜头焦距，再确定设备。
+      </p>
+      <pre class="flow">
+目标像素高度 = 焦距(mm) × 目标实际高度(m) × 1000 ÷ (距离(m) × 像元尺寸(μm))
 
 示例：4MP 传感器（像元 2.9μm），6mm 镜头，1.7m 高的人
     40m 处 ≈ 88 像素  → 可判断是否戴帽
     80m 处 ≈ 44 像素  → 仅可检出，不可判断属性</pre>
-  <table>
-    <thead><tr><th style="width:22%">可能发生的情况</th><th style="width:24%">判断依据</th><th>处理方式</th></tr></thead>
-    <tbody>
-      <tr><td>门口、窗边逆光</td><td>目标变为剪影</td><td>调整机位，或选用 120dB 宽动态机型；不能靠算法解决</td></tr>
-      <tr><td>远处目标过小</td><td>画面中 &lt;40 像素</td><td>拉近、换长焦、增设点位；不要强行训练</td></tr>
-      <tr><td>无取电、无网络</td><td>现场无电源与交换机</td><td>PoE 供电；超 100m 改用光纤，预留施工量</td></tr>
-      <tr><td>树枝、货架遮挡</td><td>目标时隐时现</td><td>调整角度，或书面明确该点位不承诺该类告警</td></tr>
-      <tr><td>夜间完全无光</td><td>红外画面无色彩</td><td>颜色类检测在红外下失效，需暖光/白光补光</td></tr>
-    </tbody>
-  </table>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">可能发生的情况</th>
+            <th style="width: 24%">判断依据</th>
+            <th>处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>门口、窗边逆光</td>
+            <td>目标变为剪影</td>
+            <td>调整机位，或选用 120dB 宽动态机型；不能靠算法解决</td>
+          </tr>
+          <tr>
+            <td>远处目标过小</td>
+            <td>画面中 &lt;40 像素</td>
+            <td>拉近、换长焦、增设点位；不要强行训练</td>
+          </tr>
+          <tr>
+            <td>无取电、无网络</td>
+            <td>现场无电源与交换机</td>
+            <td>PoE 供电；超 100m 改用光纤，预留施工量</td>
+          </tr>
+          <tr>
+            <td>树枝、货架遮挡</td>
+            <td>目标时隐时现</td>
+            <td>调整角度，或书面明确该点位不承诺该类告警</td>
+          </tr>
+          <tr>
+            <td>夜间完全无光</td>
+            <td>红外画面无色彩</td>
+            <td>颜色类检测在红外下失效，需暖光/白光补光</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <!-- 6.3 -->
-  <h3>6.3 阶段三：数据采集与标注</h3>
-  <p><b>做什么：</b>基于勘察视频抽帧，覆盖白天、夜间、逆光、雨天；每类目标不少于 3000 个实例；按书面规范标注并抽检；按<b>点位</b>划分训练集、验证集、测试集。</p>
-  <p><b>原理：</b>模型的识别范围由训练数据的分布决定，训练集中没有出现过的夜间、逆光、遮挡场景，上线后就是盲区。按点位而非按帧随机划分，是因为同一摄像头相邻帧背景几乎一致，随机划分会把答案泄漏给测试集，使指标虚高 10~20 个点。</p>
-  <table>
-    <thead><tr><th style="width:24%">可能发生的情况</th><th style="width:24%">判断依据</th><th>处理方式</th></tr></thead>
-    <tbody>
-      <tr><td>夜间样本不足</td><td>夜间漏报明显</td><td>补采夜班视频，夜间样本占比不低于 30%</td></tr>
-      <tr><td>标注口径不一致</td><td>指标抖动、训练不稳</td><td>出图文版标注规范，边界案例截图存档，双人复核</td></tr>
-      <tr><td>类别严重不平衡</td><td>少数类召回低</td><td>过采样、复制增强，或先降级为「不承诺」</td></tr>
-      <tr><td>客户提供网图/效果图</td><td>与现场分布不符</td><td>仅用于预训练，必须补现场真实数据</td></tr>
-    </tbody>
-  </table>
+      <!-- 6.3 -->
+      <h3>6.3 阶段三：数据采集与标注</h3>
+      <p>
+        <b>做什么：</b>基于勘察视频抽帧，覆盖白天、夜间、逆光、雨天；每类目标不少于 3000
+        个实例；按书面规范标注并抽检；按<b>点位</b>划分训练集、验证集、测试集。
+      </p>
+      <p>
+        <b>原理：</b
+        >模型的识别范围由训练数据的分布决定，训练集中没有出现过的夜间、逆光、遮挡场景，上线后就是盲区。按点位而非按帧随机划分，是因为同一摄像头相邻帧背景几乎一致，随机划分会把答案泄漏给测试集，使指标虚高
+        10~20 个点。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">可能发生的情况</th>
+            <th style="width: 24%">判断依据</th>
+            <th>处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>夜间样本不足</td>
+            <td>夜间漏报明显</td>
+            <td>补采夜班视频，夜间样本占比不低于 30%</td>
+          </tr>
+          <tr>
+            <td>标注口径不一致</td>
+            <td>指标抖动、训练不稳</td>
+            <td>出图文版标注规范，边界案例截图存档，双人复核</td>
+          </tr>
+          <tr>
+            <td>类别严重不平衡</td>
+            <td>少数类召回低</td>
+            <td>过采样、复制增强，或先降级为「不承诺」</td>
+          </tr>
+          <tr>
+            <td>客户提供网图/效果图</td>
+            <td>与现场分布不符</td>
+            <td>仅用于预训练，必须补现场真实数据</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <!-- 6.4 -->
-  <h3>6.4 阶段四：训练与评估</h3>
-  <p><b>做什么：</b>从官方预训练权重微调（<code>yolo11s.pt</code>），小目标场景使用 <code>imgsz=960</code>；增强贴合现场光照与噪声；每轮同时观察召回率、精确率与 mAP；用测试集 PR 曲线确定各类别置信度阈值。</p>
-  <p><b>原理：</b>迁移学习使模型在通用图像上预先学到边缘、纹理、形状等基础特征，只需在最后若干层教会它识别「安全帽」等专用类别，因此数千张图即可收敛。召回率与精确率此消彼长：阈值降低则漏报减少但误报增加。安防场景中漏报代价远高于误报，因此通常先将召回率提升到 95% 以上，再用规则压制误报。</p>
-  <pre class="code">yolo detect train data=factory.yaml model=yolo11s.pt imgsz=960 epochs=100 batch=16
+      <!-- 6.4 -->
+      <h3>6.4 阶段四：训练与评估</h3>
+      <p>
+        <b>做什么：</b>从官方预训练权重微调（<code>yolo11s.pt</code>），小目标场景使用
+        <code>imgsz=960</code>；增强贴合现场光照与噪声；每轮同时观察召回率、精确率与 mAP；用测试集 PR
+        曲线确定各类别置信度阈值。
+      </p>
+      <p>
+        <b>原理：</b
+        >迁移学习使模型在通用图像上预先学到边缘、纹理、形状等基础特征，只需在最后若干层教会它识别「安全帽」等专用类别，因此数千张图即可收敛。召回率与精确率此消彼长：阈值降低则漏报减少但误报增加。安防场景中漏报代价远高于误报，因此通常先将召回率提升到
+        95% 以上，再用规则压制误报。
+      </p>
+      <pre class="code">
+yolo detect train data=factory.yaml model=yolo11s.pt imgsz=960 epochs=100 batch=16
 yolo detect val   model=runs/detect/train/weights/best.pt data=factory.yaml</pre>
-  <table>
-    <thead><tr><th style="width:24%">可能发生的情况</th><th style="width:24%">判断依据</th><th>处理方式</th></tr></thead>
-    <tbody>
-      <tr><td>训练集高、测试集低</td><td>过拟合或数据泄漏</td><td>检查是否按点位划分；增加增强、减少轮次</td></tr>
-      <tr><td>小目标漏检</td><td>远处目标检出率低</td><td>提升输入尺寸、改用 m 模型、切图推理</td></tr>
-      <tr><td>类间混淆</td><td>安全帽与其他帽子混判</td><td>补充难例、增加背景类、延长训练</td></tr>
-      <tr><td>loss 不下降</td><td>学习率或标签异常</td><td>先用 10 张图过拟合验证流程，再放大规模</td></tr>
-    </tbody>
-  </table>
-  <p><b>出门条件：</b>测试集事件级召回率 ≥ 95%，未达标不得进入部署阶段。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">可能发生的情况</th>
+            <th style="width: 24%">判断依据</th>
+            <th>处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>训练集高、测试集低</td>
+            <td>过拟合或数据泄漏</td>
+            <td>检查是否按点位划分；增加增强、减少轮次</td>
+          </tr>
+          <tr>
+            <td>小目标漏检</td>
+            <td>远处目标检出率低</td>
+            <td>提升输入尺寸、改用 m 模型、切图推理</td>
+          </tr>
+          <tr>
+            <td>类间混淆</td>
+            <td>安全帽与其他帽子混判</td>
+            <td>补充难例、增加背景类、延长训练</td>
+          </tr>
+          <tr>
+            <td>loss 不下降</td>
+            <td>学习率或标签异常</td>
+            <td>先用 10 张图过拟合验证流程，再放大规模</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><b>出门条件：</b>测试集事件级召回率 ≥ 95%，未达标不得进入部署阶段。</p>
 
-  <!-- 6.5 -->
-  <h3>6.5 阶段五：模型导出与加速</h3>
-  <p><b>做什么：</b>按目标硬件导出推理模型。</p>
-  <pre class="code"># NVIDIA 边缘设备 / 服务器
+      <!-- 6.5 -->
+      <h3>6.5 阶段五：模型导出与加速</h3>
+      <p><b>做什么：</b>按目标硬件导出推理模型。</p>
+      <pre class="code">
+# NVIDIA 边缘设备 / 服务器
 yolo export model=best.pt format=engine half=True imgsz=960
 
 # 瑞芯微 RK3588
@@ -528,412 +1223,1163 @@ yolo export model=best.pt format=rknn name=rk3588
 
 # x86 纯 CPU
 yolo export model=best.pt format=openvino int8=True imgsz=960</pre>
-  <p><b>原理：</b>训练使用 PyTorch 动态图，层间调度开销大，边缘设备难以实时运行。导出过程完成三件事：算子融合（卷积、批归一化、激活合并）、FP16 半精度（显存与带宽减半）、INT8 量化（再减半），合计提速通常为 3~10 倍。INT8 需要数百张现场图作为校准集，校准集不具代表性会明显掉点。</p>
-  <table>
-    <thead><tr><th style="width:24%">可能发生的情况</th><th style="width:24%">判断依据</th><th>处理方式</th></tr></thead>
-    <tbody>
-      <tr><td>导出后精度下降</td><td>量化误差</td><td>先使用 FP16；INT8 必须使用现场图校准</td></tr>
-      <tr><td>算子不支持报错</td><td>导出中断</td><td>调整输入尺寸（如 960 → 928），或更换导出后端</td></tr>
-      <tr><td>更换设备需重新导出</td><td>正常现象</td><td>TensorRT engine 与显卡型号、驱动版本绑定，不可跨机复制</td></tr>
-      <tr><td>速度仍不达标</td><td>算力不足</td><td>降低输入尺寸或帧率、换更小模型，避免盲目加卡</td></tr>
-    </tbody>
-  </table>
+      <p>
+        <b>原理：</b>训练使用 PyTorch
+        动态图，层间调度开销大，边缘设备难以实时运行。导出过程完成三件事：算子融合（卷积、批归一化、激活合并）、FP16
+        半精度（显存与带宽减半）、INT8 量化（再减半），合计提速通常为 3~10 倍。INT8
+        需要数百张现场图作为校准集，校准集不具代表性会明显掉点。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">可能发生的情况</th>
+            <th style="width: 24%">判断依据</th>
+            <th>处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>导出后精度下降</td>
+            <td>量化误差</td>
+            <td>先使用 FP16；INT8 必须使用现场图校准</td>
+          </tr>
+          <tr>
+            <td>算子不支持报错</td>
+            <td>导出中断</td>
+            <td>调整输入尺寸（如 960 → 928），或更换导出后端</td>
+          </tr>
+          <tr>
+            <td>更换设备需重新导出</td>
+            <td>正常现象</td>
+            <td>TensorRT engine 与显卡型号、驱动版本绑定，不可跨机复制</td>
+          </tr>
+          <tr>
+            <td>速度仍不达标</td>
+            <td>算力不足</td>
+            <td>降低输入尺寸或帧率、换更小模型，避免盲目加卡</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <!-- 6.6 -->
-  <h3>6.6 阶段六：视频接入与推理流水线</h3>
-  <p><b>做什么：</b>构建拉流、解码、抽帧、批推理的完整流水线，每路独立协程，队列丢旧保新。</p>
-  <p><b>原理：</b>安防事件的时间尺度是秒级（翻墙数秒、吸烟数十秒），25fps 中绝大多数帧信息重复，抽到 2fps 后算力节省约 12 倍而检出率几乎不变。队列必须丢旧保新：一旦处理速度跟不上推流速度，队列会持续增长，告警延迟从 1 秒恶化到数十秒，系统等于失效。宁可丢帧，不可积压。</p>
-  <table>
-    <thead><tr><th style="width:24%">可能发生的情况</th><th style="width:24%">判断依据</th><th>处理方式</th></tr></thead>
-    <tbody>
-      <tr><td>画面卡住、花屏</td><td>丢包或码流异常</td><td>心跳检测 + 自动重连；30 秒无帧标记断流并告警</td></tr>
-      <tr><td>延迟持续增大</td><td>队列积压</td><td>强制丢帧；排查单路推理耗时</td></tr>
-      <tr><td>CPU 满载</td><td>未启用硬解码</td><td>确认 FFmpeg/GStreamer 硬件加速已启用</td></tr>
-      <tr><td>时间戳乱跳</td><td>设备未同步 NTP</td><td>部署 NTP 服务器，所有设备统一授时</td></tr>
-      <tr><td>单路卡死拖垮全部</td><td>串行处理</td><td>每路独立进程，设置超时与隔离</td></tr>
-    </tbody>
-  </table>
+      <!-- 6.6 -->
+      <h3>6.6 阶段六：视频接入与推理流水线</h3>
+      <p><b>做什么：</b>构建拉流、解码、抽帧、批推理的完整流水线，每路独立协程，队列丢旧保新。</p>
+      <p>
+        <b>原理：</b>安防事件的时间尺度是秒级（翻墙数秒、吸烟数十秒），25fps 中绝大多数帧信息重复，抽到 2fps
+        后算力节省约 12 倍而检出率几乎不变。队列必须丢旧保新：一旦处理速度跟不上推流速度，队列会持续增长，告警延迟从 1
+        秒恶化到数十秒，系统等于失效。宁可丢帧，不可积压。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">可能发生的情况</th>
+            <th style="width: 24%">判断依据</th>
+            <th>处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>画面卡住、花屏</td>
+            <td>丢包或码流异常</td>
+            <td>心跳检测 + 自动重连；30 秒无帧标记断流并告警</td>
+          </tr>
+          <tr>
+            <td>延迟持续增大</td>
+            <td>队列积压</td>
+            <td>强制丢帧；排查单路推理耗时</td>
+          </tr>
+          <tr>
+            <td>CPU 满载</td>
+            <td>未启用硬解码</td>
+            <td>确认 FFmpeg/GStreamer 硬件加速已启用</td>
+          </tr>
+          <tr>
+            <td>时间戳乱跳</td>
+            <td>设备未同步 NTP</td>
+            <td>部署 NTP 服务器，所有设备统一授时</td>
+          </tr>
+          <tr>
+            <td>单路卡死拖垮全部</td>
+            <td>串行处理</td>
+            <td>每路独立进程，设置超时与隔离</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <!-- 6.7 -->
-  <h3>6.7 阶段七：跟踪与规则引擎</h3>
-  <p><b>做什么：</b>将每帧检测结果送入跟踪器获得稳定 track_id，再由规则引擎判断目标所在区域、停留时长、越线方向、类别与多帧确认。</p>
-  <pre class="code">if track.class == person
+      <!-- 6.7 -->
+      <h3>6.7 阶段七：跟踪与规则引擎</h3>
+      <p>
+        <b>做什么：</b>将每帧检测结果送入跟踪器获得稳定
+        track_id，再由规则引擎判断目标所在区域、停留时长、越线方向、类别与多帧确认。
+      </p>
+      <pre class="code">
+if track.class == person
    and in_polygon(track.center, "配电房危险区")
    and track.duration > 3s
    and confirm_frames >= 5
    → event("unauthorized_intrusion", high)</pre>
-  <p><b>原理：</b>检测是逐帧独立的，本帧的人与下一帧的人没有任何关联；跟踪器通过位置重叠与运动预测将前后帧关联，使同一目标拥有固定 ID。没有 ID 就无法计算停留时长与越线方向。多帧确认利用了误检的偶发性：若单帧误检率为 10%，连续 3 帧均误检的概率仅 0.1%，这是性价比最高的降误报手段。</p>
-  <table>
-    <thead><tr><th style="width:24%">可能发生的情况</th><th style="width:24%">判断依据</th><th>处理方式</th></tr></thead>
-    <tbody>
-      <tr><td>人群密集时 ID 频繁切换</td><td>遮挡严重</td><td>改用 BoT-SORT（含外观特征），或放宽去重窗口</td></tr>
-      <tr><td>同一目标重复告警</td><td>未做去重</td><td>按 track_id + 事件类型做 60 秒窗口去重</td></tr>
-      <tr><td>遮挡导致计时清零</td><td>中断丢帧</td><td>允许丢失不超过 2 秒不清零</td></tr>
-      <tr><td>规则越加越多且互相冲突</td><td>长期维护问题</td><td>规则可视化配置 + 优先级 + 单元测试</td></tr>
-      <tr><td>白天正常、夜间频繁误报</td><td>数据分布漂移</td><td>分时段阈值，补充夜间数据重训</td></tr>
-    </tbody>
-  </table>
+      <p>
+        <b>原理：</b
+        >检测是逐帧独立的，本帧的人与下一帧的人没有任何关联；跟踪器通过位置重叠与运动预测将前后帧关联，使同一目标拥有固定
+        ID。没有 ID 就无法计算停留时长与越线方向。多帧确认利用了误检的偶发性：若单帧误检率为 10%，连续 3
+        帧均误检的概率仅 0.1%，这是性价比最高的降误报手段。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">可能发生的情况</th>
+            <th style="width: 24%">判断依据</th>
+            <th>处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>人群密集时 ID 频繁切换</td>
+            <td>遮挡严重</td>
+            <td>改用 BoT-SORT（含外观特征），或放宽去重窗口</td>
+          </tr>
+          <tr>
+            <td>同一目标重复告警</td>
+            <td>未做去重</td>
+            <td>按 track_id + 事件类型做 60 秒窗口去重</td>
+          </tr>
+          <tr>
+            <td>遮挡导致计时清零</td>
+            <td>中断丢帧</td>
+            <td>允许丢失不超过 2 秒不清零</td>
+          </tr>
+          <tr>
+            <td>规则越加越多且互相冲突</td>
+            <td>长期维护问题</td>
+            <td>规则可视化配置 + 优先级 + 单元测试</td>
+          </tr>
+          <tr>
+            <td>白天正常、夜间频繁误报</td>
+            <td>数据分布漂移</td>
+            <td>分时段阈值，补充夜间数据重训</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <!-- 6.8 -->
-  <h3>6.8 阶段八：事件与告警平台</h3>
-  <p><b>做什么：</b>事件入库（时间、点位、类别、截图、短视频、置信度、track_id）；按置信度分级推送；同点位同类事件合并；提供复核与处置闭环。</p>
-  <p><b>原理：</b>告警触发时事件已经发生，因此必须常驻环形缓冲，触发瞬间截取事件前后的视频，否则仅有一张截图无法判断。分级推送是因为人的注意力有限，一天推送数百条高优先级事件等同于没有推送。</p>
-  <table>
-    <thead><tr><th style="width:24%">可能发生的情况</th><th style="width:24%">判断依据</th><th>处理方式</th></tr></thead>
-    <tbody>
-      <tr><td>告警风暴（暴雨、车灯）</td><td>单点位短时大量事件</td><td>自动抑制并标注「疑似环境干扰」，转人工确认</td></tr>
-      <tr><td>只有截图没有视频</td><td>未做缓冲</td><td>增加环形缓冲，使用内存或 SSD 暂存</td></tr>
-      <tr><td>断网后事件丢失</td><td>无本地缓存</td><td>边缘落本地库，联网后自动补传</td></tr>
-      <tr><td>推送失败无人知晓</td><td>无监控</td><td>推送成功率纳入运维看板并设置阈值告警</td></tr>
-    </tbody>
-  </table>
+      <!-- 6.8 -->
+      <h3>6.8 阶段八：事件与告警平台</h3>
+      <p>
+        <b>做什么：</b
+        >事件入库（时间、点位、类别、截图、短视频、置信度、track_id）；按置信度分级推送；同点位同类事件合并；提供复核与处置闭环。
+      </p>
+      <p>
+        <b>原理：</b
+        >告警触发时事件已经发生，因此必须常驻环形缓冲，触发瞬间截取事件前后的视频，否则仅有一张截图无法判断。分级推送是因为人的注意力有限，一天推送数百条高优先级事件等同于没有推送。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">可能发生的情况</th>
+            <th style="width: 24%">判断依据</th>
+            <th>处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>告警风暴（暴雨、车灯）</td>
+            <td>单点位短时大量事件</td>
+            <td>自动抑制并标注「疑似环境干扰」，转人工确认</td>
+          </tr>
+          <tr>
+            <td>只有截图没有视频</td>
+            <td>未做缓冲</td>
+            <td>增加环形缓冲，使用内存或 SSD 暂存</td>
+          </tr>
+          <tr>
+            <td>断网后事件丢失</td>
+            <td>无本地缓存</td>
+            <td>边缘落本地库，联网后自动补传</td>
+          </tr>
+          <tr>
+            <td>推送失败无人知晓</td>
+            <td>无监控</td>
+            <td>推送成功率纳入运维看板并设置阈值告警</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <!-- 6.9 -->
-  <h3>6.9 阶段九：现场施工与联调</h3>
-  <p><b>做什么：</b>管路桥架、布线、立杆、装设备、供电接地、网络调试、平台接入、逐点标定。详细规范见第 7 章。</p>
-  <p><b>原理：</b>网线传输距离超过 90 米（含跳线 100 米）超出以太网物理极限，必须改用光纤；PoE 供电需要核算总功率与线损；立杆是厂区高点，必须做防雷接地；强弱电必须分离敷设，否则会引入干扰导致丢包与花屏。</p>
-  <table>
-    <thead><tr><th style="width:24%">可能发生的情况</th><th style="width:24%">判断依据</th><th>处理方式</th></tr></thead>
-    <tbody>
-      <tr><td>摄像头频繁掉线</td><td>PoE 功率不足或线长超限</td><td>测量端口功率、核对线长、增加中继或改用光纤</td></tr>
-      <tr><td>画面有横纹、花屏</td><td>电磁干扰</td><td>更换屏蔽线、拉开强弱电距离、重做接头</td></tr>
-      <tr><td>雷雨后批量损坏</td><td>缺少防雷</td><td>补装电源/网络二合一防雷器并可靠接地</td></tr>
-      <tr><td>现场画面与勘察不符</td><td>施工调整了角度</td><td>按实际画面重新绘制 ROI，不可照搬图纸</td></tr>
-    </tbody>
-  </table>
+      <!-- 6.9 -->
+      <h3>6.9 阶段九：现场施工与联调</h3>
+      <p><b>做什么：</b>管路桥架、布线、立杆、装设备、供电接地、网络调试、平台接入、逐点标定。详细规范见第 7 章。</p>
+      <p>
+        <b>原理：</b>网线传输距离超过 90 米（含跳线 100 米）超出以太网物理极限，必须改用光纤；PoE
+        供电需要核算总功率与线损；立杆是厂区高点，必须做防雷接地；强弱电必须分离敷设，否则会引入干扰导致丢包与花屏。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">可能发生的情况</th>
+            <th style="width: 24%">判断依据</th>
+            <th>处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>摄像头频繁掉线</td>
+            <td>PoE 功率不足或线长超限</td>
+            <td>测量端口功率、核对线长、增加中继或改用光纤</td>
+          </tr>
+          <tr>
+            <td>画面有横纹、花屏</td>
+            <td>电磁干扰</td>
+            <td>更换屏蔽线、拉开强弱电距离、重做接头</td>
+          </tr>
+          <tr>
+            <td>雷雨后批量损坏</td>
+            <td>缺少防雷</td>
+            <td>补装电源/网络二合一防雷器并可靠接地</td>
+          </tr>
+          <tr>
+            <td>现场画面与勘察不符</td>
+            <td>施工调整了角度</td>
+            <td>按实际画面重新绘制 ROI，不可照搬图纸</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <!-- 6.10 -->
-  <h3>6.10 阶段十：试运行、验收与运维</h3>
-  <p><b>做什么：</b>现场运行 2~4 周，值守人员逐条复核告警并标记真伪；形成误报原因归类表；按原因反修（点位、规则、模型）；按合同指标实测 7 天后验收；转入运维。</p>
-  <p><b>原理：</b>离线测试集是静态的，现场是动态的——季节变化、人员更替、工装更换、灯光损坏都会造成数据分布漂移，因此验收必须基于连续 7 天的真实运行数据。误报归类表是关键工具：约 80% 的误报来自点位与规则问题而非模型问题，改模型是成本最高、周期最长的手段。</p>
-  <table>
-    <thead><tr><th style="width:24%">可能发生的情况</th><th style="width:24%">判断依据</th><th>处理方式</th></tr></thead>
-    <tbody>
-      <tr><td>误报集中在少数几路</td><td>点位问题</td><td>优先调整角度与 ROI，不要重训模型</td></tr>
-      <tr><td>夜间效果明显下降</td><td>光照问题</td><td>补光、更换宽动态机型，或单独约定夜间指标</td></tr>
-      <tr><td>上线一个月后效果变差</td><td>数据分布漂移</td><td>建立月度误报回流与季度重训机制</td></tr>
-      <tr><td>硬盘写满导致系统异常</td><td>容量无监控</td><td>存储水位 80% 告警 + 自动覆盖策略</td></tr>
-      <tr><td>镜头积灰无人处理</td><td>运维缺失</td><td>纳入运维台账，每月清洁一次</td></tr>
-    </tbody>
-  </table>
-</section>
+      <!-- 6.10 -->
+      <h3>6.10 阶段十：试运行、验收与运维</h3>
+      <p>
+        <b>做什么：</b>现场运行 2~4
+        周，值守人员逐条复核告警并标记真伪；形成误报原因归类表；按原因反修（点位、规则、模型）；按合同指标实测 7
+        天后验收；转入运维。
+      </p>
+      <p>
+        <b>原理：</b
+        >离线测试集是静态的，现场是动态的——季节变化、人员更替、工装更换、灯光损坏都会造成数据分布漂移，因此验收必须基于连续
+        7 天的真实运行数据。误报归类表是关键工具：约 80%
+        的误报来自点位与规则问题而非模型问题，改模型是成本最高、周期最长的手段。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">可能发生的情况</th>
+            <th style="width: 24%">判断依据</th>
+            <th>处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>误报集中在少数几路</td>
+            <td>点位问题</td>
+            <td>优先调整角度与 ROI，不要重训模型</td>
+          </tr>
+          <tr>
+            <td>夜间效果明显下降</td>
+            <td>光照问题</td>
+            <td>补光、更换宽动态机型，或单独约定夜间指标</td>
+          </tr>
+          <tr>
+            <td>上线一个月后效果变差</td>
+            <td>数据分布漂移</td>
+            <td>建立月度误报回流与季度重训机制</td>
+          </tr>
+          <tr>
+            <td>硬盘写满导致系统异常</td>
+            <td>容量无监控</td>
+            <td>存储水位 80% 告警 + 自动覆盖策略</td>
+          </tr>
+          <tr>
+            <td>镜头积灰无人处理</td>
+            <td>运维缺失</td>
+            <td>纳入运维台账，每月清洁一次</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-<!-- ================= 7 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">7</span>摄像头选型与现场施工</h2>
+    <!-- ================= 7 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">7</span>摄像头选型与现场施工</h2>
 
-  <h3>7.1 摄像头选型标准</h3>
-  <table>
-    <thead><tr><th style="width:16%">参数</th><th style="width:22%">最低要求</th><th style="width:26%">推荐</th><th>说明</th></tr></thead>
-    <tbody>
-      <tr><td class="k">分辨率</td><td>200 万（1920×1080）</td><td>400 万（2560×1440）</td><td>安全帽、烟火等小目标必须 400 万</td></tr>
-      <tr><td class="k">低照度</td><td>彩色 0.01 lux</td><td>0.001~0.005 lux（星光级）</td><td>夜班场景硬指标</td></tr>
-      <tr><td class="k">宽动态</td><td>100 dB</td><td>≥ 120 dB</td><td>车间门口等逆光场景必看</td></tr>
-      <tr><td class="k">帧率</td><td>25 fps</td><td>25 fps</td><td>推理仅需 2~5fps，但录像要求 25fps</td></tr>
-      <tr><td class="k">编码</td><td>H.265</td><td>H.265 + 智能编码</td><td>带宽可节省 40%~50%</td></tr>
-      <tr><td class="k">协议</td><td>ONVIF Profile S、RTSP</td><td>增加 GB/T 28181-2022</td><td>对接甲方或上级平台必须有 28181</td></tr>
-      <tr><td class="k">供电</td><td>PoE 802.3af</td><td>PoE 802.3at</td><td>减少强电施工量</td></tr>
-      <tr><td class="k">防护</td><td>IP66</td><td>IP67 + 防雷 6kV</td><td>室外及粉尘车间适用</td></tr>
-      <tr><td class="k">补光</td><td>红外 30m</td><td>暖光 / 白光全彩</td><td>红外画面无色彩，颜色类检测失效</td></tr>
-    </tbody>
-  </table>
+      <h3>7.1 摄像头选型标准</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 16%">参数</th>
+            <th style="width: 22%">最低要求</th>
+            <th style="width: 26%">推荐</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">分辨率</td>
+            <td>200 万（1920×1080）</td>
+            <td>400 万（2560×1440）</td>
+            <td>安全帽、烟火等小目标必须 400 万</td>
+          </tr>
+          <tr>
+            <td class="k">低照度</td>
+            <td>彩色 0.01 lux</td>
+            <td>0.001~0.005 lux（星光级）</td>
+            <td>夜班场景硬指标</td>
+          </tr>
+          <tr>
+            <td class="k">宽动态</td>
+            <td>100 dB</td>
+            <td>≥ 120 dB</td>
+            <td>车间门口等逆光场景必看</td>
+          </tr>
+          <tr>
+            <td class="k">帧率</td>
+            <td>25 fps</td>
+            <td>25 fps</td>
+            <td>推理仅需 2~5fps，但录像要求 25fps</td>
+          </tr>
+          <tr>
+            <td class="k">编码</td>
+            <td>H.265</td>
+            <td>H.265 + 智能编码</td>
+            <td>带宽可节省 40%~50%</td>
+          </tr>
+          <tr>
+            <td class="k">协议</td>
+            <td>ONVIF Profile S、RTSP</td>
+            <td>增加 GB/T 28181-2022</td>
+            <td>对接甲方或上级平台必须有 28181</td>
+          </tr>
+          <tr>
+            <td class="k">供电</td>
+            <td>PoE 802.3af</td>
+            <td>PoE 802.3at</td>
+            <td>减少强电施工量</td>
+          </tr>
+          <tr>
+            <td class="k">防护</td>
+            <td>IP66</td>
+            <td>IP67 + 防雷 6kV</td>
+            <td>室外及粉尘车间适用</td>
+          </tr>
+          <tr>
+            <td class="k">补光</td>
+            <td>红外 30m</td>
+            <td>暖光 / 白光全彩</td>
+            <td>红外画面无色彩，颜色类检测失效</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h4>镜头焦距选型（1/2.8 英寸传感器，10 米处覆盖宽度估算）</h4>
-  <table>
-    <thead><tr><th style="width:18%">焦距</th><th style="width:26%">10m 处覆盖宽度</th><th>典型用途</th></tr></thead>
-    <tbody>
-      <tr><td class="k">2.8 mm</td><td>约 20 m</td><td>大厅、大范围概览</td></tr>
-      <tr><td class="k">4 mm</td><td>约 14 m</td><td>走廊、通道</td></tr>
-      <tr><td class="k">6 mm</td><td>约 9 m</td><td>门口、作业区域</td></tr>
-      <tr><td class="k">8 mm</td><td>约 7 m</td><td>周界、单体设备</td></tr>
-      <tr><td class="k">12 mm</td><td>约 5 m</td><td>远距离点位、工牌辅助识别</td></tr>
-    </tbody>
-  </table>
+      <h4>镜头焦距选型（1/2.8 英寸传感器，10 米处覆盖宽度估算）</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 18%">焦距</th>
+            <th style="width: 26%">10m 处覆盖宽度</th>
+            <th>典型用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">2.8 mm</td>
+            <td>约 20 m</td>
+            <td>大厅、大范围概览</td>
+          </tr>
+          <tr>
+            <td class="k">4 mm</td>
+            <td>约 14 m</td>
+            <td>走廊、通道</td>
+          </tr>
+          <tr>
+            <td class="k">6 mm</td>
+            <td>约 9 m</td>
+            <td>门口、作业区域</td>
+          </tr>
+          <tr>
+            <td class="k">8 mm</td>
+            <td>约 7 m</td>
+            <td>周界、单体设备</td>
+          </tr>
+          <tr>
+            <td class="k">12 mm</td>
+            <td>约 5 m</td>
+            <td>远距离点位、工牌辅助识别</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>7.2 点位勘察表</h3>
-  <table>
-    <thead><tr><th style="width:18%">勘察项</th><th style="width:36%">记录内容</th><th>影响</th></tr></thead>
-    <tbody>
-      <tr><td class="k">点位坐标</td><td>图纸标注 + 现场实拍照片</td><td>点位图与施工量</td></tr>
-      <tr><td class="k">安装高度</td><td>建议 3~5 m</td><td>过低易遮挡，过高目标过小</td></tr>
-      <tr><td class="k">俯角</td><td>建议 15°~30°</td><td>角度过大丢失人体特征</td></tr>
-      <tr><td class="k">光照</td><td>白天 / 夜间 / 逆光方向</td><td>决定宽动态与补光需求</td></tr>
-      <tr><td class="k">供电</td><td>取电点、PoE 距离</td><td>超过 100m 需光纤或中继</td></tr>
-      <tr><td class="k">网络</td><td>交换机位置与端口余量</td><td>布线路径与设备数量</td></tr>
-      <tr><td class="k">遮挡物</td><td>树枝、广告牌、货架</td><td>直接影响算法可用性</td></tr>
-      <tr><td class="k">环境</td><td>粉尘、油污、高温、腐蚀</td><td>防护等级与是否需要防爆</td></tr>
-      <tr><td class="k">立杆</td><td>是否需新建及基础形式</td><td>影响造价与工期</td></tr>
-    </tbody>
-  </table>
+      <h3>7.2 点位勘察表</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 18%">勘察项</th>
+            <th style="width: 36%">记录内容</th>
+            <th>影响</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">点位坐标</td>
+            <td>图纸标注 + 现场实拍照片</td>
+            <td>点位图与施工量</td>
+          </tr>
+          <tr>
+            <td class="k">安装高度</td>
+            <td>建议 3~5 m</td>
+            <td>过低易遮挡，过高目标过小</td>
+          </tr>
+          <tr>
+            <td class="k">俯角</td>
+            <td>建议 15°~30°</td>
+            <td>角度过大丢失人体特征</td>
+          </tr>
+          <tr>
+            <td class="k">光照</td>
+            <td>白天 / 夜间 / 逆光方向</td>
+            <td>决定宽动态与补光需求</td>
+          </tr>
+          <tr>
+            <td class="k">供电</td>
+            <td>取电点、PoE 距离</td>
+            <td>超过 100m 需光纤或中继</td>
+          </tr>
+          <tr>
+            <td class="k">网络</td>
+            <td>交换机位置与端口余量</td>
+            <td>布线路径与设备数量</td>
+          </tr>
+          <tr>
+            <td class="k">遮挡物</td>
+            <td>树枝、广告牌、货架</td>
+            <td>直接影响算法可用性</td>
+          </tr>
+          <tr>
+            <td class="k">环境</td>
+            <td>粉尘、油污、高温、腐蚀</td>
+            <td>防护等级与是否需要防爆</td>
+          </tr>
+          <tr>
+            <td class="k">立杆</td>
+            <td>是否需新建及基础形式</td>
+            <td>影响造价与工期</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>7.3 网络、供电与带宽</h3>
-  <table>
-    <thead><tr><th style="width:16%">规模</th><th style="width:24%">摄像头总带宽</th><th style="width:26%">接入交换机</th><th>上联</th></tr></thead>
-    <tbody>
-      <tr><td class="k">≤ 32 路</td><td>约 130 Mbps</td><td>千兆 PoE 24 / 48 口</td><td>千兆</td></tr>
-      <tr><td class="k">≤ 100 路</td><td>约 400 Mbps</td><td>多台千兆 PoE 汇聚</td><td>万兆或双千兆聚合</td></tr>
-      <tr><td class="k">200 路以上</td><td>约 800 Mbps</td><td>千兆接入 + 万兆核心</td><td>万兆</td></tr>
-    </tbody>
-  </table>
-  <ul>
-    <li><b>PoE 功率：</b>枪机 8~12W，球机 15~25W，带补光 30W。交换机总功率预留 30% 余量，并计入长距离线损。</li>
-    <li><b>布线：</b>Cat6 非屏蔽，单段 ≤ 90m（含跳线 ≤ 100m）；室外穿管或走桥架，埋地深度 ≥ 0.7m。</li>
-    <li><b>分离：</b>强弱电间距 ≥ 30cm，交叉处垂直交叉。</li>
-    <li><b>防护：</b>室外接头做防水处理，立杆独立接地（电阻 ≤ 4Ω），加装电源/网络二合一防雷器。</li>
-    <li><b>机房：</b>机柜 42U，配置 PDU、理线架、散热；UPS 至少支撑 30 分钟。</li>
-  </ul>
+      <h3>7.3 网络、供电与带宽</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 16%">规模</th>
+            <th style="width: 24%">摄像头总带宽</th>
+            <th style="width: 26%">接入交换机</th>
+            <th>上联</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">≤ 32 路</td>
+            <td>约 130 Mbps</td>
+            <td>千兆 PoE 24 / 48 口</td>
+            <td>千兆</td>
+          </tr>
+          <tr>
+            <td class="k">≤ 100 路</td>
+            <td>约 400 Mbps</td>
+            <td>多台千兆 PoE 汇聚</td>
+            <td>万兆或双千兆聚合</td>
+          </tr>
+          <tr>
+            <td class="k">200 路以上</td>
+            <td>约 800 Mbps</td>
+            <td>千兆接入 + 万兆核心</td>
+            <td>万兆</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><b>PoE 功率：</b>枪机 8~12W，球机 15~25W，带补光 30W。交换机总功率预留 30% 余量，并计入长距离线损。</li>
+        <li><b>布线：</b>Cat6 非屏蔽，单段 ≤ 90m（含跳线 ≤ 100m）；室外穿管或走桥架，埋地深度 ≥ 0.7m。</li>
+        <li><b>分离：</b>强弱电间距 ≥ 30cm，交叉处垂直交叉。</li>
+        <li><b>防护：</b>室外接头做防水处理，立杆独立接地（电阻 ≤ 4Ω），加装电源/网络二合一防雷器。</li>
+        <li><b>机房：</b>机柜 42U，配置 PDU、理线架、散热；UPS 至少支撑 30 分钟。</li>
+      </ul>
 
-  <h3>7.4 安装规范</h3>
-  <ul>
-    <li>安装高度 3~5m，俯角 15°~30°。</li>
-    <li>镜头避免正对窗户、大门强光、路灯，逆光是画面质量的首要杀手。</li>
-    <li>避免正对反光地面与水面，倒影会造成持续误报。</li>
-    <li>作业区域优先采用斜俯视 45°，兼顾人体特征与区域覆盖。</li>
-    <li>周界相机沿围墙连续布置，消除盲区。</li>
-    <li>画面中尽量不包含无关公共道路，兼顾隐私与误报控制。</li>
-    <li>安装完成后必须在实际画面下完成调焦与角度微调，不可仅凭监控软件缩略图判断。</li>
-  </ul>
+      <h3>7.4 安装规范</h3>
+      <ul>
+        <li>安装高度 3~5m，俯角 15°~30°。</li>
+        <li>镜头避免正对窗户、大门强光、路灯，逆光是画面质量的首要杀手。</li>
+        <li>避免正对反光地面与水面，倒影会造成持续误报。</li>
+        <li>作业区域优先采用斜俯视 45°，兼顾人体特征与区域覆盖。</li>
+        <li>周界相机沿围墙连续布置，消除盲区。</li>
+        <li>画面中尽量不包含无关公共道路，兼顾隐私与误报控制。</li>
+        <li>安装完成后必须在实际画面下完成调焦与角度微调，不可仅凭监控软件缩略图判断。</li>
+      </ul>
 
-  <h3>7.5 施工顺序</h3>
-  <table>
-    <thead><tr><th style="width:6%">序</th><th style="width:24%">阶段</th><th style="width:42%">工作内容</th><th>验收物</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td class="k">勘察设计</td><td>点位图、系统图、线缆表、设备清单</td><td>施工图（甲方签字）</td></tr>
-      <tr><td>2</td><td class="k">进场准备</td><td>材料报验、安全交底、动火与登高作业票</td><td>施工方案</td></tr>
-      <tr><td>3</td><td class="k">管路桥架</td><td>桥架安装、穿管、预埋</td><td>隐蔽工程验收单</td></tr>
-      <tr><td>4</td><td class="k">布线</td><td>网线/光纤敷设、两端打标、通断测试</td><td>链路测试报告</td></tr>
-      <tr><td>5</td><td class="k">立杆支架</td><td>基础浇筑（养护 3~7 天）、立杆、支架安装</td><td>垂直度与牢固度检查</td></tr>
-      <tr><td>6</td><td class="k">设备安装</td><td>摄像头、交换机、机柜、边缘设备、UPS</td><td>安装照片</td></tr>
-      <tr><td>7</td><td class="k">供电接地</td><td>强电引入、防雷接地、绝缘测试</td><td>接地电阻测试记录</td></tr>
-      <tr><td>8</td><td class="k">网络调试</td><td>IP 规划、VLAN 划分、带宽测试、NTP 同步</td><td>网络拓扑确认</td></tr>
-      <tr><td>9</td><td class="k">平台接入</td><td>视频上墙、录像配置、算法服务绑定</td><td>通道在线率 100%</td></tr>
-      <tr><td>10</td><td class="k">逐点标定</td><td>绘制 ROI、配置规则、调整阈值、实景验证</td><td>点位标定表</td></tr>
-      <tr><td>11</td><td class="k">试运行</td><td>2~4 周误报复核与调优</td><td>试运行报告</td></tr>
-      <tr><td>12</td><td class="k">验收交付</td><td>功能与性能验收、培训、文档移交</td><td>验收报告</td></tr>
-    </tbody>
-  </table>
-  <p><b>施工效率参考：</b>3 人小组每天 15~25 个点位（含布线）；纯设备安装 30~40 点位/天。</p>
+      <h3>7.5 施工顺序</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 6%">序</th>
+            <th style="width: 24%">阶段</th>
+            <th style="width: 42%">工作内容</th>
+            <th>验收物</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="k">勘察设计</td>
+            <td>点位图、系统图、线缆表、设备清单</td>
+            <td>施工图（甲方签字）</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="k">进场准备</td>
+            <td>材料报验、安全交底、动火与登高作业票</td>
+            <td>施工方案</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="k">管路桥架</td>
+            <td>桥架安装、穿管、预埋</td>
+            <td>隐蔽工程验收单</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="k">布线</td>
+            <td>网线/光纤敷设、两端打标、通断测试</td>
+            <td>链路测试报告</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td class="k">立杆支架</td>
+            <td>基础浇筑（养护 3~7 天）、立杆、支架安装</td>
+            <td>垂直度与牢固度检查</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="k">设备安装</td>
+            <td>摄像头、交换机、机柜、边缘设备、UPS</td>
+            <td>安装照片</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td class="k">供电接地</td>
+            <td>强电引入、防雷接地、绝缘测试</td>
+            <td>接地电阻测试记录</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td class="k">网络调试</td>
+            <td>IP 规划、VLAN 划分、带宽测试、NTP 同步</td>
+            <td>网络拓扑确认</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td class="k">平台接入</td>
+            <td>视频上墙、录像配置、算法服务绑定</td>
+            <td>通道在线率 100%</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td class="k">逐点标定</td>
+            <td>绘制 ROI、配置规则、调整阈值、实景验证</td>
+            <td>点位标定表</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td class="k">试运行</td>
+            <td>2~4 周误报复核与调优</td>
+            <td>试运行报告</td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td class="k">验收交付</td>
+            <td>功能与性能验收、培训、文档移交</td>
+            <td>验收报告</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><b>施工效率参考：</b>3 人小组每天 15~25 个点位（含布线）；纯设备安装 30~40 点位/天。</p>
 
-  <h3>7.6 造价参考</h3>
-  <div class="box warn">
-    <span class="lab">说明</span>
-    以下为 2026 年市场参考价，波动较大。100 路规模的硬件与施工（不含算法开发）通常落在 60 万 ~ 150 万元区间，具体取决于立杆数量、开挖量与摄像头档次。
-  </div>
-  <table>
-    <thead><tr><th style="width:42%">项目</th><th>单价（元）</th></tr></thead>
-    <tbody>
-      <tr><td>摄像头（400 万星光枪机）</td><td>800 ~ 2,500 / 台</td></tr>
-      <tr><td>球机</td><td>2,000 ~ 8,000 / 台</td></tr>
-      <tr><td>PoE 交换机（24 口千兆）</td><td>1,500 ~ 4,000 / 台</td></tr>
-      <tr><td>Cat6 网线</td><td>2 ~ 4 / 米</td></tr>
-      <tr><td>桥架</td><td>40 ~ 90 / 米</td></tr>
-      <tr><td>室外穿管</td><td>20 ~ 50 / 米</td></tr>
-      <tr><td>立杆（含基础）</td><td>1,200 ~ 3,000 / 根</td></tr>
-      <tr><td>安装人工</td><td>200 ~ 500 / 点</td></tr>
-      <tr><td>开挖埋管</td><td>40 ~ 80 / 米</td></tr>
-    </tbody>
-  </table>
-</section>
+      <h3>7.6 造价参考</h3>
+      <div class="box warn">
+        <span class="lab">说明</span>
+        以下为 2026 年市场参考价，波动较大。100 路规模的硬件与施工（不含算法开发）通常落在 60 万 ~ 150
+        万元区间，具体取决于立杆数量、开挖量与摄像头档次。
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 42%">项目</th>
+            <th>单价（元）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>摄像头（400 万星光枪机）</td>
+            <td>800 ~ 2,500 / 台</td>
+          </tr>
+          <tr>
+            <td>球机</td>
+            <td>2,000 ~ 8,000 / 台</td>
+          </tr>
+          <tr>
+            <td>PoE 交换机（24 口千兆）</td>
+            <td>1,500 ~ 4,000 / 台</td>
+          </tr>
+          <tr>
+            <td>Cat6 网线</td>
+            <td>2 ~ 4 / 米</td>
+          </tr>
+          <tr>
+            <td>桥架</td>
+            <td>40 ~ 90 / 米</td>
+          </tr>
+          <tr>
+            <td>室外穿管</td>
+            <td>20 ~ 50 / 米</td>
+          </tr>
+          <tr>
+            <td>立杆（含基础）</td>
+            <td>1,200 ~ 3,000 / 根</td>
+          </tr>
+          <tr>
+            <td>安装人工</td>
+            <td>200 ~ 500 / 点</td>
+          </tr>
+          <tr>
+            <td>开挖埋管</td>
+            <td>40 ~ 80 / 米</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-<!-- ================= 8 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">8</span>资源核算</h2>
+    <!-- ================= 8 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">8</span>资源核算</h2>
 
-  <h3>8.1 算力</h3>
-  <table>
-    <thead><tr><th style="width:34%">项目</th><th>测算</th></tr></thead>
-    <tbody>
-      <tr><td class="k">推理帧率需求</td><td>100 路 × 2 fps = 200 帧/秒</td></tr>
-      <tr><td class="k">单帧耗时（yolo11s@640，TRT FP16）</td><td>约 2~3 ms/帧（批处理）</td></tr>
-      <tr><td class="k">单卡 4090 实测吞吐</td><td>约 400~600 FPS（批处理）</td></tr>
-      <tr><td class="k">余量建议</td><td>算力占用不超过 70%，预留峰值与升级空间</td></tr>
-      <tr><td class="k">升级到 960 输入 + 多任务</td><td>按 2~3 倍折算</td></tr>
-    </tbody>
-  </table>
+      <h3>8.1 算力</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 34%">项目</th>
+            <th>测算</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">推理帧率需求</td>
+            <td>100 路 × 2 fps = 200 帧/秒</td>
+          </tr>
+          <tr>
+            <td class="k">单帧耗时（yolo11s@640，TRT FP16）</td>
+            <td>约 2~3 ms/帧（批处理）</td>
+          </tr>
+          <tr>
+            <td class="k">单卡 4090 实测吞吐</td>
+            <td>约 400~600 FPS（批处理）</td>
+          </tr>
+          <tr>
+            <td class="k">余量建议</td>
+            <td>算力占用不超过 70%，预留峰值与升级空间</td>
+          </tr>
+          <tr>
+            <td class="k">升级到 960 输入 + 多任务</td>
+            <td>按 2~3 倍折算</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>8.2 带宽</h3>
-  <p>1080P、H.265 智能编码：静态场景约 2 Mbps，动态场景约 4 Mbps。100 路按 4 Mbps 计，总上行约 400 Mbps，需万兆上联或双千兆聚合；若同时回传事件短视频与回放流，需再预留 20% 余量。</p>
+      <h3>8.2 带宽</h3>
+      <p>
+        1080P、H.265 智能编码：静态场景约 2 Mbps，动态场景约 4 Mbps。100 路按 4 Mbps 计，总上行约 400
+        Mbps，需万兆上联或双千兆聚合；若同时回传事件短视频与回放流，需再预留 20% 余量。
+      </p>
 
-  <h3>8.3 存储</h3>
-  <table>
-    <thead><tr><th style="width:34%">项目</th><th>测算</th></tr></thead>
-    <tbody>
-      <tr><td class="k">单路每天（4 Mbps）</td><td>4 × 86400 ÷ 8 ÷ 1024 ≈ 42 GB/天</td></tr>
-      <tr><td class="k">100 路 30 天</td><td>42 × 100 × 30 ≈ 126 TB</td></tr>
-      <tr><td class="k">RAID6 裸容量（可用率约 80%）</td><td>约 160 TB</td></tr>
-      <tr><td class="k">事件短视频（保留 180 天）</td><td>500 条/天 × 20 MB ≈ 1.8 TB</td></tr>
-    </tbody>
-  </table>
-  <p>若客户要求 60 天或 90 天录像，按天数等比放大；建议采用「重点区域全量存储 + 一般区域事件存储」的分级策略控制成本。</p>
-</section>
+      <h3>8.3 存储</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 34%">项目</th>
+            <th>测算</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">单路每天（4 Mbps）</td>
+            <td>4 × 86400 ÷ 8 ÷ 1024 ≈ 42 GB/天</td>
+          </tr>
+          <tr>
+            <td class="k">100 路 30 天</td>
+            <td>42 × 100 × 30 ≈ 126 TB</td>
+          </tr>
+          <tr>
+            <td class="k">RAID6 裸容量（可用率约 80%）</td>
+            <td>约 160 TB</td>
+          </tr>
+          <tr>
+            <td class="k">事件短视频（保留 180 天）</td>
+            <td>500 条/天 × 20 MB ≈ 1.8 TB</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        若客户要求 60 天或 90 天录像，按天数等比放大；建议采用「重点区域全量存储 +
+        一般区域事件存储」的分级策略控制成本。
+      </p>
+    </section>
 
-<!-- ================= 9 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">9</span>项目计划与里程碑</h2>
+    <!-- ================= 9 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">9</span>项目计划与里程碑</h2>
 
-  <table>
-    <thead><tr><th style="width:26%">阶段</th><th style="width:18%">工期</th><th style="width:22%">人员配置</th><th>里程碑</th></tr></thead>
-    <tbody>
-      <tr><td class="k">需求与勘察</td><td>1~2 周</td><td>方案 1 + 施工 1</td><td>告警清单签字、点位图确认</td></tr>
-      <tr><td class="k">数据采集标注</td><td>3~4 周（可并行）</td><td>标注 2~4 人</td><td>训练集与测试集冻结</td></tr>
-      <tr><td class="k">模型训练调优</td><td>2~3 周/轮，通常 2~3 轮</td><td>算法 1~2</td><td>测试集召回 ≥95%</td></tr>
-      <tr><td class="k">POC 验证</td><td>2 周</td><td>算法 1 + 现场 1</td><td>误报率实测达标</td></tr>
-      <tr><td class="k">边缘适配压测</td><td>1~2 周</td><td>算法/嵌入式 1</td><td>单路延迟与吞吐达标</td></tr>
-      <tr><td class="k">平台开发集成</td><td>4~8 周（可并行）</td><td>后端 2 + 前端 1</td><td>告警闭环可用</td></tr>
-      <tr><td class="k">现场施工</td><td>100 路约 5~10 天</td><td>3~5 人</td><td>隐蔽工程与布线验收</td></tr>
-      <tr><td class="k">联调标定</td><td>3~7 天</td><td>算法 1 + 施工 1</td><td>点位标定表完成</td></tr>
-      <tr><td class="k">试运行</td><td>2~4 周</td><td>运维 1</td><td>连续 7 天指标达标</td></tr>
-      <tr><td class="k">验收交付</td><td>1 周</td><td>全员</td><td>验收报告签字</td></tr>
-    </tbody>
-  </table>
-  <p><b>整体周期：</b>100 路规模含平台开发约 <b>3~4 个月</b>。若甲方已有可用平台，仅做算法与接入，可压缩至 <b>2~2.5 个月</b>。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%">阶段</th>
+            <th style="width: 18%">工期</th>
+            <th style="width: 22%">人员配置</th>
+            <th>里程碑</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">需求与勘察</td>
+            <td>1~2 周</td>
+            <td>方案 1 + 施工 1</td>
+            <td>告警清单签字、点位图确认</td>
+          </tr>
+          <tr>
+            <td class="k">数据采集标注</td>
+            <td>3~4 周（可并行）</td>
+            <td>标注 2~4 人</td>
+            <td>训练集与测试集冻结</td>
+          </tr>
+          <tr>
+            <td class="k">模型训练调优</td>
+            <td>2~3 周/轮，通常 2~3 轮</td>
+            <td>算法 1~2</td>
+            <td>测试集召回 ≥95%</td>
+          </tr>
+          <tr>
+            <td class="k">POC 验证</td>
+            <td>2 周</td>
+            <td>算法 1 + 现场 1</td>
+            <td>误报率实测达标</td>
+          </tr>
+          <tr>
+            <td class="k">边缘适配压测</td>
+            <td>1~2 周</td>
+            <td>算法/嵌入式 1</td>
+            <td>单路延迟与吞吐达标</td>
+          </tr>
+          <tr>
+            <td class="k">平台开发集成</td>
+            <td>4~8 周（可并行）</td>
+            <td>后端 2 + 前端 1</td>
+            <td>告警闭环可用</td>
+          </tr>
+          <tr>
+            <td class="k">现场施工</td>
+            <td>100 路约 5~10 天</td>
+            <td>3~5 人</td>
+            <td>隐蔽工程与布线验收</td>
+          </tr>
+          <tr>
+            <td class="k">联调标定</td>
+            <td>3~7 天</td>
+            <td>算法 1 + 施工 1</td>
+            <td>点位标定表完成</td>
+          </tr>
+          <tr>
+            <td class="k">试运行</td>
+            <td>2~4 周</td>
+            <td>运维 1</td>
+            <td>连续 7 天指标达标</td>
+          </tr>
+          <tr>
+            <td class="k">验收交付</td>
+            <td>1 周</td>
+            <td>全员</td>
+            <td>验收报告签字</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <b>整体周期：</b>100 路规模含平台开发约 <b>3~4 个月</b>。若甲方已有可用平台，仅做算法与接入，可压缩至
+        <b>2~2.5 个月</b>。
+      </p>
 
-  <div class="box">
-    <span class="lab">建议节奏</span>
-    第一周即启动 POC：选取 4~8 个最具代表性的点位，用真实视频跑通「检测 → 跟踪 → 规则 → 告警」全链路。POC 结论决定项目是否继续投入，其价值远高于先行开发平台。
-  </div>
-</section>
+      <div class="box">
+        <span class="lab">建议节奏</span>
+        第一周即启动 POC：选取 4~8 个最具代表性的点位，用真实视频跑通「检测 → 跟踪 → 规则 → 告警」全链路。POC
+        结论决定项目是否继续投入，其价值远高于先行开发平台。
+      </div>
+    </section>
 
-<!-- ================= 10 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">10</span>验收标准</h2>
+    <!-- ================= 10 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">10</span>验收标准</h2>
 
-  <table>
-    <thead><tr><th style="width:26%">指标</th><th style="width:28%">建议标准值</th><th>测量方法</th></tr></thead>
-    <tbody>
-      <tr><td class="k">事件召回率</td><td>≥ 95%（核心场景 ≥ 98%）</td><td>现场 7 天真实事件回放统计</td></tr>
-      <tr><td class="k">误报率（单 YOLO）</td><td>≤ 3 次/路/天</td><td>连续 7 天运行统计</td></tr>
-      <tr><td class="k">误报率（含 VLM 复核）</td><td>≤ 1 次/路/天</td><td>连续 7 天运行统计</td></tr>
-      <tr><td class="k">端到端延迟</td><td>≤ 3 秒（单 YOLO）；≤ 10 秒（含 VLM）</td><td>事件发生到告警到达的实测</td></tr>
-      <tr><td class="k">通道在线率</td><td>≥ 99%</td><td>7×24 统计</td></tr>
-      <tr><td class="k">系统可用性</td><td>≥ 99.5%</td><td>平台自身监控</td></tr>
-      <tr><td class="k">并发访问</td><td>20 用户同时实时预览与回放不卡顿</td><td>压力测试</td></tr>
-      <tr><td class="k">模型更新</td><td>支持热更新，不中断服务</td><td>现场切版演练</td></tr>
-      <tr><td class="k">录像完整性</td><td>抽查 30 天，无缺失片段</td><td>随机抽查回放</td></tr>
-    </tbody>
-  </table>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%">指标</th>
+            <th style="width: 28%">建议标准值</th>
+            <th>测量方法</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">事件召回率</td>
+            <td>≥ 95%（核心场景 ≥ 98%）</td>
+            <td>现场 7 天真实事件回放统计</td>
+          </tr>
+          <tr>
+            <td class="k">误报率（单 YOLO）</td>
+            <td>≤ 3 次/路/天</td>
+            <td>连续 7 天运行统计</td>
+          </tr>
+          <tr>
+            <td class="k">误报率（含 VLM 复核）</td>
+            <td>≤ 1 次/路/天</td>
+            <td>连续 7 天运行统计</td>
+          </tr>
+          <tr>
+            <td class="k">端到端延迟</td>
+            <td>≤ 3 秒（单 YOLO）；≤ 10 秒（含 VLM）</td>
+            <td>事件发生到告警到达的实测</td>
+          </tr>
+          <tr>
+            <td class="k">通道在线率</td>
+            <td>≥ 99%</td>
+            <td>7×24 统计</td>
+          </tr>
+          <tr>
+            <td class="k">系统可用性</td>
+            <td>≥ 99.5%</td>
+            <td>平台自身监控</td>
+          </tr>
+          <tr>
+            <td class="k">并发访问</td>
+            <td>20 用户同时实时预览与回放不卡顿</td>
+            <td>压力测试</td>
+          </tr>
+          <tr>
+            <td class="k">模型更新</td>
+            <td>支持热更新，不中断服务</td>
+            <td>现场切版演练</td>
+          </tr>
+          <tr>
+            <td class="k">录像完整性</td>
+            <td>抽查 30 天，无缺失片段</td>
+            <td>随机抽查回放</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <div class="box warn">
-    <span class="lab">重要约定</span>
-    所有指标必须在合同签订前，使用现场真实视频完成 POC 实测。不接受「理论上可以达到」。安防项目的主要争议几乎都源于此：现场光照与点位条件决定了效果上限，任何承诺都应建立在实测数据之上。
-  </div>
-</section>
+      <div class="box warn">
+        <span class="lab">重要约定</span>
+        所有指标必须在合同签订前，使用现场真实视频完成 POC
+        实测。不接受「理论上可以达到」。安防项目的主要争议几乎都源于此：现场光照与点位条件决定了效果上限，任何承诺都应建立在实测数据之上。
+      </div>
+    </section>
 
-<!-- ================= 11 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">11</span>风险清单与合规要求</h2>
+    <!-- ================= 11 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">11</span>风险清单与合规要求</h2>
 
-  <h3>11.1 风险清单</h3>
-  <table>
-    <thead><tr><th style="width:30%">风险</th><th style="width:10%">概率</th><th>应对措施</th></tr></thead>
-    <tbody>
-      <tr><td class="k">现场光照/逆光导致夜视效果差</td><td>高</td><td>勘察阶段实拍验证，预留补光与改机位预算</td></tr>
-      <tr><td class="k">摄像头协议不标准</td><td>中</td><td>强制要求 GB/T 28181 + ONVIF，进场先做接入测试</td></tr>
-      <tr><td class="k">需求中途变更</td><td>高</td><td>告警清单签字冻结，变更走变更单</td></tr>
-      <tr><td class="k">标注质量不一致</td><td>中</td><td>规范 + 10% 抽检 + 双人复核</td></tr>
-      <tr><td class="k">网络不通或带宽不足</td><td>中</td><td>施工前链路测试，预留光纤</td></tr>
-      <tr><td class="k">大模型幻觉导致误报</td><td>中</td><td>双模型交叉验证 + 人工复核台</td></tr>
-      <tr><td class="k">隐私合规争议</td><td>中</td><td>厂区公示、数据本地化、不做人脸身份识别</td></tr>
-      <tr><td class="k">断电断网</td><td>中</td><td>UPS + 边缘自治 + 断网补传</td></tr>
-      <tr><td class="k">算法上线后效果衰减</td><td>中</td><td>月度误报回流、季度重训机制</td></tr>
-    </tbody>
-  </table>
+      <h3>11.1 风险清单</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%">风险</th>
+            <th style="width: 10%">概率</th>
+            <th>应对措施</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">现场光照/逆光导致夜视效果差</td>
+            <td>高</td>
+            <td>勘察阶段实拍验证，预留补光与改机位预算</td>
+          </tr>
+          <tr>
+            <td class="k">摄像头协议不标准</td>
+            <td>中</td>
+            <td>强制要求 GB/T 28181 + ONVIF，进场先做接入测试</td>
+          </tr>
+          <tr>
+            <td class="k">需求中途变更</td>
+            <td>高</td>
+            <td>告警清单签字冻结，变更走变更单</td>
+          </tr>
+          <tr>
+            <td class="k">标注质量不一致</td>
+            <td>中</td>
+            <td>规范 + 10% 抽检 + 双人复核</td>
+          </tr>
+          <tr>
+            <td class="k">网络不通或带宽不足</td>
+            <td>中</td>
+            <td>施工前链路测试，预留光纤</td>
+          </tr>
+          <tr>
+            <td class="k">大模型幻觉导致误报</td>
+            <td>中</td>
+            <td>双模型交叉验证 + 人工复核台</td>
+          </tr>
+          <tr>
+            <td class="k">隐私合规争议</td>
+            <td>中</td>
+            <td>厂区公示、数据本地化、不做人脸身份识别</td>
+          </tr>
+          <tr>
+            <td class="k">断电断网</td>
+            <td>中</td>
+            <td>UPS + 边缘自治 + 断网补传</td>
+          </tr>
+          <tr>
+            <td class="k">算法上线后效果衰减</td>
+            <td>中</td>
+            <td>月度误报回流、季度重训机制</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>11.2 合规要求</h3>
-  <ul>
-    <li><b>公示告知：</b>厂区视频采集区域应设置明显标识，告知员工与访客。</li>
-    <li><b>数据本地化：</b>视频与事件数据默认存储在厂区内，非必要不出厂区。</li>
-    <li><b>人脸识别：</b>属于敏感个人信息处理，需单独同意与必要性论证。本方案默认不启用，如需启用须单独评估并书面授权。</li>
-    <li><b>权限与审计：</b>录像查看、导出、删除操作留痕，按角色分配最小权限。</li>
-    <li><b>保留期限：</b>按甲方制度与相关要求设定，到期自动覆盖或删除。</li>
-    <li><b>相关标准：</b>GB 50348 安全防范工程技术标准、GB 50395 视频安防监控系统工程设计规范、GB/T 28181 公共安全视频监控联网系统要求、GB 50057 建筑物防雷设计规范。</li>
-  </ul>
-</section>
+      <h3>11.2 合规要求</h3>
+      <ul>
+        <li><b>公示告知：</b>厂区视频采集区域应设置明显标识，告知员工与访客。</li>
+        <li><b>数据本地化：</b>视频与事件数据默认存储在厂区内，非必要不出厂区。</li>
+        <li>
+          <b>人脸识别：</b
+          >属于敏感个人信息处理，需单独同意与必要性论证。本方案默认不启用，如需启用须单独评估并书面授权。
+        </li>
+        <li><b>权限与审计：</b>录像查看、导出、删除操作留痕，按角色分配最小权限。</li>
+        <li><b>保留期限：</b>按甲方制度与相关要求设定，到期自动覆盖或删除。</li>
+        <li>
+          <b>相关标准：</b>GB 50348 安全防范工程技术标准、GB 50395 视频安防监控系统工程设计规范、GB/T 28181
+          公共安全视频监控联网系统要求、GB 50057 建筑物防雷设计规范。
+        </li>
+      </ul>
+    </section>
 
-<!-- ================= 12 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">12</span>方案对比与实施建议</h2>
+    <!-- ================= 12 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">12</span>方案对比与实施建议</h2>
 
-  <table>
-    <thead>
-      <tr><th style="width:20%">维度</th><th style="width:34%">方案一：单 YOLO</th><th>方案二：YOLO + 多模态</th></tr>
-    </thead>
-    <tbody>
-      <tr><td class="k">硬件成本（100 路）</td><td>8 万 ~ 25 万元</td><td>25 万 ~ 60 万元（含 GPU）</td></tr>
-      <tr><td class="k">误报率</td><td>3~5 次/路/天</td><td>1~2 次/路/天</td></tr>
-      <tr><td class="k">能力边界</td><td>位置、类别、轨迹、简单时序规则</td><td>叠加语义理解、自然语言检索、自动报告</td></tr>
-      <tr><td class="k">响应延迟</td><td>1~3 秒</td><td>复核类 3~10 秒</td></tr>
-      <tr><td class="k">运维复杂度</td><td>中（规则随需求膨胀）</td><td>高（模型、Prompt、GPU 运维）</td></tr>
-      <tr><td class="k">适用阶段</td><td>第一阶段必做</td><td>第二阶段增强</td></tr>
-    </tbody>
-  </table>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%">维度</th>
+            <th style="width: 34%">方案一：单 YOLO</th>
+            <th>方案二：YOLO + 多模态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">硬件成本（100 路）</td>
+            <td>8 万 ~ 25 万元</td>
+            <td>25 万 ~ 60 万元（含 GPU）</td>
+          </tr>
+          <tr>
+            <td class="k">误报率</td>
+            <td>3~5 次/路/天</td>
+            <td>1~2 次/路/天</td>
+          </tr>
+          <tr>
+            <td class="k">能力边界</td>
+            <td>位置、类别、轨迹、简单时序规则</td>
+            <td>叠加语义理解、自然语言检索、自动报告</td>
+          </tr>
+          <tr>
+            <td class="k">响应延迟</td>
+            <td>1~3 秒</td>
+            <td>复核类 3~10 秒</td>
+          </tr>
+          <tr>
+            <td class="k">运维复杂度</td>
+            <td>中（规则随需求膨胀）</td>
+            <td>高（模型、Prompt、GPU 运维）</td>
+          </tr>
+          <tr>
+            <td class="k">适用阶段</td>
+            <td>第一阶段必做</td>
+            <td>第二阶段增强</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>12.1 推荐实施路线</h3>
-  <p><b>第一步（1~2 个月）· 小规模 POC。</b>选取 4~8 路代表性点位，使用纯 YOLO 跑通全链路。目的只有一个：用实测数据回答「现场能否看清、模型能否检出、误报有多少」。这一步决定项目是否成立。</p>
-  <p><b>第二步（2~3 个月）· 全量部署单 YOLO。</b>完成施工、全部点位接入、规则与平台上线，先交付 70%~85% 的业务价值。此时系统已经可以独立产生效益。</p>
-  <p><b>第三步（可选）· 重点点位接入 VLM。</b>在误报最高的 10~20 路开启大模型复核，用真实数据评估误报下降幅度与成本，再决定是否扩大范围。若甲方明确要求打架、吸烟、合规检查等语义能力，则必须引入方案二，但仍应限定点位范围。</p>
+      <h3>12.1 推荐实施路线</h3>
+      <p>
+        <b>第一步（1~2 个月）· 小规模 POC。</b>选取 4~8 路代表性点位，使用纯 YOLO
+        跑通全链路。目的只有一个：用实测数据回答「现场能否看清、模型能否检出、误报有多少」。这一步决定项目是否成立。
+      </p>
+      <p>
+        <b>第二步（2~3 个月）· 全量部署单 YOLO。</b>完成施工、全部点位接入、规则与平台上线，先交付 70%~85%
+        的业务价值。此时系统已经可以独立产生效益。
+      </p>
+      <p>
+        <b>第三步（可选）· 重点点位接入 VLM。</b>在误报最高的 10~20
+        路开启大模型复核，用真实数据评估误报下降幅度与成本，再决定是否扩大范围。若甲方明确要求打架、吸烟、合规检查等语义能力，则必须引入方案二，但仍应限定点位范围。
+      </p>
 
-  <div class="box">
-    <span class="lab">核心建议</span>
-    不要在第一阶段直接上大模型。YOLO 主干跑通、数据与规则沉淀完成之后，再判断哪些点位值得升级。这样既控制了首期投入，也为后续能力扩展保留接口。
-  </div>
+      <div class="box">
+        <span class="lab">核心建议</span>
+        不要在第一阶段直接上大模型。YOLO
+        主干跑通、数据与规则沉淀完成之后，再判断哪些点位值得升级。这样既控制了首期投入，也为后续能力扩展保留接口。
+      </div>
 
-  <h3>12.2 三条贯穿全程的硬规则</h3>
-  <ol>
-    <li><b>像素不够，算法无解。</b>所有精度问题先回到点位勘察，不要寄希望于更换模型。</li>
-    <li><b>误报优先用规则压制，不要用模型压制。</b>多帧确认、尺寸过滤、时间窗去重、ROI 排除，成本近乎为零且效果立竿见影。</li>
-    <li><b>每个阶段必须有可验证的产物。</b>点位视频、标注集、测试报告、导出模型、误报表，缺少产物不得进入下一阶段。</li>
-  </ol>
-</section>
+      <h3>12.2 三条贯穿全程的硬规则</h3>
+      <ol>
+        <li><b>像素不够，算法无解。</b>所有精度问题先回到点位勘察，不要寄希望于更换模型。</li>
+        <li>
+          <b>误报优先用规则压制，不要用模型压制。</b>多帧确认、尺寸过滤、时间窗去重、ROI
+          排除，成本近乎为零且效果立竿见影。
+        </li>
+        <li>
+          <b>每个阶段必须有可验证的产物。</b>点位视频、标注集、测试报告、导出模型、误报表，缺少产物不得进入下一阶段。
+        </li>
+      </ol>
+    </section>
 
-<!-- ================= 附录 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">A</span>附录</h2>
+    <!-- ================= 附录 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">A</span>附录</h2>
 
-  <h3>A.1 100 路基线设备清单（参考）</h3>
-  <table>
-    <thead><tr><th style="width:22%">类别</th><th style="width:16%">数量</th><th>说明</th></tr></thead>
-    <tbody>
-      <tr><td class="k">400 万星光枪机</td><td>约 90 台</td><td>按实际点位调整，球机按需替换</td></tr>
-      <tr><td class="k">球机</td><td>约 10 台</td><td>大范围巡视、周界</td></tr>
-      <tr><td class="k">PoE 接入 / 汇聚交换机</td><td>6 台 + 1 台</td><td>接入 24 口千兆 PoE，汇聚万兆上联</td></tr>
-      <tr><td class="k">边缘推理设备</td><td>4~6 台</td><td>Orin NX / RK3588，按区域分布</td></tr>
-      <tr><td class="k">存储阵列</td><td>160 TB 裸容量</td><td>RAID6，30 天录像</td></tr>
-      <tr><td class="k">管理服务器 / UPS</td><td>服务器 1 台</td><td>平台、事件库、NTP；UPS 支撑 30 分钟</td></tr>
-      <tr><td class="k">立杆与桥架</td><td>按勘察</td><td>含基础与防雷接地</td></tr>
-    </tbody>
-  </table>
+      <h3>A.1 100 路基线设备清单（参考）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">类别</th>
+            <th style="width: 16%">数量</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">400 万星光枪机</td>
+            <td>约 90 台</td>
+            <td>按实际点位调整，球机按需替换</td>
+          </tr>
+          <tr>
+            <td class="k">球机</td>
+            <td>约 10 台</td>
+            <td>大范围巡视、周界</td>
+          </tr>
+          <tr>
+            <td class="k">PoE 接入 / 汇聚交换机</td>
+            <td>6 台 + 1 台</td>
+            <td>接入 24 口千兆 PoE，汇聚万兆上联</td>
+          </tr>
+          <tr>
+            <td class="k">边缘推理设备</td>
+            <td>4~6 台</td>
+            <td>Orin NX / RK3588，按区域分布</td>
+          </tr>
+          <tr>
+            <td class="k">存储阵列</td>
+            <td>160 TB 裸容量</td>
+            <td>RAID6，30 天录像</td>
+          </tr>
+          <tr>
+            <td class="k">管理服务器 / UPS</td>
+            <td>服务器 1 台</td>
+            <td>平台、事件库、NTP；UPS 支撑 30 分钟</td>
+          </tr>
+          <tr>
+            <td class="k">立杆与桥架</td>
+            <td>按勘察</td>
+            <td>含基础与防雷接地</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>A.2 术语表</h3>
-  <table>
-    <thead><tr><th style="width:22%">术语</th><th>说明</th></tr></thead>
-    <tbody>
-      <tr><td class="k">YOLO</td><td>单阶段目标检测模型，一次前向推理同时输出目标位置与类别</td></tr>
-      <tr><td class="k">track_id</td><td>跟踪器为同一目标在连续帧中分配的固定编号</td></tr>
-      <tr><td class="k">召回率</td><td>真实事件中被检出的比例，衡量漏报</td></tr>
-      <tr><td class="k">精确率</td><td>检出的结果中真实事件的比例，衡量误报</td></tr>
-      <tr><td class="k">mAP</td><td>各类别平均精度均值，模型整体精度指标</td></tr>
-      <tr><td class="k">推理加速格式</td><td>TensorRT（NVIDIA）、RKNN（瑞芯微）、OpenVINO（Intel）</td></tr>
-      <tr><td class="k">VLM</td><td>视觉语言大模型，可理解图像内容并输出自然语言或结构化结论</td></tr>
-      <tr><td class="k">GB/T 28181</td><td>公共安全视频监控联网系统国家标准，用于平台级对接</td></tr>
-      <tr><td class="k">ONVIF</td><td>网络摄像机通用接口标准，用于设备接入</td></tr>
-      <tr><td class="k">PoE</td><td>以太网供电，一根网线同时传输数据与电力</td></tr>
-      <tr><td class="k">ROI</td><td>感兴趣区域，用于限定算法生效范围</td></tr>
-    </tbody>
-  </table>
+      <h3>A.2 术语表</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">术语</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">YOLO</td>
+            <td>单阶段目标检测模型，一次前向推理同时输出目标位置与类别</td>
+          </tr>
+          <tr>
+            <td class="k">track_id</td>
+            <td>跟踪器为同一目标在连续帧中分配的固定编号</td>
+          </tr>
+          <tr>
+            <td class="k">召回率</td>
+            <td>真实事件中被检出的比例，衡量漏报</td>
+          </tr>
+          <tr>
+            <td class="k">精确率</td>
+            <td>检出的结果中真实事件的比例，衡量误报</td>
+          </tr>
+          <tr>
+            <td class="k">mAP</td>
+            <td>各类别平均精度均值，模型整体精度指标</td>
+          </tr>
+          <tr>
+            <td class="k">推理加速格式</td>
+            <td>TensorRT（NVIDIA）、RKNN（瑞芯微）、OpenVINO（Intel）</td>
+          </tr>
+          <tr>
+            <td class="k">VLM</td>
+            <td>视觉语言大模型，可理解图像内容并输出自然语言或结构化结论</td>
+          </tr>
+          <tr>
+            <td class="k">GB/T 28181</td>
+            <td>公共安全视频监控联网系统国家标准，用于平台级对接</td>
+          </tr>
+          <tr>
+            <td class="k">ONVIF</td>
+            <td>网络摄像机通用接口标准，用于设备接入</td>
+          </tr>
+          <tr>
+            <td class="k">PoE</td>
+            <td>以太网供电，一根网线同时传输数据与电力</td>
+          </tr>
+          <tr>
+            <td class="k">ROI</td>
+            <td>感兴趣区域，用于限定算法生效范围</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <h3>A.3 交付物清单</h3>
-  <table>
-    <thead><tr><th style="width:26%">类别</th><th>交付内容</th></tr></thead>
-    <tbody>
-      <tr><td class="k">设计文档</td><td>点位图、系统架构图、网络拓扑图、线缆表、IP 规划表</td></tr>
-      <tr><td class="k">算法资产</td><td>训练好的模型权重、导出后的推理模型（TensorRT / RKNN / OpenVINO）、训练与测试报告</td></tr>
-      <tr><td class="k">软件系统</td><td>边缘推理服务、规则配置平台、告警与事件管理平台、运维看板</td></tr>
-      <tr><td class="k">工程交付</td><td>隐蔽工程验收单、链路测试报告、接地电阻测试记录、施工照片</td></tr>
-      <tr><td class="k">验收文档</td><td>试运行报告、误报原因归类表、验收测试记录、操作手册</td></tr>
-    </tbody>
-  </table>
-</section>
-
-</body>
+      <h3>A.3 交付物清单</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%">类别</th>
+            <th>交付内容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">设计文档</td>
+            <td>点位图、系统架构图、网络拓扑图、线缆表、IP 规划表</td>
+          </tr>
+          <tr>
+            <td class="k">算法资产</td>
+            <td>训练好的模型权重、导出后的推理模型（TensorRT / RKNN / OpenVINO）、训练与测试报告</td>
+          </tr>
+          <tr>
+            <td class="k">软件系统</td>
+            <td>边缘推理服务、规则配置平台、告警与事件管理平台、运维看板</td>
+          </tr>
+          <tr>
+            <td class="k">工程交付</td>
+            <td>隐蔽工程验收单、链路测试报告、接地电阻测试记录、施工照片</td>
+          </tr>
+          <tr>
+            <td class="k">验收文档</td>
+            <td>试运行报告、误报原因归类表、验收测试记录、操作手册</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </body>
 </html>
