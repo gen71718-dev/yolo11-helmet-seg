@@ -1,4 +1,4 @@
-"""单路视频跟踪 + PPE 归属：YOLO11-seg + ByteTrack。
+"""单路视频跟踪 + PPE 归属：YOLO11-seg + ByteTrack。.
 
 只改下面「配置区」的 MODEL 和 SOURCE，然后直接运行：
     conda run -n yolo python track_video.py
@@ -15,46 +15,46 @@
 
 # ============================ 配置区：只改这里 ============================
 MODEL = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\segment\helmet_seg\weights\best.pt"
-SOURCE = r"D:\download\YOLO11\test_video\af425df4af49e3a30c6bc27b4151f7e8.mp4"   # 视频文件路径；填 "0" 表示本机摄像头
+SOURCE = r"D:\download\YOLO11\test_video\af425df4af49e3a30c6bc27b4151f7e8.mp4"  # 视频文件路径；填 "0" 表示本机摄像头
 OUT_DIR = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\track"
 
-CONF = 0.25              # 检测置信度阈值
-IOU = 0.45               # NMS 重叠阈值
-IMGSZ = 640              # 推理尺寸
-DEVICE = ""              # ""=自动；"0"=第一块显卡；"cpu"=CPU
-HALF = True              # 半精度推理，仅 GPU 可用
+CONF = 0.25  # 检测置信度阈值
+IOU = 0.45  # NMS 重叠阈值
+IMGSZ = 640  # 推理尺寸
+DEVICE = ""  # ""=自动；"0"=第一块显卡；"cpu"=CPU
+HALF = True  # 半精度推理，仅 GPU 可用
 TRACKER = "bytetrack.yaml"
 
 # 类别 id 对应 helmet_new 的顺序：0 helmet 1 no-helmet 2 no-vest 3 person 4 vest
 PERSON_CLASS = 3
-HEAD_CLASSES = (0, 1)        # 和头部比较的类：helmet / no-helmet
-TORSO_CLASSES = (2, 4)       # 和躯干比较的类：no-vest / vest
-CLASSES = (0, 1, 2, 3, 4)    # 参与检测的类别；空元组=全部
+HEAD_CLASSES = (0, 1)  # 和头部比较的类：helmet / no-helmet
+TORSO_CLASSES = (2, 4)  # 和躯干比较的类：no-vest / vest
+CLASSES = (0, 1, 2, 3, 4)  # 参与检测的类别；空元组=全部
 
 # ---- PPE 归属规则 ----
 ATTRIBUTE_PPE = True
-HEAD_RATIO = 0.40            # 头盔类必须落在 person 框顶部 40% 以内
-TORSO_TOP = 0.10             # 躯干类允许的纵向范围（相对 person 框高度）
+HEAD_RATIO = 0.40  # 头盔类必须落在 person 框顶部 40% 以内
+TORSO_TOP = 0.10  # 躯干类允许的纵向范围（相对 person 框高度）
 TORSO_BOTTOM = 0.90
-MIN_PERSON_HEIGHT = 40       # person 框高度小于这个像素数不归属 PPE
-DRAW_UNASSIGNED = False      # 归属不到人的 PPE 框不画（仍记录在 CSV）
+MIN_PERSON_HEIGHT = 40  # person 框高度小于这个像素数不归属 PPE
+DRAW_UNASSIGNED = False  # 归属不到人的 PPE 框不画（仍记录在 CSV）
 
 # ---- 状态平滑（消除逐帧闪烁）----
-STATE_WINDOW_S = 1.0         # 最近 1 秒内的观测参与投票
-STATE_MIN_OBS = 3            # 窗口内至少 3 次观测才更新状态
-STATE_HOLD_S = 3.0           # 超过 3 秒没有任何观测才把状态置回未知（避免稀疏观测把标签闪没）
+STATE_WINDOW_S = 1.0  # 最近 1 秒内的观测参与投票
+STATE_MIN_OBS = 3  # 窗口内至少 3 次观测才更新状态
+STATE_HOLD_S = 3.0  # 超过 3 秒没有任何观测才把状态置回未知（避免稀疏观测把标签闪没）
 
-SAMPLE_FPS = 0           # 0=每帧都推理；如填 5 表示每秒只取 5 帧推理
-MAX_FRAMES = 0           # 0=不限；冒烟测试可设 100
+SAMPLE_FPS = 0  # 0=每帧都推理；如填 5 表示每秒只取 5 帧推理
+MAX_FRAMES = 0  # 0=不限；冒烟测试可设 100
 
 SAVE_VIDEO = True
 SAVE_CSV = True
 SAVE_STILL = True
-SHOW = False             # True=弹窗实时显示，按 q 退出
+SHOW = False  # True=弹窗实时显示，按 q 退出
 LINE_WIDTH = 2
-LABEL_FONT = 12          # person 标签字号（画幅大时自动字号会互相压住）
+LABEL_FONT = 12  # person 标签字号（画幅大时自动字号会互相压住）
 MASK_ALPHA = 0.35
-WARMUP = 5               # 前几帧含初始化开销，不算进 FPS 统计
+WARMUP = 5  # 前几帧含初始化开销，不算进 FPS 统计
 # ==========================================================================
 
 import csv
@@ -67,6 +67,7 @@ os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 import cv2
 import numpy as np
+
 from ultralytics import YOLO
 from ultralytics.utils.plotting import Annotator, colors
 
@@ -77,7 +78,7 @@ def parse_source(source):
         return int(text)
     p = Path(text).expanduser().resolve()
     if not p.exists():
-        raise SystemExit(f"[错误] 找不到视频：{p}（改顶部 SOURCE，或填 \"0\" 用摄像头）")
+        raise SystemExit(f'[错误] 找不到视频：{p}（改顶部 SOURCE，或填 "0" 用摄像头）')
     return str(p)
 
 
@@ -94,7 +95,7 @@ def iou(a, b):
 
 
 def attribute_person(ppe_box, ppe_cls, persons):
-    """返回 PPE 应归属的 person track_id；归属不上返回 None。"""
+    """返回 PPE 应归属的 person track_id；归属不上返回 None。."""
     cx, cy = center(ppe_box)
     ppe_w, ppe_h = ppe_box[2] - ppe_box[0], ppe_box[3] - ppe_box[1]
     best_tid, best_iou = None, -1.0
@@ -107,7 +108,7 @@ def attribute_person(ppe_box, ppe_cls, persons):
             continue
         rel_y = (cy - py1) / ph
         if ppe_cls in HEAD_CLASSES:
-            if rel_y > HEAD_RATIO:          # 头盔必须在头部区域，排除拎在手里/放在地上
+            if rel_y > HEAD_RATIO:  # 头盔必须在头部区域，排除拎在手里/放在地上
                 continue
             if ppe_w > 0.9 * pw:
                 continue
@@ -123,7 +124,7 @@ def attribute_person(ppe_box, ppe_cls, persons):
 
 
 class StateSmoother:
-    """按滑动窗口投票，把逐帧闪烁的 PPE 观测变成稳定状态。"""
+    """按滑动窗口投票，把逐帧闪烁的 PPE 观测变成稳定状态。."""
 
     def __init__(self, window_frames, min_obs, hold_frames):
         self.window = window_frames
@@ -132,11 +133,14 @@ class StateSmoother:
         self.tracks = {}
 
     def update(self, tid, frame, head_label, torso_label):
-        st = self.tracks.setdefault(tid, {
-            "obs": {"head": deque(), "torso": deque()},
-            "state": {"head": None, "torso": None},
-            "last": {"head": None, "torso": None},
-        })
+        st = self.tracks.setdefault(
+            tid,
+            {
+                "obs": {"head": deque(), "torso": deque()},
+                "state": {"head": None, "torso": None},
+                "last": {"head": None, "torso": None},
+            },
+        )
         labels = {"head": head_label, "torso": torso_label}
         out = {}
         for attr in ("head", "torso"):
@@ -175,8 +179,10 @@ def draw_result(frame, result, persons, ppe_draw, states, names, person_cls):
         frame = cv2.addWeighted(overlay, MASK_ALPHA, frame, 1 - MASK_ALPHA, 0)
 
     code = {
-        names.get(0): "Y", names.get(1): "N",   # helmet / no-helmet
-        names.get(4): "Y", names.get(2): "N",   # vest / no-vest
+        names.get(0): "Y",
+        names.get(1): "N",  # helmet / no-helmet
+        names.get(4): "Y",
+        names.get(2): "N",  # vest / no-vest
     }
     ann = Annotator(frame, line_width=LINE_WIDTH, font_size=LABEL_FONT)
     for tid, box, cf in persons:
@@ -189,11 +195,27 @@ def draw_result(frame, result, persons, ppe_draw, states, names, person_cls):
     for cls_id, box, cf in ppe_draw:
         x1, y1, x2, y2 = [int(v) for v in box]
         cv2.rectangle(frame, (x1, y1), (x2, y2), colors(cls_id, True), 1)
-        cv2.putText(frame, f"{names.get(cls_id, cls_id)} {cf:.2f}", (x1 + 2, max(y1 - 3, 12)),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.45, colors(cls_id, True), 1, cv2.LINE_AA)
+        cv2.putText(
+            frame,
+            f"{names.get(cls_id, cls_id)} {cf:.2f}",
+            (x1 + 2, max(y1 - 3, 12)),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.45,
+            colors(cls_id, True),
+            1,
+            cv2.LINE_AA,
+        )
 
-    cv2.putText(frame, "H:Y=helmet N=no-helmet ?=unknown   V:Y=vest N=no-vest",
-                (10, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 1, cv2.LINE_AA)
+    cv2.putText(
+        frame,
+        "H:Y=helmet N=no-helmet ?=unknown   V:Y=vest N=no-vest",
+        (10, 24),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.55,
+        (255, 255, 255),
+        1,
+        cv2.LINE_AA,
+    )
     return frame
 
 
@@ -225,9 +247,7 @@ def main():
 
     writer = None
     if SAVE_VIDEO:
-        writer = cv2.VideoWriter(
-            str(out_dir / "track.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), out_fps, (width, height)
-        )
+        writer = cv2.VideoWriter(str(out_dir / "track.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), out_fps, (width, height))
         if not writer.isOpened():
             raise SystemExit(f"[错误] 无法创建视频文件：{out_dir / 'track.mp4'}")
 
@@ -235,26 +255,56 @@ def main():
     if SAVE_CSV:
         det_file = open(out_dir / "tracks.csv", "w", newline="", encoding="utf-8-sig")
         det_writer = csv.writer(det_file)
-        det_writer.writerow([
-            "frame", "time_s", "track_id", "assigned_tid", "class_id", "class_name", "conf",
-            "x1", "y1", "x2", "y2", "foot_x", "foot_y",
-        ])
+        det_writer.writerow(
+            [
+                "frame",
+                "time_s",
+                "track_id",
+                "assigned_tid",
+                "class_id",
+                "class_name",
+                "conf",
+                "x1",
+                "y1",
+                "x2",
+                "y2",
+                "foot_x",
+                "foot_y",
+            ]
+        )
         state_file = open(out_dir / "person_states.csv", "w", newline="", encoding="utf-8-sig")
         state_writer = csv.writer(state_file)
-        state_writer.writerow([
-            "frame", "time_s", "track_id", "x1", "y1", "x2", "y2", "foot_x", "foot_y",
-            "head_raw", "torso_raw", "head_state", "torso_state",
-            "conf_helmet", "conf_no_helmet", "conf_vest", "conf_no_vest",
-        ])
+        state_writer.writerow(
+            [
+                "frame",
+                "time_s",
+                "track_id",
+                "x1",
+                "y1",
+                "x2",
+                "y2",
+                "foot_x",
+                "foot_y",
+                "head_raw",
+                "torso_raw",
+                "head_state",
+                "torso_state",
+                "conf_helmet",
+                "conf_no_helmet",
+                "conf_vest",
+                "conf_no_vest",
+            ]
+        )
 
     print(f"模型   {model_path}")
     print(f"视频   {src}")
-    print(f"参数   imgsz={IMGSZ} conf={CONF} iou={IOU} half={HALF} 平滑窗口={window_frames}帧/{STATE_WINDOW_S}s "
-          f"最少观测={STATE_MIN_OBS}")
+    print(
+        f"参数   imgsz={IMGSZ} conf={CONF} iou={IOU} half={HALF} 平滑窗口={window_frames}帧/{STATE_WINDOW_S}s "
+        f"最少观测={STATE_MIN_OBS}"
+    )
     print(f"输出   {out_dir}")
 
-    stats = defaultdict(lambda: {"frames": 0, "raw_head": [], "raw_torso": [],
-                                 "state_head": [], "state_torso": []})
+    stats = defaultdict(lambda: {"frames": 0, "raw_head": [], "raw_torso": [], "state_head": [], "state_torso": []})
     raw_counts = Counter()
     attributed_counts = Counter()
     unassigned_counts = Counter()
@@ -278,8 +328,15 @@ def main():
 
         t0 = time.perf_counter()
         results = model.track(
-            frame, persist=True, tracker=TRACKER, conf=CONF, iou=IOU, imgsz=IMGSZ,
-            device=DEVICE or None, half=HALF, classes=list(CLASSES) if CLASSES else None,
+            frame,
+            persist=True,
+            tracker=TRACKER,
+            conf=CONF,
+            iou=IOU,
+            imgsz=IMGSZ,
+            device=DEVICE or None,
+            half=HALF,
+            classes=list(CLASSES) if CLASSES else None,
             verbose=False,
         )
         dt = time.perf_counter() - t0
@@ -293,12 +350,15 @@ def main():
         confs = r.boxes.conf.tolist()
         time_s = idx / src_fps
 
-        persons = [(int(tid), box, cf) for box, cid, cf, tid in zip(boxes, clss, confs, ids)
-                   if cid == PERSON_CLASS and tid is not None]
+        persons = [
+            (int(tid), box, cf)
+            for box, cid, cf, tid in zip(boxes, clss, confs, ids)
+            if cid == PERSON_CLASS and tid is not None
+        ]
         person_ids = {tid for tid, _, _ in persons}
 
         # ---- PPE 归属 ----
-        best_ppe = {}          # (tid, cls) -> (conf, box)
+        best_ppe = {}  # (tid, cls) -> (conf, box)
         ppe_rows = []
         for box, cid, cf in zip(boxes, clss, confs):
             if cid == PERSON_CLASS:
@@ -343,33 +403,59 @@ def main():
         # ---- CSV ----
         if det_writer:
             for box, cid, cf, assigned_tid in ppe_rows:
-                det_writer.writerow([
-                    idx, f"{time_s:.3f}", "", int(assigned_tid) if assigned_tid is not None else "",
-                    cid, names.get(cid, cid), f"{cf:.4f}",
-                    *[f"{v:.1f}" for v in box], f"{(box[0] + box[2]) / 2:.1f}", f"{box[3]:.1f}",
-                ])
+                det_writer.writerow(
+                    [
+                        idx,
+                        f"{time_s:.3f}",
+                        "",
+                        int(assigned_tid) if assigned_tid is not None else "",
+                        cid,
+                        names.get(cid, cid),
+                        f"{cf:.4f}",
+                        *[f"{v:.1f}" for v in box],
+                        f"{(box[0] + box[2]) / 2:.1f}",
+                        f"{box[3]:.1f}",
+                    ]
+                )
                 det_rows += 1
             for tid, box, cf in persons:
-                det_writer.writerow([
-                    idx, f"{time_s:.3f}", tid, tid, PERSON_CLASS, names.get(PERSON_CLASS, PERSON_CLASS),
-                    f"{cf:.4f}", *[f"{v:.1f}" for v in box],
-                    f"{(box[0] + box[2]) / 2:.1f}", f"{box[3]:.1f}",
-                ])
+                det_writer.writerow(
+                    [
+                        idx,
+                        f"{time_s:.3f}",
+                        tid,
+                        tid,
+                        PERSON_CLASS,
+                        names.get(PERSON_CLASS, PERSON_CLASS),
+                        f"{cf:.4f}",
+                        *[f"{v:.1f}" for v in box],
+                        f"{(box[0] + box[2]) / 2:.1f}",
+                        f"{box[3]:.1f}",
+                    ]
+                )
                 det_rows += 1
         if state_writer:
             for tid, box, cf in persons:
                 st = states.get(tid, {})
                 d = per_tid.get(tid, {})
-                state_writer.writerow([
-                    idx, f"{time_s:.3f}", tid, *[f"{v:.1f}" for v in box],
-                    f"{(box[0] + box[2]) / 2:.1f}", f"{box[3]:.1f}",
-                    head_labels.get(tid, ""), torso_labels.get(tid, ""),
-                    st.get("head") or "", st.get("torso") or "",
-                    f"{d.get(0, (0,))[0]:.4f}" if 0 in d else "",
-                    f"{d.get(1, (0,))[0]:.4f}" if 1 in d else "",
-                    f"{d.get(4, (0,))[0]:.4f}" if 4 in d else "",
-                    f"{d.get(2, (0,))[0]:.4f}" if 2 in d else "",
-                ])
+                state_writer.writerow(
+                    [
+                        idx,
+                        f"{time_s:.3f}",
+                        tid,
+                        *[f"{v:.1f}" for v in box],
+                        f"{(box[0] + box[2]) / 2:.1f}",
+                        f"{box[3]:.1f}",
+                        head_labels.get(tid, ""),
+                        torso_labels.get(tid, ""),
+                        st.get("head") or "",
+                        st.get("torso") or "",
+                        f"{d.get(0, (0,))[0]:.4f}" if 0 in d else "",
+                        f"{d.get(1, (0,))[0]:.4f}" if 1 in d else "",
+                        f"{d.get(4, (0,))[0]:.4f}" if 4 in d else "",
+                        f"{d.get(2, (0,))[0]:.4f}" if 2 in d else "",
+                    ]
+                )
                 state_rows += 1
 
         # ---- 统计：逐帧原始状态 vs 平滑状态 ----
@@ -436,8 +522,10 @@ def main():
     for tid, s in sorted(stats.items(), key=lambda kv: -kv[1]["frames"]):
         if s["frames"] < 30:
             continue
-        print(f"  person#{tid:<3} {s['frames']:<5}帧 | 头部 原始 {flips(s['raw_head']):<4} → 平滑 "
-              f"{flips(s['state_head']):<3} | 躯干 原始 {flips(s['raw_torso']):<4} → 平滑 {flips(s['state_torso']):<3}")
+        print(
+            f"  person#{tid:<3} {s['frames']:<5}帧 | 头部 原始 {flips(s['raw_head']):<4} → 平滑 "
+            f"{flips(s['state_head']):<3} | 躯干 原始 {flips(s['raw_torso']):<4} → 平滑 {flips(s['state_torso']):<3}"
+        )
 
     print(f"\n  输出目录      {out_dir}")
     if SAVE_VIDEO:
