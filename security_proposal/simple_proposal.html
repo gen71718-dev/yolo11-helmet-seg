@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>工厂安全帽与离岗检测系统建设方案（简版）</title>
+<style>
+  * { box-sizing: border-box; }
+  @page { size: A4; margin: 17mm 15mm 16mm 15mm; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 10pt; line-height: 1.72; color: #1f2933;
+  }
+  p { margin: 6px 0 10px; text-align: justify; }
+  b, strong { color: #0f2d4a; }
+  ul, ol { margin: 6px 0 12px; padding-left: 20px; }
+  li { margin: 3px 0; }
+  h2.sec {
+    font-size: 16pt; color: #0f2d4a; margin: 0 0 12px; padding: 0 0 7px;
+    border-bottom: 2px solid #12324f; page-break-after: avoid;
+  }
+  h2.sec .num {
+    display: inline-block; background: #12324f; color: #fff; font-size: 11pt;
+    padding: 2px 9px; margin-right: 10px; vertical-align: 3px; border-radius: 2px;
+  }
+  h3 {
+    font-size: 11.5pt; color: #1a4a7a; margin: 14px 0 6px;
+    padding-left: 9px; border-left: 4px solid #2b6cb0; page-break-after: avoid;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 6px 0 12px; line-height: 1.55; }
+  th {
+    background: #e9f1f8; color: #0f2d4a; font-weight: 600; text-align: left;
+    border: 1px solid #c7d8e8; padding: 4px 7px;
+  }
+  td { border: 1px solid #d8e1ea; padding: 4px 7px; vertical-align: top; }
+  tr { page-break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #fafcfe; }
+  td.k { color: #26405a; font-weight: 600; background: #f4f8fc; }
+  .box {
+    background: #f4f8fc; border-left: 3px solid #2b6cb0;
+    padding: 7px 12px; margin: 8px 0 10px; font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+  .box.warn { background: #fdf7ef; border-left-color: #c9821f; }
+  .box .lab { font-weight: 700; color: #0f2d4a; margin-right: 6px; }
+  .box.warn .lab { color: #8a5610; }
+  .arch { margin: 8px 0 12px; page-break-inside: avoid; }
+  .arch-row { display: flex; align-items: stretch; gap: 5px; margin-bottom: 6px; }
+  .node {
+    flex: 1; border: 1px solid #b9cfe6; background: #f7fafd; text-align: center;
+    padding: 6px 3px; font-size: 8.6pt; font-weight: 600; color: #12324f; line-height: 1.5;
+  }
+  .node span { display: block; font-size: 7.6pt; font-weight: 400; color: #6b7c8c; }
+  .node.hl { background: #e9f1f8; border-color: #2b6cb0; }
+  .arrow { display: flex; align-items: center; color: #2b6cb0; font-size: 11pt; font-weight: 700; }
+  .lead { font-size: 10.5pt; color: #33475b; background: #f4f8fc; border-left: 3px solid #12324f; padding: 8px 13px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+
+<!-- ================= 1 ================= -->
+<section class="chapter first">
+  <h2 class="sec">工厂安全帽与离岗检测系统建设方案</h2>
+
+  <div class="lead">
+    在 50 亩厂区部署 56 个点位、60 路视频分析，自动识别未戴安全帽和岗位离岗：事件成立后 5 秒内推送到值班人员，抓拍图和 10 秒短视频留档，按区域、班组出统计报表。
+  </div>
+
+  <h3>1.1 项目概况</h3>
+  <table>
+    <thead><tr><th style="width:20%">项目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td class="k">建设范围</td><td>生产车间、仓库、装卸区、室外道路、门岗、配电房、消防控制室，共 56 个点位</td></tr>
+      <tr><td class="k">视频分析</td><td>60 路：安全帽 44 路、离岗 18 路，其中 6 路两用</td></tr>
+      <tr><td class="k">建设内容</td><td>摄像机、边缘分析设备、录像存储、网络、管理平台、算法训练、施工与调试</td></tr>
+      <tr><td class="k">录像存储</td><td>全天录像保留 30 天，事件抓拍图与短视频保留 90 天</td></tr>
+      <tr><td class="k">工期</td><td>13 周（含 7 天连续试运行）</td></tr>
+      <tr><td class="k">投资</td><td>100 万元（含税，含 2 年质保）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.2 建成后的效果</h3>
+  <table>
+    <thead><tr><th style="width:16%">场景</th><th style="width:38%">什么情况报</th><th>值班人员看到什么</th></tr></thead>
+    <tbody>
+      <tr><td class="k">未戴安全帽</td><td>人员头部未戴帽连续 5 秒</td><td>弹窗 + 手机推送，带抓拍图：哪个点位、几点几分、画面中框出人</td></tr>
+      <tr><td class="k">岗位离岗</td><td>岗位区域内无人，超过设定时长（5 或 10 分钟）</td><td>弹窗 + 手机推送，带离岗前后的抓拍图，标明岗位名称和已离开时长</td></tr>
+      <tr><td class="k">统计考核</td><td>不需要人操作，系统自动汇总</td><td>每日 8:00 出日报，每周一出周报：按区域、班组、时段统计次数和处置结果</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><span class="lab">一句话</span>不改变现有管理方式：原来靠人巡检，现在系统盯着并留痕，人只负责处置告警。</div>
+
+  <h3>1.3 本期不做</h3>
+  <table>
+    <thead><tr><th style="width:26%">事项</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td class="k">人脸识别</td><td>不采集、不比对人员身份，画面中只判断人和帽子</td></tr>
+      <tr><td class="k">门禁、广播联动</td><td>平台预留接口，本期不实施，需要时另行报价</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="chapter">
+  <h2 class="sec"><span class="num">2</span>判定规则</h2>
+
+  <h3>2.1 安全帽</h3>
+  <table>
+    <thead><tr><th style="width:20%">项目</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td class="k">管的人</td><td>全厂区人员（含承包商）；访客由门岗发放临时帽后进入</td></tr>
+      <tr><td class="k">算未戴的情形</td><td>人头上没有安全帽就是未戴；帽子拿在手里、挂脖子上，同样算未戴</td></tr>
+      <tr><td class="k">算已戴的情形</td><td>帽子在头上就算戴，不分正反，也不看有没有系下颚带</td></tr>
+      <tr><td class="k">成立条件</td><td>未戴状态连续 5 秒（每秒 2 帧，即连续 10 帧），且头部在画面中不小于 40 像素</td></tr>
+      <tr><td class="k">不判的情形</td><td>背对镜头且头部被挡、蹲在设备后面、画面边缘只露半个身子</td></tr>
+      <tr><td class="k">帽子颜色</td><td>本期不区分颜色和工种</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.2 离岗</h3>
+  <table>
+    <thead><tr><th style="width:20%">项目</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td class="k">岗位区域</td><td>18 个岗位各在画面中画一个区域，勘察时与甲方逐岗确认</td></tr>
+      <tr><td class="k">在岗条件</td><td>人的脚点（或身体中心）落在岗位区域内，即算在岗；区域内没人开始计时</td></tr>
+      <tr><td class="k">离岗时长</td><td>门岗、消防控制室 5 分钟；配电房、泵房 10 分钟；平台可改</td></tr>
+      <tr><td class="k">交接班</td><td>交接时两人短暂都不在画面内，60 秒内不清零</td></tr>
+      <tr><td class="k">临时离开</td><td>值班员在平台点“临时离岗”，每班 2 次、每次 10 分钟不计入</td></tr>
+      <tr><td class="k">多人岗</td><td>2 人岗走掉 1 人即算离岗</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><span class="lab">落地要点</span>以上每一条都会做成平台里的可调参数，验收时按这张表逐条测；甲方后续改时长不需要改程序。</div>
+
+  <h3>2.3 容易扯皮的几种情形</h3>
+  <table>
+    <thead><tr><th style="width:34%">画面情况</th><th>怎么算</th></tr></thead>
+    <tbody>
+      <tr><td class="k">蹲着作业、只露半个头</td><td>不判，避免漏判变误报</td></tr>
+      <tr><td class="k">帽子反戴、没系下颚带</td><td>算已戴，不在未戴里判定</td></tr>
+      <tr><td class="k">帽子挂在安全绳上、拿在手里</td><td>算未戴，按未戴报</td></tr>
+      <tr><td class="k">岗位被叉车、货物挡住</td><td>记为遮挡，不计入误报，也不计入离岗</td></tr>
+      <tr><td class="k">夜间光线不足看不清</td><td>以平台抓拍图为准，由值班员复核后判定</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="chapter">
+  <h2 class="sec"><span class="num">3</span>系统组成与部署</h2>
+
+  <div class="arch">
+    <div class="arch-row">
+      <div class="node hl">摄像机<span>56 台 · PoE</span></div>
+      <div class="arrow">→</div>
+      <div class="node">边缘分析盒<span>4 台 · 60 路</span></div>
+      <div class="arrow">→</div>
+      <div class="node">规则判定<span>区域 · 计时 · 去重</span></div>
+      <div class="arrow">→</div>
+      <div class="node">管理平台<span>事件 · 报表</span></div>
+      <div class="arrow">→</div>
+      <div class="node">值班处置<span>认领 · 核实 · 关闭</span></div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:18%">组成</th><th style="width:34%">设备 / 软件</th><th>干什么</th></tr></thead>
+    <tbody>
+      <tr><td class="k">前端</td><td>56 台 400 万像素网络摄像机</td><td>拍作业面和岗位，PoE 供电，一根网线搞定供电和传输</td></tr>
+      <tr><td class="k">边缘分析</td><td>4 台分析盒，16 路 / 台（实跑 15 路）</td><td>就地跑模型，每秒抽 2 帧分析；视频不出厂区</td></tr>
+      <tr><td class="k">规则判定</td><td>分析盒内置规则引擎</td><td>画区域、多帧确认、计时、去重，把检测结果变成事件</td></tr>
+      <tr><td class="k">录像存储</td><td>4 台 16 路 NVR + 16 块 8TB 硬盘</td><td>摄像机全天录像保留 30 天，按弱电间就近分区，每台带 14 路</td></tr>
+      <tr><td class="k">管理平台</td><td>1 台服务器 + 电脑网页 + 手机端</td><td>存事件、推送告警、查回放、出报表、改参数</td></tr>
+      <tr><td class="k">网络</td><td>8 台 PoE 交换机 + 1 台汇聚交换机</td><td>视频和事件回传，独立 VLAN，与办公网隔离</td></tr>
+      <tr><td class="k">事件存储</td><td>平台 2TB 硬盘，事件图留 90 天</td><td>存抓拍图和 10 秒短视频，便于事后核查</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><span class="lab">部署方式</span>摄像机与分析盒都装在厂区，视频在局域网内处理，平台只收事件和抓拍图，不需要上云，也不占互联网带宽。</div>
+
+  <h3>3.2 一次告警是怎么走出来的</h3>
+  <table>
+    <thead><tr><th style="width:22%">环节</th><th style="width:48%">发生什么</th><th>耗时</th></tr></thead>
+    <tbody>
+      <tr><td class="k">摄像机</td><td>按固定角度拍作业面，视频经网线送回分析盒</td><td>实时</td></tr>
+      <tr><td class="k">分析盒</td><td>每秒取 2 帧跑模型，输出人、头、帽的位置</td><td>单帧 100ms 以内</td></tr>
+      <tr><td class="k">规则判定</td><td>连续 5 秒都满足条件才算成立（安全帽）；离岗按设定时长</td><td>5 秒观察</td></tr>
+      <tr><td class="k">平台推送</td><td>生成事件，带抓拍图和 10 秒短视频推到值班室和手机</td><td>2 秒以内</td></tr>
+      <tr><td class="k">合计</td><td>从事件成立到值班员看到告警（不含前面 5 秒观察期）</td><td>不超过 5 秒</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="chapter">
+  <h2 class="sec"><span class="num">4</span>点位与设备配置</h2>
+
+  <h3>4.1 点位分布</h3>
+  <table>
+    <thead><tr><th style="width:26%">区域</th><th style="width:14%">点位</th><th style="width:14%">分析路数</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td class="k">生产车间</td><td>22</td><td>22</td><td>作业面、通道口，安全帽为主</td></tr>
+      <tr><td class="k">仓库</td><td>10</td><td>14</td><td>含 4 路两用（安全帽 + 离岗）</td></tr>
+      <tr><td class="k">装卸区</td><td>8</td><td>8</td><td>装卸位、车辆通道</td></tr>
+      <tr><td class="k">室外道路</td><td>6</td><td>6</td><td>主干道、交叉口</td></tr>
+      <tr><td class="k">门岗 / 配电房 / 消防控制室</td><td>10</td><td>10</td><td>2 路两用，以离岗为主</td></tr>
+      <tr><td class="k">合计</td><td>56</td><td>60</td><td>6 路两用</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 主要设备</h3>
+  <table>
+    <thead><tr><th style="width:7%">序号</th><th style="width:24%">名称</th><th style="width:48%">规格</th><th>数量</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="k">网络摄像机</td><td>400 万像素，4 / 6 / 12 / 25mm 按点位选，红外补光，PoE，IP67</td><td>56 台</td></tr>
+      <tr><td>2</td><td class="k">边缘分析盒</td><td>16 路 / 台，含安全帽与离岗算法授权，内置缓存</td><td>4 台</td></tr>
+      <tr><td>3</td><td class="k">网络录像机</td><td>16 路，支持 4 块硬盘</td><td>4 台</td></tr>
+      <tr><td>4</td><td class="k">监控硬盘</td><td>8TB 监控级</td><td>16 块</td></tr>
+      <tr><td>5</td><td class="k">PoE 交换机</td><td>8 口 / 16 口，千兆上行</td><td>8 台</td></tr>
+      <tr><td>6</td><td class="k">汇聚交换机</td><td>24 口千兆 + 4 个光口</td><td>1 台</td></tr>
+      <tr><td>7</td><td class="k">立杆与支架</td><td>4m 热镀锌立杆、壁装支架</td><td>12 根 / 44 套</td></tr>
+      <tr><td>8</td><td class="k">平台服务器</td><td>8 核 / 32G / 2T</td><td>1 台</td></tr>
+      <tr><td>9</td><td class="k">UPS</td><td>3kVA，断电续航 30 分钟</td><td>1 台</td></tr>
+      <tr><td>10</td><td class="k">线缆辅材</td><td>超五类网线、光缆、穿线管、防水接头</td><td>1 批</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><span class="lab">施工要点</span>室外立杆做 0.8m 混凝土基础、养护 7 天，接地电阻 ≤4Ω；网线单段不超过 90m，超过改用光纤；每根线两端贴标签，标签与点位编号一致。</div>
+
+  <h3>4.3 点位怎么定（看得清的标准）</h3>
+  <table>
+    <thead><tr><th style="width:22%">项目</th><th>要求</th></tr></thead>
+    <tbody>
+      <tr><td class="k">安装高度</td><td>室内挂墙 3–3.5m，室外立杆 4m</td></tr>
+      <tr><td class="k">判定门槛</td><td>人头不小于 40 像素；点位设计按 60 像素留余量</td></tr>
+      <tr><td class="k">4mm 镜头</td><td>覆盖 8m 以内，用于车间作业面、岗位</td></tr>
+      <tr><td class="k">6mm 镜头</td><td>覆盖 12m 以内，用于通道口、仓库</td></tr>
+      <tr><td class="k">12mm 镜头</td><td>覆盖 25m 以内，用于装卸区、室外道路</td></tr>
+      <tr><td class="k">25mm 镜头</td><td>覆盖 50m 以内，用于主干道远端</td></tr>
+      <tr><td class="k">拍摄角度</td><td>斜下 15°–30°，不正对窗户、不逆光、不隔着货架拍</td></tr>
+      <tr><td class="k">夜间</td><td>红外补光 30m；门岗、配电房另加白光补光灯</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= 5 ================= -->
+<section class="chapter">
+  <h2 class="sec"><span class="num">5</span>施工流程与工期</h2>
+
+  <table>
+    <thead><tr><th style="width:8%">步骤</th><th style="width:12%">时间</th><th style="width:32%">做什么</th><th style="width:16%">谁做</th><th>完成后交什么</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1</td><td>第 1–2 周</td><td>走现场确认 56 个点位、取电点、走线路径，确定立杆位置</td><td>施工负责人 + 甲方安全科</td><td>点位图、布线图（甲方签字）</td></tr>
+      <tr><td class="k">2</td><td>第 2–6 周</td><td>按清单采购，到货核对型号、登记序列号</td><td>采购</td><td>到货清单</td></tr>
+      <tr><td class="k">3</td><td>第 4–6 周</td><td>交换机上架、光纤熔接、立杆基础浇筑并养护</td><td>施工队</td><td>链路测试记录</td></tr>
+      <tr><td class="k">4</td><td>第 7–9 周</td><td>拉线、装摄像机、装 NVR、接电、通电逐台自检</td><td>施工队</td><td>安装记录、图像自检表</td></tr>
+      <tr><td class="k">5</td><td>第 8–10 周</td><td>装分析盒、绑定通道、逐点画区域、设阈值</td><td>算法工程师</td><td>配置清单</td></tr>
+      <tr><td class="k">6</td><td>第 11–12 周</td><td>调试、连续 7 天试运行、培训 2 场</td><td>算法 + 甲方值班</td><td>试运行记录、培训签到</td></tr>
+      <tr><td class="k">7</td><td>第 13 周</td><td>按标准测试、资料移交、签字</td><td>项目组</td><td>验收报告、操作手册</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.1 施工期间的配合要求</h3>
+  <table>
+    <thead><tr><th style="width:22%">事项</th><th>甲方需要做的</th></tr></thead>
+    <tbody>
+      <tr><td class="k">点位确认</td><td>第 1–2 周派安全科和各车间负责人到场，逐点确认装在哪、看什么</td></tr>
+      <tr><td class="k">施工窗口</td><td>布线、装设备尽量安排在不影响生产的时段；确需停产提前 3 天通知</td></tr>
+      <tr><td class="k">取电与登高</td><td>提供弱电间钥匙、供电接入点，安排登高作业配合人员</td></tr>
+      <tr><td class="k">网络配置</td><td>第 4–6 周由甲方网络管理员配合划分 VLAN、开通端口</td></tr>
+      <tr><td class="k">岗位区域</td><td>第 8–10 周确认 18 个岗位区域，并指定一名能拍板的人</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><span class="lab">工期说明</span>13 周为正常天气、正常配合条件下的工期；立杆基础养护和备货是固定耗时，压缩其他环节也绕不开这两项。4 台分析盒按每台 15 路运行，单台故障会少 15 路，质保期内承诺 24 小时更换。</div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section class="chapter">
+  <h2 class="sec"><span class="num">6</span>平台功能与告警处置</h2>
+
+  <h3>6.1 平台功能</h3>
+  <table>
+    <thead><tr><th style="width:22%">功能</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td class="k">实时告警</td><td>值班室大屏弹窗 + 声音，同时推送到手机</td></tr>
+      <tr><td class="k">事件检索</td><td>按时间、区域、类型查，可看抓拍图和 10 秒短视频</td></tr>
+      <tr><td class="k">规则配置</td><td>画区域、改时长、设临时离岗豁免，甲方自己就能改</td></tr>
+      <tr><td class="k">设备管理</td><td>摄像机和盒子在线状态，离线自动提醒</td></tr>
+      <tr><td class="k">报表</td><td>日报、周报、月报，按区域和班组统计，可导出 Excel</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 告警处置流程</h3>
+  <table>
+    <thead><tr><th style="width:16%">环节</th><th style="width:16%">谁做</th><th style="width:14%">时限</th><th>怎么做</th></tr></thead>
+    <tbody>
+      <tr><td class="k">推送</td><td>系统</td><td>5 秒内</td><td>弹窗 + 企业微信 / 短信，附抓拍图</td></tr>
+      <tr><td class="k">认领</td><td>当班值班员</td><td>2 分钟</td><td>平台点“认领”；不认领自动转提醒下一人</td></tr>
+      <tr><td class="k">核实</td><td>当班值班员</td><td>5 分钟</td><td>看短视频确认，必要时到现场</td></tr>
+      <tr><td class="k">处理</td><td>责任班组</td><td>当班内</td><td>整改并拍照回填处理结果</td></tr>
+      <tr><td class="k">关闭</td><td>安全科</td><td>当日</td><td>确认后关闭；属于误报的标记“误报”，数据回流给算法</td></tr>
+      <tr><td class="k">升级</td><td>系统 / 安全科</td><td>10 分钟</td><td>超时未认领，电话通知班组长；关键岗位离岗同时报安全科</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><span class="lab">每日动作</span>8:00 系统自动出前一日日报；每周一安全科用周报开一次 5 分钟通报，把未关闭的事件当场分派。</div>
+
+  <h3>6.3 账号与权限</h3>
+  <table>
+    <thead><tr><th style="width:22%">角色</th><th>能做什么</th></tr></thead>
+    <tbody>
+      <tr><td class="k">值班员</td><td>看本区域告警、认领、回填处理结果</td></tr>
+      <tr><td class="k">安全科</td><td>看全部告警、关闭事件、导出报表</td></tr>
+      <tr><td class="k">系统管理员</td><td>改区域和阈值、管理账号与设备</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= 7 ================= -->
+<section class="chapter">
+  <h2 class="sec"><span class="num">7</span>验收标准与投资概算</h2>
+
+  <h3>7.1 验收标准</h3>
+  <table>
+    <thead><tr><th style="width:16%">项目</th><th style="width:38%">标准</th><th>怎么测</th></tr></thead>
+    <tbody>
+      <tr><td class="k">功能</td><td>第 2 页每条规则都能报、也都能不报</td><td>逐条造正例和反例，当场看平台</td></tr>
+      <tr><td class="k">检出率</td><td>造 20 次事件，检出 ≥19 次</td><td>抽 10 个点位（安全帽 6、离岗 4），每点 2 次；每次持续 30 秒，60 秒内出告警算检出</td></tr>
+      <tr><td class="k">误报</td><td>安全帽 ≤2 次/路/天；离岗 ≤2 次/岗/班</td><td>7 天试运行，安全科逐条核实，标记为“误报”的才计入</td></tr>
+      <tr><td class="k">响应时间</td><td>事件成立到推送 ≤5 秒（不含观察期）</td><td>取平台日志时间戳，抽 10 次，不用秒表</td></tr>
+      <tr><td class="k">夜间</td><td>抽测 5 次，检出 ≥4 次</td><td>20:00 后造事，重点看车间和室外点位</td></tr>
+      <tr><td class="k">在线率</td><td>试运行 7 天内 ≥99%</td><td>平台统计，扣除计划停机</td></tr>
+      <tr><td class="k">交付</td><td>图纸、操作手册、账号、验收报告</td><td>逐项点交签字</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.2 投资概算</h3>
+  <table>
+    <thead><tr><th style="width:24%">费用</th><th style="width:18%">金额（万元）</th><th>包含内容</th></tr></thead>
+    <tbody>
+      <tr><td class="k">设备</td><td>33.2</td><td>摄像机、分析盒、NVR 与硬盘、交换机、服务器、UPS、立杆与线缆</td></tr>
+      <tr><td class="k">施工</td><td>18.3</td><td>立杆基础、布线、安装、调试人工及辅材</td></tr>
+      <tr><td class="k">算法与平台</td><td>35.0</td><td>算法授权、平台软件、模型训练与现场调优</td></tr>
+      <tr><td class="k">管理与预备</td><td>13.5</td><td>设计、培训、质保、税金、预备费（NVR 与硬盘 2.5 万元已计入设备费）</td></tr>
+      <tr><td class="k">合计</td><td>100.0</td><td>含税，含 2 年质保</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.3 付款方式</h3>
+  <table>
+    <thead><tr><th style="width:30%">节点</th><th style="width:18%">比例</th><th>条件</th></tr></thead>
+    <tbody>
+      <tr><td class="k">合同签订</td><td>30%</td><td>合同生效后 7 个工作日内</td></tr>
+      <tr><td class="k">设备到货</td><td>30%</td><td>到货清点验收后</td></tr>
+      <tr><td class="k">竣工验收</td><td>30%</td><td>试运行通过、验收报告签字</td></tr>
+      <tr><td class="k">质保期满</td><td>10%</td><td>2 年质保期满无未处理故障</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.4 质保与服务</h3>
+  <table>
+    <thead><tr><th style="width:22%">项目</th><th>承诺</th></tr></thead>
+    <tbody>
+      <tr><td class="k">质保期</td><td>2 年，设备故障免费更换，软件免费升级</td></tr>
+      <tr><td class="k">响应时间</td><td>电话 30 分钟内答复，远程 2 小时内处理，需到场 24 小时内到达</td></tr>
+      <tr><td class="k">巡检</td><td>每季度 1 次现场巡检，出具巡检记录</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</body>
+</html>
