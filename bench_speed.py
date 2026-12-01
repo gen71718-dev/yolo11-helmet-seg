@@ -1,23 +1,26 @@
-"""测速：模型每帧要多少毫秒。只改配置区，然后运行：
+"""测速：模型每帧要多少毫秒。只改配置区，然后运行：.
 
-    conda run -n yolo python bench_speed.py
+conda run -n yolo python bench_speed.py
 """
 
 # ============================ 配置区：只改这里 ============================
 MODEL = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\segment\helmet_seg\weights\best.pt"  # 也可以填 .onnx
-IMAGE_DIR = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\datasets\helmet_new\valid\images"     # 要测的图片目录
+IMAGE_DIR = (
+    r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\datasets\helmet_new\valid\images"  # 要测的图片目录
+)
 IMGSZ = 640
 CONF = 0.25
 IOU = 0.45
-WARMUP = 3            # 预热次数（首帧特别慢，必须预热后再计时）
-RUNS = 20             # 正式计时次数
-BATCHES = [1, 4, 8]   # 要测哪几种打包方式
+WARMUP = 3  # 预热次数（首帧特别慢，必须预热后再计时）
+RUNS = 20  # 正式计时次数
+BATCHES = [1, 4, 8]  # 要测哪几种打包方式
 # ==========================================================================
 
 import time
 from pathlib import Path
 
 import torch
+
 from ultralytics import YOLO
 
 

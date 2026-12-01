@@ -1,4 +1,4 @@
-"""把标注好的图片合并进数据集（默认复制，不动源文件）。
+"""把标注好的图片合并进数据集（默认复制，不动源文件）。.
 
 用法：
     python merge_into_dataset.py                      # 用下面「配置区」
@@ -13,12 +13,12 @@
 
 # ============================ 配置区：只改这里 ============================
 DATA_YAML = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\datasets\helmet_new\helmet_new.yaml"
-SRC_IMAGE_DIR = r"D:\download\YOLO11\train_unlabeled"       #要合并的图片
-SRC_LABEL_DIR = r"D:\download\YOLO11\train_labeled"   # 对应要合并的标签信息.txt
-TARGET_SPLIT = "train"      # train / val，存放到那个集
-COPY = True                 # True=复制；False=移动
-OVERWRITE = False           # 目标已有同名不同内容的文件时是否覆盖
-SYNC_EMPTY_LABEL = True     # 图片已存在、目标标签为空时，用源标签补写
+SRC_IMAGE_DIR = r"D:\download\YOLO11\train_unlabeled"  # 要合并的图片
+SRC_LABEL_DIR = r"D:\download\YOLO11\train_labeled"  # 对应要合并的标签信息.txt
+TARGET_SPLIT = "train"  # train / val，存放到那个集
+COPY = True  # True=复制；False=移动
+OVERWRITE = False  # 目标已有同名不同内容的文件时是否覆盖
+SYNC_EMPTY_LABEL = True  # 图片已存在、目标标签为空时，用源标签补写
 MAX_EXAMPLES = 5
 # ==========================================================================
 
@@ -49,7 +49,7 @@ def md5(path):
 
 
 def check_label(txt, n_cls):
-    """返回 (类别计数, 错误列表)。"""
+    """返回 (类别计数, 错误列表)。."""
     counts = Counter()
     errors = []
     for no, line in enumerate(txt.read_text(encoding="utf-8").splitlines(), 1):
@@ -169,8 +169,10 @@ def main():
         existing[digest] = f"{split}/{img.name}"
 
     print(f"源 {len(images)} 张 -> 目标 {split}")
-    print(f"  新增 {len(added)}，补写标签 {len(relabeled)}，重复跳过 {len(dup)}，"
-          f"同名不同图跳过 {len(conflict)}，标签冲突跳过 {len(label_conflict)}")
+    print(
+        f"  新增 {len(added)}，补写标签 {len(relabeled)}，重复跳过 {len(dup)}，"
+        f"同名不同图跳过 {len(conflict)}，标签冲突跳过 {len(label_conflict)}"
+    )
     if added:
         print(f"  新增例：{added[:MAX_EXAMPLES]}")
     if relabeled:
