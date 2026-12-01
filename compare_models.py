@@ -1,4 +1,4 @@
-"""对比多个训练版本的 best.pt：同一套数据、同一组参数下比指标、参数、曲线图。
+"""对比多个训练版本的 best.pt：同一套数据、同一组参数下比指标、参数、曲线图。.
 
 用法：改下面「配置区」的版本路径，然后运行
     conda run -n yolo python compare_models.py
@@ -13,26 +13,32 @@
 
 # ============================ 配置区：只改这里 ============================
 VERSIONS = [
-    ("helmet_seg", r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\segment\helmet_seg\weights\best.pt"),
-    ("helmet_seg2", r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\segment\helmet_seg2\weights\best.pt"),
+    (
+        "helmet_seg",
+        r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\segment\helmet_seg\weights\best.pt",
+    ),
+    (
+        "helmet_seg2",
+        r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\segment\helmet_seg2\weights\best.pt",
+    ),
     # 训练出新版本后加在这里，例如：
     # ("helmet_seg2", r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\segment\helmet_seg2\weights\best.pt"),
 ]
 
 DATA_YAML = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\datasets\helmet_new\helmet_new.yaml"
-SPLIT = "val"            # 两个版本都用同一套数据，否则指标不可比
+SPLIT = "val"  # 两个版本都用同一套数据，否则指标不可比
 IMGSZ = 640
-CONF = 0.001             # val 算 mAP 用低阈值，保证 PR 曲线完整
+CONF = 0.001  # val 算 mAP 用低阈值，保证 PR 曲线完整
 IOU = 0.7
-ALARM_CONF = 0.25        # 业务阈值：统计每类检出条数
+ALARM_CONF = 0.25  # 业务阈值：统计每类检出条数
 ALARM_IOU = 0.45
-BENCH = True             # 单帧测速
+BENCH = True  # 单帧测速
 BENCH_BATCHES = [1]
 BENCH_WARMUP = 3
 BENCH_RUNS = 30
-BENCH_REPEAT = 2        # 测速跑几轮，取最好一轮（笔记本 GPU 有功耗/温度漂移）
+BENCH_REPEAT = 2  # 测速跑几轮，取最好一轮（笔记本 GPU 有功耗/温度漂移）
 OUT_DIR = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\compare"
-DIFF_EPS = 0.02          # 指标差小于这个数视为持平（valid 样本少）
+DIFF_EPS = 0.02  # 指标差小于这个数视为持平（valid 样本少）
 # ==========================================================================
 
 import contextlib
@@ -51,15 +57,26 @@ os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 PAIR_IMAGES = [
-    "MaskPR_curve.png", "MaskF1_curve.png", "MaskP_curve.png", "MaskR_curve.png",
-    "BoxPR_curve.png", "BoxF1_curve.png",
-    "confusion_matrix.png", "confusion_matrix_normalized.png",
-    "val_batch0_labels.jpg", "val_batch0_pred.jpg", "val_batch1_pred.jpg", "val_batch2_pred.jpg",
+    "MaskPR_curve.png",
+    "MaskF1_curve.png",
+    "MaskP_curve.png",
+    "MaskR_curve.png",
+    "BoxPR_curve.png",
+    "BoxF1_curve.png",
+    "confusion_matrix.png",
+    "confusion_matrix_normalized.png",
+    "val_batch0_labels.jpg",
+    "val_batch0_pred.jpg",
+    "val_batch1_pred.jpg",
+    "val_batch2_pred.jpg",
 ]
 CSV_KEYS = [
-    ("mask_map50", "mask mAP50"), ("mask_map50_95", "mask mAP50-95"),
-    ("mask_p", "mask P"), ("mask_r", "mask R"),
-    ("box_map50", "box mAP50"), ("box_map50_95", "box mAP50-95"),
+    ("mask_map50", "mask mAP50"),
+    ("mask_map50_95", "mask mAP50-95"),
+    ("mask_p", "mask P"),
+    ("mask_r", "mask R"),
+    ("box_map50", "box mAP50"),
+    ("box_map50_95", "box mAP50-95"),
 ]
 
 
@@ -172,9 +189,11 @@ def gt_counts(img_dir, names):
             parts = line.split()
             if parts:
                 per_class[int(float(parts[0]))] += 1
-    out = {names.get(i, str(i)): per_class.get(i, 0) for i in names} if names else {
-        str(k): v for k, v in sorted(per_class.items())
-    }
+    out = (
+        {names.get(i, str(i)): per_class.get(i, 0) for i in names}
+        if names
+        else {str(k): v for k, v in sorted(per_class.items())}
+    )
     return n_img, out
 
 
@@ -251,9 +270,11 @@ def alarm_counts(model, images, names):
         c = Counter(int(x) for x in r.boxes.cls.tolist()) if r.boxes is not None else Counter()
         total.update(c)
         per_img.append(sum(c.values()))
-    by_class = {names.get(i, str(i)): total.get(i, 0) for i in names} if names else {
-        str(k): v for k, v in sorted(total.items())
-    }
+    by_class = (
+        {names.get(i, str(i)): total.get(i, 0) for i in names}
+        if names
+        else {str(k): v for k, v in sorted(total.items())}
+    )
     return {
         "total": sum(total.values()),
         "by_class": by_class,
@@ -290,7 +311,7 @@ def bench_model(model, images):
             for _ in range(max(1, BENCH_WARMUP)):
                 once()
             samples = sorted(once() for _ in range(max(1, BENCH_RUNS)))
-            p95 = samples[min(len(samples) - 1, int(round(0.95 * (len(samples) - 1))))]
+            p95 = samples[min(len(samples) - 1, round(0.95 * (len(samples) - 1)))]
             stats = {
                 "mean_ms": statistics.mean(samples),
                 "median_ms": statistics.median(samples),
@@ -325,7 +346,7 @@ def compose_pair(paths, labels, dst):
 
 
 def plot_metric_bars(out_root, entries, cls_names):
-    """每类 mask AP50 + 总体，按版本分组画柱状图；不依赖 ultralytics 的曲线图。"""
+    """每类 mask AP50 + 总体，按版本分组画柱状图；不依赖 ultralytics 的曲线图。."""
     try:
         import matplotlib
 
@@ -336,7 +357,7 @@ def plot_metric_bars(out_root, entries, cls_names):
         print(f"[提示] 画指标对比图失败：{e}")
         return None
 
-    labels = list(cls_names) + ["mAP50(overall)"]
+    labels = [*list(cls_names), "mAP50(overall)"]
     data = []
     for e in entries:
         vals = [e["metrics"]["mask_ap50_per_class"].get(c) or 0.0 for c in cls_names]
@@ -363,7 +384,7 @@ def plot_metric_bars(out_root, entries, cls_names):
 def print_table(headers, rows):
     cols = len(headers)
     widths = [len(str(headers[i])) for i in range(cols)]
-    for r in [headers] + rows:
+    for r in [headers, *rows]:
         for i in range(cols):
             widths[i] = max(widths[i], len(str(r[i])))
     line = "  ".join(str(headers[i]).ljust(widths[i]) for i in range(cols))
@@ -434,8 +455,9 @@ def run_compare(versions, out_root, data_yaml, cfg, root, img_dir, images):
     if not names:
         classes_txt = root / "classes.txt"
         if classes_txt.exists():
-            names = {i: ln.strip() for i, ln in
-                     enumerate(classes_txt.read_text(encoding="utf-8").splitlines()) if ln.strip()}
+            names = {
+                i: ln.strip() for i, ln in enumerate(classes_txt.read_text(encoding="utf-8").splitlines()) if ln.strip()
+            }
 
     print("=" * 78)
     print(f"模型版本对比  {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
@@ -474,12 +496,20 @@ def run_compare(versions, out_root, data_yaml, cfg, root, img_dir, images):
         plots_ok = (model_nc == 0) or (model_nc == data_nc)
         if not plots_ok:
             print(f"[提示] 类别数不一致：模型 {model_nc} 类 / 数据 {data_nc} 类")
-            print(f"       关闭曲线图（ultralytics 画图会 KeyError）；模型不会预测新增类，其 AP 记 0，均值仅供参考")
+            print("       关闭曲线图（ultralytics 画图会 KeyError）；模型不会预测新增类，其 AP 记 0，均值仅供参考")
         bench = bench_model(model, images) if BENCH else {}
         res = model.val(
-            data=str(data_yaml), split=SPLIT, imgsz=IMGSZ, conf=CONF, iou=IOU,
-            overlap_mask=overlap, plots=plots_ok, verbose=False,
-            project=str(out_root), name=v["label"], exist_ok=True,
+            data=str(data_yaml),
+            split=SPLIT,
+            imgsz=IMGSZ,
+            conf=CONF,
+            iou=IOU,
+            overlap_mask=overlap,
+            plots=plots_ok,
+            verbose=False,
+            project=str(out_root),
+            name=v["label"],
+            exist_ok=True,
         )
         res_names = {int(k): str(n) for k, n in (getattr(res, "names", None) or {}).items()}
         if res_names and not names:
@@ -508,18 +538,28 @@ def run_compare(versions, out_root, data_yaml, cfg, root, img_dir, images):
         }
         entries.append(entry)
         (out_root / v["label"] / "compare_metrics.json").write_text(
-            json.dumps({k: entry[k] for k in ("label", "path", "sha256", "dataset_digest", "metrics", "alarm", "bench")},
-                       ensure_ascii=False, indent=2, default=float),
+            json.dumps(
+                {k: entry[k] for k in ("label", "path", "sha256", "dataset_digest", "metrics", "alarm", "bench")},
+                ensure_ascii=False,
+                indent=2,
+                default=float,
+            ),
             encoding="utf-8",
         )
 
-        print(f"\n[检出] conf={ALARM_CONF} 合计 {alarm['total']} 条  "
-              + "  ".join(f"{k}={c}" for k, c in alarm["by_class"].items()))
-        print(f"[检出] 每图条数 中位 {alarm['per_image']['median']}  min {alarm['per_image']['min']}  max {alarm['per_image']['max']}")
+        print(
+            f"\n[检出] conf={ALARM_CONF} 合计 {alarm['total']} 条  "
+            + "  ".join(f"{k}={c}" for k, c in alarm["by_class"].items())
+        )
+        print(
+            f"[检出] 每图条数 中位 {alarm['per_image']['median']}  min {alarm['per_image']['min']}  max {alarm['per_image']['max']}"
+        )
         if bench:
             for b, s in bench.items():
-                print(f"[测速] batch={b}  平均 {s['mean_ms']:.2f}ms  中位 {s['median_ms']:.2f}ms  "
-                      f"p95 {s['p95_ms']:.2f}ms  {s['fps']:.0f} FPS")
+                print(
+                    f"[测速] batch={b}  平均 {s['mean_ms']:.2f}ms  中位 {s['median_ms']:.2f}ms  "
+                    f"p95 {s['p95_ms']:.2f}ms  {s['fps']:.0f} FPS"
+                )
 
         del model
         try:
@@ -565,8 +605,10 @@ def run_compare(versions, out_root, data_yaml, cfg, root, img_dir, images):
     print_table(headers, mrows)
 
     print("\n[每类 mask AP50]")
-    cls_names = list(names.values()) if names else sorted(
-        set().union(*(set(e["metrics"]["mask_ap50_per_class"]) for e in entries))
+    cls_names = (
+        list(names.values())
+        if names
+        else sorted(set().union(*(set(e["metrics"]["mask_ap50_per_class"]) for e in entries)))
     )
     ap_rows = []
     for cname in cls_names:
@@ -586,8 +628,11 @@ def run_compare(versions, out_root, data_yaml, cfg, root, img_dir, images):
         if len(entries) == 2:
             row.append(f"{vals[1] - vals[0]:+d}")
         alarm_rows.append(row)
-    alarm_rows.append(["合计"] + [str(e["alarm"]["total"]) for e in entries]
-                      + ([f"{entries[1]['alarm']['total'] - entries[0]['alarm']['total']:+d}"] if len(entries) == 2 else []))
+    alarm_rows.append(
+        ["合计"]
+        + [str(e["alarm"]["total"]) for e in entries]
+        + ([f"{entries[1]['alarm']['total'] - entries[0]['alarm']['total']:+d}"] if len(entries) == 2 else [])
+    )
     print_table(headers, alarm_rows)
 
     if BENCH:
@@ -595,9 +640,7 @@ def run_compare(versions, out_root, data_yaml, cfg, root, img_dir, images):
         brows = []
         for b in BENCH_BATCHES:
             vals = [e["bench"].get(b) for e in entries]
-            row = [f"batch={b}"] + [
-                "-" if s is None else f"{s['mean_ms']:.2f}ms / {s['fps']:.0f}FPS" for s in vals
-            ]
+            row = [f"batch={b}"] + ["-" if s is None else f"{s['mean_ms']:.2f}ms / {s['fps']:.0f}FPS" for s in vals]
             if len(entries) == 2:
                 row.append("-" if None in vals else f"{vals[1]['mean_ms'] - vals[0]['mean_ms']:+.2f}ms")
             brows.append(row)
@@ -632,9 +675,17 @@ def run_compare(versions, out_root, data_yaml, cfg, root, img_dir, images):
 
     # ---------- 存表 ----------
     write_summary(out_root, entries, cls_names, names)
-    write_report(out_root, entries, name_rows=mrows, ap_rows=ap_rows,
-                 pair_rows=([bar_name] if bar_name else []) + saved,
-                 verdict=verdict, data_yaml=data_yaml, n_gt=n_gt, gt=gt)
+    write_report(
+        out_root,
+        entries,
+        name_rows=mrows,
+        ap_rows=ap_rows,
+        pair_rows=([bar_name] if bar_name else []) + saved,
+        verdict=verdict,
+        data_yaml=data_yaml,
+        n_gt=n_gt,
+        gt=gt,
+    )
     print(f"\n已保存 summary.csv / report.md / compare.log 到 {out_root}")
 
 
@@ -665,8 +716,7 @@ def write_summary(out_root, entries, cls_names, names):
         w = csv.writer(f)
         w.writerow(headers)
         for e in entries:
-            row = [e["label"], e["path"], e["sha256"][:12], e["size_mb"], e["mtime"],
-                   (e["dataset_digest"] or "")[:16]]
+            row = [e["label"], e["path"], e["sha256"][:12], e["size_mb"], e["mtime"], (e["dataset_digest"] or "")[:16]]
             row += [fmt(e["metrics"][k]) for k, _ in CSV_KEYS]
             row += [e["alarm"]["by_class"].get(c, 0) for c in cls_names] + [e["alarm"]["total"]]
             if BENCH:
@@ -674,14 +724,13 @@ def write_summary(out_root, entries, cls_names, names):
             w.writerow(row)
 
 
-def write_report(out_root, entries, name_rows, ap_rows, pair_rows, verdict,
-                 data_yaml, n_gt, gt):
+def write_report(out_root, entries, name_rows, ap_rows, pair_rows, verdict, data_yaml, n_gt, gt):
     labels = [e["label"] for e in entries]
     lines = []
     lines.append("# 模型版本对比\n")
     lines.append(f"- 生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     lines.append(f"- 数据：`{data_yaml}`（{SPLIT}，{n_gt} 张）")
-    lines.append(f"- GT 实例：" + "、".join(f"{k}={v}" for k, v in gt.items()))
+    lines.append("- GT 实例：" + "、".join(f"{k}={v}" for k, v in gt.items()))
     lines.append(f"- 参数：imgsz={IMGSZ} conf={CONF} iou={IOU}；业务阈值 conf={ALARM_CONF}")
     lines.append(f"- 环境：{env_info()}\n")
 
@@ -689,13 +738,17 @@ def write_report(out_root, entries, name_rows, ap_rows, pair_rows, verdict,
     lines.append("| 版本 | 权重 | sha256 | 大小 | 权重时间 | 数据集指纹 | overlap_mask | 类别(模型/数据) |")
     lines.append("|---|---|---|---|---|---|---|---|")
     for e in entries:
-        lines.append(f"| {e['label']} | `{e['path']}` | {e['sha256'][:12]} | {e['size_mb']}MB | "
-                     f"{e['mtime']} | {(e['dataset_digest'] or '缺失')[:16]} | {e['overlap_mask']} | "
-                     f"{e['model_nc']}/{e['data_nc']} |")
+        lines.append(
+            f"| {e['label']} | `{e['path']}` | {e['sha256'][:12]} | {e['size_mb']}MB | "
+            f"{e['mtime']} | {(e['dataset_digest'] or '缺失')[:16]} | {e['overlap_mask']} | "
+            f"{e['model_nc']}/{e['data_nc']} |"
+        )
 
     if any(not e["plots"] for e in entries):
-        lines.append("\n> 类别数与数据不一致的版本已关闭曲线图；它们对新增类别的 AP 记 0，"
-                     "总体均值会被拉低，跨版本比较请看每类 AP。\n")
+        lines.append(
+            "\n> 类别数与数据不一致的版本已关闭曲线图；它们对新增类别的 AP 记 0，"
+            "总体均值会被拉低，跨版本比较请看每类 AP。\n"
+        )
 
     lines.append("\n## 训练参数差异\n")
     rows = diff_args([e["args"] for e in entries])

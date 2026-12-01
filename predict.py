@@ -1,4 +1,4 @@
-"""批量测试：对一整个图片文件夹跑推理，输出统计表 + 拼图，不用逐张看。
+"""批量测试：对一整个图片文件夹跑推理，输出统计表 + 拼图，不用逐张看。.
 
 用法：
     python predict.py                 # 用下面配置
@@ -13,16 +13,16 @@
 """
 
 # ============================ 配置区：只改这里 ============================
-MODEL = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\segment\helmet_seg3\weights\best.pt"    #选用哪个模型测试
-SOURCE = r"D:\download\YOLO11\test_image"      # 要测试的图片目录
+MODEL = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\segment\helmet_seg3\weights\best.pt"  # 选用哪个模型测试
+SOURCE = r"D:\download\YOLO11\test_image"  # 要测试的图片目录
 IMGSZ = 640
 CONF = 0.01
 IOU = 0.45
-LOW_CONF = 0.40          # 低于这个置信度的框算"可疑"
-GRID_COLS = 4            # 拼图每行几张
-TILE = 420               # 每张缩略图边长
-SAVE_ANNOTATED = True    # 每张带框/掩码的图单独存一份，方便直接打开看
-OUT_DIR = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\eval_images"    #输出目录
+LOW_CONF = 0.40  # 低于这个置信度的框算"可疑"
+GRID_COLS = 4  # 拼图每行几张
+TILE = 420  # 每张缩略图边长
+SAVE_ANNOTATED = True  # 每张带框/掩码的图单独存一份，方便直接打开看
+OUT_DIR = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\eval_images"  # 输出目录
 # ==========================================================================
 
 import csv
@@ -53,12 +53,13 @@ def letterbox(im, size):
     nw, nh = max(1, int(w * s)), max(1, int(h * s))
     canvas = np.zeros((size, size, 3), dtype=np.uint8)
     y0, x0 = (size - nh) // 2, (size - nw) // 2
-    canvas[y0:y0 + nh, x0:x0 + nw] = cv2.resize(im, (nw, nh), interpolation=cv2.INTER_AREA)
+    canvas[y0 : y0 + nh, x0 : x0 + nw] = cv2.resize(im, (nw, nh), interpolation=cv2.INTER_AREA)
     return canvas
 
 
 def main():
     import cv2
+
     from ultralytics import YOLO
 
     model_path = sys.argv[1] if len(sys.argv) > 1 else MODEL
@@ -74,8 +75,11 @@ def main():
         raise SystemExit(f"[错误] {src} 里没有图片")
 
     model = YOLO(model_path)
-    names = [str(n) for n in model.names] if isinstance(model.names, dict) is False else \
-        [str(model.names[k]) for k in sorted(model.names)]
+    names = (
+        [str(n) for n in model.names]
+        if isinstance(model.names, dict) is False
+        else [str(model.names[k]) for k in sorted(model.names)]
+    )
     short = [abbr(n) for n in names]
 
     out = Path(OUT_DIR) / time.strftime("%Y%m%d_%H%M%S")
@@ -88,14 +92,16 @@ def main():
         confs = [float(c) for c in r.boxes.conf.tolist()] if r.boxes is not None else []
         counts = {k: cls.count(k) for k in range(len(names))}
         low = sum(1 for c in confs if c < LOW_CONF)
-        rows.append({
-            "image": img.name,
-            "detections": len(cls),
-            "conf_min": round(min(confs), 4) if confs else "",
-            "conf_mean": round(sum(confs) / len(confs), 4) if confs else "",
-            "low_conf": low,
-            **{f"n_{names[k]}": counts[k] for k in range(len(names))},
-        })
+        rows.append(
+            {
+                "image": img.name,
+                "detections": len(cls),
+                "conf_min": round(min(confs), 4) if confs else "",
+                "conf_mean": round(sum(confs) / len(confs), 4) if confs else "",
+                "low_conf": low,
+                **{f"n_{names[k]}": counts[k] for k in range(len(names))},
+            }
+        )
         tiles.append((len(cls), min(confs) if confs else 0.0, img, r.plot(), counts))
         if i % 8 == 0 or i == len(images):
             print(f"  已推理 {i}/{len(images)}", flush=True)
@@ -122,7 +128,7 @@ def main():
     allc = [row["conf_mean"] for row in rows if row["conf_mean"] != ""]
     print(f"\n图片 {len(images)} 张，总检测 {sum(r['detections'] for r in rows)} 个")
     print("按类合计: " + "  ".join(f"{names[k]}={total[k]}" for k in range(len(names))))
-    print(f"每图平均置信度: {sum(allc)/len(allc):.3f}" if allc else "无检测")
+    print(f"每图平均置信度: {sum(allc) / len(allc):.3f}" if allc else "无检测")
     print(f"零检测图片 {len(zero)} 张")
     print(f"含低置信(<{LOW_CONF})框的图片 {len(lowimgs)} 张")
 
@@ -135,21 +141,23 @@ def main():
             print(f"  {tag:<22} {shown}")
 
     import numpy as np
+
     per_page = GRID_COLS * 4
     for page in range(0, len(tiles), per_page):
-        chunk = tiles[page:page + per_page]
+        chunk = tiles[page : page + per_page]
         rowsn = (len(chunk) + GRID_COLS - 1) // GRID_COLS
         canvas = np.zeros((rowsn * (TILE + 26), GRID_COLS * TILE, 3), dtype=np.uint8)
         for idx, (n, mn, img, drawn, counts) in enumerate(chunk):
             rr, cc = divmod(idx, GRID_COLS)
             tile = letterbox(drawn, TILE)
             y, x = rr * (TILE + 26), cc * TILE
-            canvas[y + 26:y + 26 + TILE, x:x + TILE] = tile
+            canvas[y + 26 : y + 26 + TILE, x : x + TILE] = tile
             label = f"#{order[img.name]:02d} {img.name[:26]}  " + " ".join(
                 f"{short[k]}:{counts[k]}" for k in range(len(names)) if counts[k]
             )
-            cv2.putText(canvas, label[:64], (x + 4, y + 18), cv2.FONT_HERSHEY_SIMPLEX,
-                        0.45, (255, 255, 255), 1, cv2.LINE_AA)
+            cv2.putText(
+                canvas, label[:64], (x + 4, y + 18), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1, cv2.LINE_AA
+            )
         path = out / f"grid_{page // per_page + 1}.jpg"
         cv2.imwrite(str(path), canvas)
 
