@@ -3,5 +3,4 @@ train: train/images
 val: valid/images
 test: test/images
 
-names: ['helmet', 'no-helmet', 'no-vest', 'person', 'vest']
-
+names: ["helmet", "no-helmet", "no-vest", "person", "vest"]
