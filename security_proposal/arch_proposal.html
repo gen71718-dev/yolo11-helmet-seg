@@ -1,1051 +1,2792 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<title>工厂安全帽与离岗检测专项方案（架构稿）</title>
-<style>
-  * { box-sizing: border-box; }
-  @page { size: A4; margin: 17mm 15mm 16mm 15mm; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
-    font-size: 10pt; line-height: 1.72; color: #1f2933;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-  }
-  p { margin: 6px 0 10px; text-align: justify; }
-  b, strong { color: #0f2d4a; }
-  ul, ol { margin: 6px 0 12px; padding-left: 20px; }
-  li { margin: 3px 0; }
-  .cover { height: 256mm; display: flex; flex-direction: column; page-break-after: always; }
-  .cover .topbar { height: 7mm; background: #12324f; }
-  .cover .accent { height: 2mm; background: #2b6cb0; margin-bottom: 40mm; }
-  .cover .tag {
-    display: inline-block; font-size: 9pt; letter-spacing: 3px; color: #2b6cb0;
-    border: 1px solid #b9cfe6; padding: 3px 10px; margin-bottom: 14mm;
-  }
-  .cover h1 { font-size: 30pt; line-height: 1.35; color: #0f2d4a; margin: 0 0 6mm; letter-spacing: 1px; }
-  .cover h2 { font-size: 12pt; font-weight: 400; color: #4a5f73; margin: 0 0 26mm; line-height: 1.9; }
-  .cover .meta { width: 96mm; border-collapse: collapse; font-size: 9.5pt; }
-  .cover .meta td { padding: 5px 0; border-bottom: 1px solid #e3e9ef; }
-  .cover .meta td:first-child { color: #7b8b9a; width: 30mm; }
-  .cover .spacer { flex: 1; }
-  .cover .foot { font-size: 8.5pt; color: #8a97a4; border-top: 2px solid #12324f; padding-top: 8px; }
-  .chapter { page-break-before: always; }
-  .chapter.first { page-break-before: avoid; }
-  h2.sec {
-    font-size: 17pt; color: #0f2d4a; margin: 0 0 14px; padding: 0 0 8px;
-    border-bottom: 2px solid #12324f; page-break-after: avoid;
-  }
-  h2.sec .num {
-    display: inline-block; background: #12324f; color: #fff; font-size: 11pt;
-    padding: 2px 9px; margin-right: 10px; vertical-align: 3px; border-radius: 2px;
-  }
-  h3 {
-    font-size: 12pt; color: #1a4a7a; margin: 18px 0 8px;
-    padding-left: 9px; border-left: 4px solid #2b6cb0; page-break-after: avoid;
-  }
-  h4 { font-size: 10.5pt; color: #26405a; margin: 14px 0 6px; page-break-after: avoid; }
-  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 8px 0 14px; line-height: 1.55; }
-  th {
-    background: #e9f1f8; color: #0f2d4a; font-weight: 600; text-align: left;
-    border: 1px solid #c7d8e8; padding: 5px 7px;
-  }
-  td { border: 1px solid #d8e1ea; padding: 5px 7px; vertical-align: top; }
-  tr { page-break-inside: avoid; }
-  tbody tr:nth-child(even) td { background: #fafcfe; }
-  td.k { color: #26405a; font-weight: 600; background: #f4f8fc; }
-  .box {
-    background: #f4f8fc; border-left: 3px solid #2b6cb0;
-    padding: 8px 12px; margin: 10px 0 12px; font-size: 9.5pt;
-    page-break-inside: avoid;
-  }
-  .box.warn { background: #fdf7ef; border-left-color: #c9821f; }
-  .box .lab { font-weight: 700; color: #0f2d4a; margin-right: 6px; }
-  .box.warn .lab { color: #8a5610; }
-  .arch { margin: 10px 0 16px; page-break-inside: avoid; }
-  .arch-row { display: flex; align-items: stretch; gap: 5px; margin-bottom: 6px; }
-  .node {
-    flex: 1; border: 1px solid #b9cfe6; background: #f7fafd; text-align: center;
-    padding: 7px 3px; font-size: 8.6pt; font-weight: 600; color: #12324f; line-height: 1.5;
-  }
-  .node span { display: block; font-size: 7.6pt; font-weight: 400; color: #6b7c8c; }
-  .node.hl { background: #e9f1f8; border-color: #2b6cb0; }
-  .arrow { display: flex; align-items: center; color: #2b6cb0; font-size: 11pt; font-weight: 700; }
-  pre.flow {
-    background: #f7f9fb; border: 1px solid #dfe7ef; padding: 9px 11px;
-    font-family: Consolas, "Microsoft YaHei", monospace; font-size: 8.4pt;
-    line-height: 1.85; color: #26405a; margin: 8px 0 14px; white-space: pre-wrap;
-    page-break-inside: avoid;
-  }
-  code { font-family: Consolas, monospace; background: #eef2f6; padding: 1px 4px; font-size: 8.8pt; }
-  .lead { font-size: 10.5pt; color: #33475b; background: #f4f8fc; border-left: 3px solid #12324f; padding: 9px 13px; margin-bottom: 14px; }
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <title>工厂安全帽与离岗检测专项方案（架构稿）</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      @page {
+        size: A4;
+        margin: 17mm 15mm 16mm 15mm;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        font-size: 10pt;
+        line-height: 1.72;
+        color: #1f2933;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      p {
+        margin: 6px 0 10px;
+        text-align: justify;
+      }
+      b,
+      strong {
+        color: #0f2d4a;
+      }
+      ul,
+      ol {
+        margin: 6px 0 12px;
+        padding-left: 20px;
+      }
+      li {
+        margin: 3px 0;
+      }
+      .cover {
+        height: 256mm;
+        display: flex;
+        flex-direction: column;
+        page-break-after: always;
+      }
+      .cover .topbar {
+        height: 7mm;
+        background: #12324f;
+      }
+      .cover .accent {
+        height: 2mm;
+        background: #2b6cb0;
+        margin-bottom: 40mm;
+      }
+      .cover .tag {
+        display: inline-block;
+        font-size: 9pt;
+        letter-spacing: 3px;
+        color: #2b6cb0;
+        border: 1px solid #b9cfe6;
+        padding: 3px 10px;
+        margin-bottom: 14mm;
+      }
+      .cover h1 {
+        font-size: 30pt;
+        line-height: 1.35;
+        color: #0f2d4a;
+        margin: 0 0 6mm;
+        letter-spacing: 1px;
+      }
+      .cover h2 {
+        font-size: 12pt;
+        font-weight: 400;
+        color: #4a5f73;
+        margin: 0 0 26mm;
+        line-height: 1.9;
+      }
+      .cover .meta {
+        width: 96mm;
+        border-collapse: collapse;
+        font-size: 9.5pt;
+      }
+      .cover .meta td {
+        padding: 5px 0;
+        border-bottom: 1px solid #e3e9ef;
+      }
+      .cover .meta td:first-child {
+        color: #7b8b9a;
+        width: 30mm;
+      }
+      .cover .spacer {
+        flex: 1;
+      }
+      .cover .foot {
+        font-size: 8.5pt;
+        color: #8a97a4;
+        border-top: 2px solid #12324f;
+        padding-top: 8px;
+      }
+      .chapter {
+        page-break-before: always;
+      }
+      .chapter.first {
+        page-break-before: avoid;
+      }
+      h2.sec {
+        font-size: 17pt;
+        color: #0f2d4a;
+        margin: 0 0 14px;
+        padding: 0 0 8px;
+        border-bottom: 2px solid #12324f;
+        page-break-after: avoid;
+      }
+      h2.sec .num {
+        display: inline-block;
+        background: #12324f;
+        color: #fff;
+        font-size: 11pt;
+        padding: 2px 9px;
+        margin-right: 10px;
+        vertical-align: 3px;
+        border-radius: 2px;
+      }
+      h3 {
+        font-size: 12pt;
+        color: #1a4a7a;
+        margin: 18px 0 8px;
+        padding-left: 9px;
+        border-left: 4px solid #2b6cb0;
+        page-break-after: avoid;
+      }
+      h4 {
+        font-size: 10.5pt;
+        color: #26405a;
+        margin: 14px 0 6px;
+        page-break-after: avoid;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.8pt;
+        margin: 8px 0 14px;
+        line-height: 1.55;
+      }
+      th {
+        background: #e9f1f8;
+        color: #0f2d4a;
+        font-weight: 600;
+        text-align: left;
+        border: 1px solid #c7d8e8;
+        padding: 5px 7px;
+      }
+      td {
+        border: 1px solid #d8e1ea;
+        padding: 5px 7px;
+        vertical-align: top;
+      }
+      tr {
+        page-break-inside: avoid;
+      }
+      tbody tr:nth-child(even) td {
+        background: #fafcfe;
+      }
+      td.k {
+        color: #26405a;
+        font-weight: 600;
+        background: #f4f8fc;
+      }
+      .box {
+        background: #f4f8fc;
+        border-left: 3px solid #2b6cb0;
+        padding: 8px 12px;
+        margin: 10px 0 12px;
+        font-size: 9.5pt;
+        page-break-inside: avoid;
+      }
+      .box.warn {
+        background: #fdf7ef;
+        border-left-color: #c9821f;
+      }
+      .box .lab {
+        font-weight: 700;
+        color: #0f2d4a;
+        margin-right: 6px;
+      }
+      .box.warn .lab {
+        color: #8a5610;
+      }
+      .arch {
+        margin: 10px 0 16px;
+        page-break-inside: avoid;
+      }
+      .arch-row {
+        display: flex;
+        align-items: stretch;
+        gap: 5px;
+        margin-bottom: 6px;
+      }
+      .node {
+        flex: 1;
+        border: 1px solid #b9cfe6;
+        background: #f7fafd;
+        text-align: center;
+        padding: 7px 3px;
+        font-size: 8.6pt;
+        font-weight: 600;
+        color: #12324f;
+        line-height: 1.5;
+      }
+      .node span {
+        display: block;
+        font-size: 7.6pt;
+        font-weight: 400;
+        color: #6b7c8c;
+      }
+      .node.hl {
+        background: #e9f1f8;
+        border-color: #2b6cb0;
+      }
+      .arrow {
+        display: flex;
+        align-items: center;
+        color: #2b6cb0;
+        font-size: 11pt;
+        font-weight: 700;
+      }
+      pre.flow {
+        background: #f7f9fb;
+        border: 1px solid #dfe7ef;
+        padding: 9px 11px;
+        font-family: Consolas, "Microsoft YaHei", monospace;
+        font-size: 8.4pt;
+        line-height: 1.85;
+        color: #26405a;
+        margin: 8px 0 14px;
+        white-space: pre-wrap;
+        page-break-inside: avoid;
+      }
+      code {
+        font-family: Consolas, monospace;
+        background: #eef2f6;
+        padding: 1px 4px;
+        font-size: 8.8pt;
+      }
+      .lead {
+        font-size: 10.5pt;
+        color: #33475b;
+        background: #f4f8fc;
+        border-left: 3px solid #12324f;
+        padding: 9px 13px;
+        margin-bottom: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= 封面 ================= -->
+    <section class="cover">
+      <div class="topbar"></div>
+      <div class="accent"></div>
+      <div>
+        <div class="tag">架 构 稿 · 待 填 写</div>
+        <h1>工厂安全帽与离岗检测<br />系统建设方案</h1>
+        <h2>
+          50 亩厂区 · 60 路视频 · 投资 100 万元<br />
+          章节骨架与待确定项清单，按章讨论后逐节补齐
+        </h2>
+      </div>
+      <div class="spacer"></div>
+      <table class="meta">
+        <tr>
+          <td>文档版本</td>
+          <td>V0.1（架构稿）</td>
+        </tr>
+        <tr>
+          <td>编制日期</td>
+          <td>2026 年 11 月</td>
+        </tr>
+        <tr>
+          <td>建设地点</td>
+          <td>单厂区，占地约 50 亩</td>
+        </tr>
+        <tr>
+          <td>文档性质</td>
+          <td>工作底稿：只含章节结构与待填要素，不含结论</td>
+        </tr>
+        <tr>
+          <td>章节构成</td>
+          <td>正文 12 章 + 附录 3 节，共 55 个小节</td>
+        </tr>
+        <tr>
+          <td>使用方法</td>
+          <td>按章确认、逐节填写，每节填满即视为该节定稿</td>
+        </tr>
+      </table>
+      <div class="foot">
+        本文件为空白架构稿。表中「需要给出的内容」是填写要求，不是结论；所有结论须经讨论确认后另行填入正式方案。
+      </div>
+    </section>
 
-<!-- ================= 封面 ================= -->
-<section class="cover">
-  <div class="topbar"></div>
-  <div class="accent"></div>
-  <div>
-    <div class="tag">架 构 稿 · 待 填 写</div>
-    <h1>工厂安全帽与离岗检测<br>系统建设方案</h1>
-    <h2>50 亩厂区 · 60 路视频 · 投资 100 万元<br>
-        章节骨架与待确定项清单，按章讨论后逐节补齐</h2>
-  </div>
-  <div class="spacer"></div>
-  <table class="meta">
-    <tr><td>文档版本</td><td>V0.1（架构稿）</td></tr>
-    <tr><td>编制日期</td><td>2026 年 11 月</td></tr>
-    <tr><td>建设地点</td><td>单厂区，占地约 50 亩</td></tr>
-    <tr><td>文档性质</td><td>工作底稿：只含章节结构与待填要素，不含结论</td></tr>
-    <tr><td>章节构成</td><td>正文 12 章 + 附录 3 节，共 55 个小节</td></tr>
-    <tr><td>使用方法</td><td>按章确认、逐节填写，每节填满即视为该节定稿</td></tr>
-  </table>
-  <div class="foot">
-    本文件为空白架构稿。表中「需要给出的内容」是填写要求，不是结论；所有结论须经讨论确认后另行填入正式方案。
-  </div>
-</section>
+    <!-- ================= 使用说明 ================= -->
+    <section class="chapter first">
+      <h2 class="sec">使用说明</h2>
 
-<!-- ================= 使用说明 ================= -->
-<section class="chapter first">
-  <h2 class="sec">使用说明</h2>
+      <div class="lead">
+        这份文件不是方案本身，是方案的骨架。它回答两个问题：一份完整的安防方案由哪些章组成，每一章必须先确定什么才能往下写。填写顺序不必按章节号走，按第
+        3 节的推进顺序更省事。
+      </div>
 
-  <div class="lead">
-    这份文件不是方案本身，是方案的骨架。它回答两个问题：一份完整的安防方案由哪些章组成，每一章必须先确定什么才能往下写。填写顺序不必按章节号走，按第 3 节的推进顺序更省事。
-  </div>
+      <h3>一、怎么用这份文件</h3>
+      <ul>
+        <li><b>先看结构：</b>确认 12 章有没有缺项、有没有多余的章。结构定完再填内容，避免填到一半改目录。</li>
+        <li><b>再逐节填：</b>每节三部分——本节要定的事、待填要素表、完成判据。表填满且判据成立，这一节就算定稿。</li>
+        <li><b>后回填正式方案：</b>正式方案沿用同一套章节号，本文件填好的内容直接搬过去，不需要重新组稿。</li>
+      </ul>
 
-  <h3>一、怎么用这份文件</h3>
-  <ul>
-    <li><b>先看结构：</b>确认 12 章有没有缺项、有没有多余的章。结构定完再填内容，避免填到一半改目录。</li>
-    <li><b>再逐节填：</b>每节三部分——本节要定的事、待填要素表、完成判据。表填满且判据成立，这一节就算定稿。</li>
-    <li><b>后回填正式方案：</b>正式方案沿用同一套章节号，本文件填好的内容直接搬过去，不需要重新组稿。</li>
-  </ul>
+      <h3>二、系统运行时架构（骨架）</h3>
+      <p>
+        一帧画面从摄像机到有人去处理，经过五段。这五段决定了方案要买什么、写什么、验什么，后面每一章都挂在这条链上。
+      </p>
 
-  <h3>二、系统运行时架构（骨架）</h3>
-  <p>一帧画面从摄像机到有人去处理，经过五段。这五段决定了方案要买什么、写什么、验什么，后面每一章都挂在这条链上。</p>
+      <div class="arch">
+        <div class="arch-row">
+          <div class="node hl">1 采集<span>摄像机 · 7×24</span></div>
+          <div class="arrow">→</div>
+          <div class="node">2 推理<span>模型出框</span></div>
+          <div class="arrow">→</div>
+          <div class="node">3 规则<span>框变事件</span></div>
+          <div class="arrow">→</div>
+          <div class="node">4 平台<span>事件到人</span></div>
+          <div class="arrow">→</div>
+          <div class="node">5 处置<span>人去看去处理</span></div>
+        </div>
+      </div>
 
-  <div class="arch">
-    <div class="arch-row">
-      <div class="node hl">1 采集<span>摄像机 · 7×24</span></div>
-      <div class="arrow">→</div>
-      <div class="node">2 推理<span>模型出框</span></div>
-      <div class="arrow">→</div>
-      <div class="node">3 规则<span>框变事件</span></div>
-      <div class="arrow">→</div>
-      <div class="node">4 平台<span>事件到人</span></div>
-      <div class="arrow">→</div>
-      <div class="node">5 处置<span>人去看去处理</span></div>
-    </div>
-  </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 14%">段</th>
+            <th style="width: 26%">吃进什么</th>
+            <th style="width: 26%">吐出什么</th>
+            <th>待定的关键参数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">1 采集</td>
+            <td>现场实景</td>
+            <td>视频流（编码、码率待定）</td>
+            <td>点位、镜头焦距、目标在画面中占多少像素　□</td>
+          </tr>
+          <tr>
+            <td class="k">2 推理</td>
+            <td>每秒抽取的帧</td>
+            <td>每帧的框：类别、坐标、置信度</td>
+            <td>模型规模、单盒算力、抽帧频率　□</td>
+          </tr>
+          <tr>
+            <td class="k">3 规则</td>
+            <td>连续多帧的框</td>
+            <td>结构化事件（谁、哪、何时、何事、证据图）</td>
+            <td>ROI、确认帧数、去重窗口、离岗阈值　□</td>
+          </tr>
+          <tr>
+            <td class="k">4 平台</td>
+            <td>事件</td>
+            <td>推送、看板、报表、工单</td>
+            <td>推给谁、什么渠道、值班机制　□</td>
+          </tr>
+          <tr>
+            <td class="k">5 处置</td>
+            <td>告警</td>
+            <td>处置结果、误报标记</td>
+            <td>责任人、响应时限、误报回流方式　□</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <table>
-    <thead><tr><th style="width:14%">段</th><th style="width:26%">吃进什么</th><th style="width:26%">吐出什么</th><th>待定的关键参数</th></tr></thead>
-    <tbody>
-      <tr><td class="k">1 采集</td><td>现场实景</td><td>视频流（编码、码率待定）</td><td>点位、镜头焦距、目标在画面中占多少像素　□</td></tr>
-      <tr><td class="k">2 推理</td><td>每秒抽取的帧</td><td>每帧的框：类别、坐标、置信度</td><td>模型规模、单盒算力、抽帧频率　□</td></tr>
-      <tr><td class="k">3 规则</td><td>连续多帧的框</td><td>结构化事件（谁、哪、何时、何事、证据图）</td><td>ROI、确认帧数、去重窗口、离岗阈值　□</td></tr>
-      <tr><td class="k">4 平台</td><td>事件</td><td>推送、看板、报表、工单</td><td>推给谁、什么渠道、值班机制　□</td></tr>
-      <tr><td class="k">5 处置</td><td>告警</td><td>处置结果、误报标记</td><td>责任人、响应时限、误报回流方式　□</td></tr>
-    </tbody>
-  </table>
+      <p>三条支撑线贯穿全程，任何一条断掉整套系统就失效，方案里必须各有独立小节。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%">支撑线</th>
+            <th style="width: 44%">断掉会怎样</th>
+            <th>要定的事</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">网络与供电</td>
+            <td>画面回不来或设备掉电，全线失效</td>
+            <td>交换机位置、PoE 端口数、远点光纤、UPS 续航　□</td>
+          </tr>
+          <tr>
+            <td class="k">时间同步</td>
+            <td>多路事件顺序错乱，事后查不清、证据不可用</td>
+            <td>NTP 服务器位置、授时方式、偏差容忍值　□</td>
+          </tr>
+          <tr>
+            <td class="k">运维监控</td>
+            <td>设备静默离线无人知，长期“看着像在跑”</td>
+            <td>在线率监控、温度、磁盘余量、告警对象　□</td>
+          </tr>
+        </tbody>
+      </table>
 
-  <p>三条支撑线贯穿全程，任何一条断掉整套系统就失效，方案里必须各有独立小节。</p>
-  <table>
-    <thead><tr><th style="width:22%">支撑线</th><th style="width:44%">断掉会怎样</th><th>要定的事</th></tr></thead>
-    <tbody>
-      <tr><td class="k">网络与供电</td><td>画面回不来或设备掉电，全线失效</td><td>交换机位置、PoE 端口数、远点光纤、UPS 续航　□</td></tr>
-      <tr><td class="k">时间同步</td><td>多路事件顺序错乱，事后查不清、证据不可用</td><td>NTP 服务器位置、授时方式、偏差容忍值　□</td></tr>
-      <tr><td class="k">运维监控</td><td>设备静默离线无人知，长期“看着像在跑”</td><td>在线率监控、温度、磁盘余量、告警对象　□</td></tr>
-    </tbody>
-  </table>
-
-  <h3>三、建议的推进顺序</h3>
-  <pre class="flow">组 1  定规则      2.1 / 2.2 / 2.3           规则不清，点位、算法、验收全部返工
+      <h3>三、建议的推进顺序</h3>
+      <pre class="flow">
+组 1  定规则      2.1 / 2.2 / 2.3           规则不清，点位、算法、验收全部返工
 组 2  定可行性    4.3 / 5.2 / 5.3           先算像素够不够，再谈算法怎么写
 组 3  定落地      3.x / 4.1 ~ 4.5 / 5.5     买什么、装在哪、跑得动吗
 组 4  定交付      6 ~ 12 及附录             平台、施工、进度、验收、概算</pre>
 
-  <h3>四、填写标记约定</h3>
-  <table>
-    <thead><tr><th style="width:14%">标记</th><th>含义</th></tr></thead>
-    <tbody>
-      <tr><td class="k">□</td><td>未定，需要讨论或向甲方索取</td></tr>
-      <tr><td class="k">△</td><td>已有初步意见，待现场勘察或数据核实</td></tr>
-      <tr><td class="k">√</td><td>已确认，可写入正式方案</td></tr>
-      <tr><td class="k">✕</td><td>已明确不做，需在方案中写明排除理由</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- ================= 1 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">1</span>项目理解与建设目标</h2>
-
-  <div class="lead">
-    本章产出：一段能说服决策者的「为什么做」，加一组能用数字验收的目标值。这一章写虚了，后面所有章都会被追问。
-  </div>
-
-  <h3>1.1 现状与管理痛点</h3>
-  <p><b>本节要定的事：</b>现在靠什么管、哪里漏、漏了有什么后果。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">功能分区</td><td>列出全部区域及大致面积或楼栋，作为后面分配点位的底数</td><td>□</td></tr>
-      <tr><td class="k">现有管理方式</td><td>逐区域写清：人巡（几人、几班、几次/天）、已有摄像头（台数、覆盖哪）、还是完全空白</td><td>□</td></tr>
-      <tr><td class="k">事件频次</td><td>近 12 个月安全帽违规、岗位无人被发现的次数；有记录用记录，无记录给估数并注明来源</td><td>□</td></tr>
-      <tr><td class="k">后果与责任</td><td>每次事件的处理方式，是否造成停工、处罚或事故，责任由谁承担</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>任意一个区域都能回答三个问题：谁在管、多久管一次、上一次发现问题是什么时候。</div>
-
-  <h3>1.2 建设必要性</h3>
-  <p><b>本节要定的事：</b>不做会怎样，依据是哪一条。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">法规依据</td><td>标准名称与条款号，不用「国家有要求」这类泛述</td><td>□</td></tr>
-      <tr><td class="k">内部制度</td><td>甲方现行的安全管理制度、考核办法文件名及对应条款</td><td>□</td></tr>
-      <tr><td class="k">事故成本</td><td>一次违规或事故的直接损失、停产损失口径</td><td>□</td></tr>
-      <tr><td class="k">人力成本对比</td><td>增加安全员编制与一次性建设的费用对比口径</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>每一条必要性都能被追问「依据在哪」而不用现场翻文件。</div>
-
-  <h3>1.3 建设目标</h3>
-  <p><b>本节要定的事：</b>目标必须可测，每条都写清楚衡量方式，否则无法验收。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">覆盖范围</td><td>几个区域、几个点位、几路视频；数字必须能被点位清单核对上</td><td>□</td></tr>
-      <tr><td class="k">识别指标</td><td>安全帽、离岗各自的召回率与误报率目标，并写明怎么测</td><td>□</td></tr>
-      <tr><td class="k">响应时限</td><td>从事件成立到告警送达的时间上限</td><td>□</td></tr>
-      <tr><td class="k">管理产出</td><td>报表维度（区域/班组/岗位/时段）与用于哪项考核</td><td>□</td></tr>
-      <tr><td class="k">可维护性</td><td>哪些参数由甲方自行调整、调整后多久生效、是否需要厂家到场</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box warn"><span class="lab">注意</span>「准确率 99%」这类没有口径的数字不要写进目标。指标必须有测试集、测试方法和判定规则，否则第 10 章无法验收。</div>
-
-  <h3>1.4 建设原则</h3>
-  <p><b>本节要定的事：</b>约束条件先摆明，避免方案做到一半被否。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">是否允许影响生产</td><td>施工是否需要停产、能否夜间或周末作业、可作业窗口时长</td><td>□</td></tr>
-      <tr><td class="k">利旧范围</td><td>原有摄像机、网络、机房能否复用；型号、协议、供电方式清单</td><td>□</td></tr>
-      <tr><td class="k">数据边界</td><td>是否允许人脸识别、视频能否出园区、留存多少天、谁能查看</td><td>□</td></tr>
-      <tr><td class="k">投资与工期</td><td>金额上限、必须投用日期、验收付款节点</td><td>□</td></tr>
-      <tr><td class="k">扩展预留</td><td>后续可能增加的场景（烟火、通道占用、工装识别等）</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>任何一条约束都能对应到方案里的具体做法，而不是只写「予以考虑」。</div>
-
-  <h3>1.5 编制依据</h3>
-  <p><b>本节要定的事：</b>引用哪些标准，每条标准用在哪一章。</p>
-  <table>
-    <thead><tr><th style="width:20%">类别</th><th style="width:52%">标准编号与名称</th><th style="width:18%">用在哪</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">国家标准</td><td>设计与验收类标准</td><td>第 3、10 章</td><td>□</td></tr>
-      <tr><td class="k">国家标准</td><td>视频监控与传输类标准</td><td>第 4、6 章</td><td>□</td></tr>
-      <tr><td class="k">国家标准</td><td>个体防护与安全帽产品标准</td><td>第 2 章</td><td>□</td></tr>
-      <tr><td class="k">行业/地方规定</td><td>集团或地方安全管理制度</td><td>第 1、2 章</td><td>□</td></tr>
-      <tr><td class="k">防雷与电气</td><td>接地、防雷、临时用电标准</td><td>第 7 章</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>正文引用标准时能直接写出条款号，不出现「相关国家标准」这种模糊引用。</div>
-</section>
-
-<!-- ================= 2 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">2</span>需求分析与判定规则</h2>
-
-  <div class="lead">
-    本章产出：一张「什么算违规」的判定表、一份例外清单、一组指标定义。这是数据标注、算法开发、现场调试和最终验收的共同依据。本章改一个字，后面几章都要跟着改，所以最先定、反复确认。
-  </div>
-
-  <h3>2.1 安全帽判定规则</h3>
-  <p><b>本节要定的事：</b>哪些人、在哪些区域、处于什么状态，算未佩戴。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">管辖区域</td><td>逐区域确认是否纳入：车间、仓库、装卸区、室外道路、办公区、门岗</td><td>□</td></tr>
-      <tr><td class="k">判定对象</td><td>仅本厂员工，还是含访客、承包商；不同对象是否不同规则</td><td>□</td></tr>
-      <tr><td class="k">未佩戴的口径</td><td>完全没戴、戴了没系下颚带、手拿帽子、帽子反戴，各算不算</td><td>□</td></tr>
-      <tr><td class="k">帽子识别要求</td><td>是否区分颜色或工种，是否需要识别帽子类型</td><td>□</td></tr>
-      <tr><td class="k">持续时间</td><td>连续多少秒才成立事件，用于过滤路过和擦边</td><td>□</td></tr>
-      <tr><td class="k">像素与置信门槛</td><td>人头最小像素、最低置信度，低于门槛不判</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>拿着这张表，标注员能对同一段视频标出和别人一致的结果。</div>
-
-  <h3>2.2 离岗判定规则</h3>
-  <p><b>本节要定的事：</b>岗位怎么划、什么算在岗、离开多久算离岗、例外怎么处理。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">岗位定义</td><td>每个岗位在画面中对应的区域（多边形坐标），由谁现场确认</td><td>□</td></tr>
-      <tr><td class="k">在岗判定</td><td>人在区域内、最小像素、是否要求朝向或姿态，什么条件算「在岗」</td><td>□</td></tr>
-      <tr><td class="k">离岗时长</td><td>离开多少秒算离岗，是否按岗位给不同阈值</td><td>□</td></tr>
-      <tr><td class="k">换班处理</td><td>交接时两人短暂都不在画面内，是否豁免、豁免多久</td><td>□</td></tr>
-      <tr><td class="k">允许离开</td><td>如厕、取料等短时离开的豁免方式：按钮、时段、次数限额</td><td>□</td></tr>
-      <tr><td class="k">多人岗位</td><td>两人岗走掉一人算不算离岗，按几个人计</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box warn"><span class="lab">注意</span>离岗规则里最容易出争议的是「换班」和「允许离开」。这两条在合同里必须写死，否则验收时每天都在解释为什么报警。</div>
-
-  <h3>2.3 边界情形与例外</h3>
-  <p><b>本节要定的事：</b>每种不理想条件怎么处理，是检测、降级，还是直接排除。</p>
-  <table>
-    <thead><tr><th style="width:24%">情形</th><th style="width:64%">处理方式</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">遮挡</td><td>设备、货物、立柱挡住人体或头部时怎么判，判不了怎么办</td><td>□</td></tr>
-      <tr><td class="k">夜间与低照</td><td>补光、红外还是不做，红外下识别能力要如实说明</td><td>□</td></tr>
-      <tr><td class="k">逆光与强光</td><td>逆光点位是否调整安装角度，不调整则列入已知限制</td><td>□</td></tr>
-      <tr><td class="k">雨雪雾</td><td>恶劣天气下的容错策略与告警抑制方式</td><td>□</td></tr>
-      <tr><td class="k">多人重叠</td><td>密集人流时如何避免漏判与误关联</td><td>□</td></tr>
-      <tr><td class="k">镜头异常</td><td>脏污、偏移、被遮挡时是否产生设备类告警</td><td>□</td></tr>
-      <tr><td class="k">设备离线</td><td>离线期间算不算漏检，如何记录与补报</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>每条例外都有「检测 / 降级 / 排除」三个去向中的一个，不留空。</div>
-
-  <h3>2.4 指标定义与计算口径</h3>
-  <p><b>本节要定的事：</b>每个指标怎么算、用什么数据算，避免甲乙双方各算各的。</p>
-  <table>
-    <thead><tr><th style="width:24%">指标</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">召回率</td><td>真实事件中被检出的比例，测试集怎么来、标注谁负责</td><td>□</td></tr>
-      <tr><td class="k">误报率</td><td>按路/天还是按班/岗统计，人工复核如何认定为误报</td><td>□</td></tr>
-      <tr><td class="k">响应时间</td><td>从哪一刻计时到哪一刻结束，取第几次测试的平均或最大值</td><td>□</td></tr>
-      <tr><td class="k">在线率</td><td>统计周期、离线判定阈值、计划停机是否扣除</td><td>□</td></tr>
-      <tr><td class="k">可用率</td><td>平台可访问的判定方式与统计周期</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>任意一个指标，甲乙双方各自用同一份数据算，结果一致。</div>
-
-  <h3>2.5 规则变更控制</h3>
-  <p><b>本节要定的事：</b>规则不是一次定死的，要先定好怎么改。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">提出与审批</td><td>谁可以提变更、谁签字生效、书面临时单格式</td><td>□</td></tr>
-      <tr><td class="k">变更方式</td><td>哪些改动在平台配置即可，哪些必须重新训练或改代码</td><td>□</td></tr>
-      <tr><td class="k">生效与回滚</td><td>变更后多久生效、如何回滚、是否保留旧版本；版本号、变更人在平台哪里查</td><td>□</td></tr>
-      <tr><td class="k">回归验证</td><td>变更后用什么样本回归、回归不通过怎么处理</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>甲方改一个阈值，能自己做完、留痕、必要时退回上一版。</div>
-</section>
-
-<!-- ================= 3 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">3</span>总体设计</h2>
-
-  <div class="lead">
-    本章产出：一张系统架构图、一张数据流时序、一份部署形态选型理由、一段扩展预留说明。本章只回答「分几块、怎么连、放在哪」，不写具体型号。
-  </div>
-
-  <h3>3.1 分层与职责边界</h3>
-  <p><b>本节要定的事：</b>每一层负责什么、不负责什么，边界在哪。</p>
-  <table>
-    <thead><tr><th style="width:24%">层</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">采集层</td><td>只负责成像与传输，是否承担编码、是否本地缓存</td><td>□</td></tr>
-      <tr><td class="k">推理层</td><td>只负责出检测结果，是否做跟踪、是否做像素级处理</td><td>□</td></tr>
-      <tr><td class="k">规则层</td><td>只负责判定与去重，是否做告警升级</td><td>□</td></tr>
-      <tr><td class="k">平台层</td><td>只负责存储、推送、统计，是否做视频转发</td><td>□</td></tr>
-      <tr><td class="k">处置层</td><td>只负责人的动作与结果回填，是否影响考核数据</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>任一层被替换时，其他层不需要改代码，最多改配置。</div>
-
-  <h3>3.2 系统架构图</h3>
-  <p><b>本节要定的事：</b>画出块与箭头，标清哪些设备在厂区、哪些在机房、哪些在外部。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">图的内容</td><td>摄像机、交换机、边缘设备、平台服务器、客户端与对外接口</td><td>□</td></tr>
-      <tr><td class="k">物理位置</td><td>每个块落在哪个位置：现场立杆、弱电间、机房、外部网络</td><td>□</td></tr>
-      <tr><td class="k">数据边界</td><td>哪些数据不出园区，哪些要出，出多少</td><td>□</td></tr>
-      <tr><td class="k">图幅与格式</td><td>A3 横版还是 A4，随方案交付还是单独出图</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>甲方网络管理员只看这张图就能判断需要开哪些端口、拉几根线。</div>
-
-  <h3>3.3 数据流与时序</h3>
-  <p><b>本节要定的事：</b>一跳一跳走完，每跳的数据形态、时延预算和失败重试。</p>
-  <table>
-    <thead><tr><th style="width:24%">跳</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">帧 → 检测</td><td>抽帧频率、单帧推理耗时、丢帧策略</td><td>□</td></tr>
-      <tr><td class="k">检测 → 事件</td><td>多少帧确认、跨帧关联方式、事件结构字段</td><td>□</td></tr>
-      <tr><td class="k">事件 → 平台</td><td>传输协议、断网缓存、补传机制</td><td>□</td></tr>
-      <tr><td class="k">平台 → 处置</td><td>推送通道、到达确认、超时升级</td><td>□</td></tr>
-      <tr><td class="k">时延预算</td><td>每跳允许的耗时，加总不超过目标响应时间</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>时延预算各项加起来，与第 1 章承诺的响应时间对得上。</div>
-
-  <h3>3.4 部署形态选型</h3>
-  <p><b>本节要定的事：</b>全边缘、全中心还是混合，选一个并写明理由。</p>
-  <table>
-    <thead><tr><th style="width:24%">方案</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">全边缘</td><td>每台设备带几路、投资、带宽、运维难度的评估结果</td><td>□</td></tr>
-      <tr><td class="k">集中式</td><td>中心服务器算力、视频汇聚带宽、单点故障风险</td><td>□</td></tr>
-      <tr><td class="k">混合式</td><td>哪些点位就近处理、哪些集中处理，分界依据</td><td>□</td></tr>
-      <tr><td class="k">选型结论</td><td>选哪个、为什么，不选的方案各有什么硬伤</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>选型理由里至少有一条是带宽或运维成本，不能只说「先进」。</div>
-
-  <h3>3.5 扩展与冗余</h3>
-  <p><b>本节要定的事：</b>以后加算法、加点位、坏一台设备时怎么办。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">算力余量</td><td>当前占用多少、留多少余量、余量用来接什么</td><td>□</td></tr>
-      <tr><td class="k">新增算法</td><td>接入方式：换模型、加实例还是加设备</td><td>□</td></tr>
-      <tr><td class="k">新增点位</td><td>交换机端口、供电、算力三处是否还有空位</td><td>□</td></tr>
-      <tr><td class="k">单点故障</td><td>平台、交换机、边缘设备各自坏掉一台的影响与兜底</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>能明确回答「再加 20 路要不要换设备」。</div>
-</section>
-
-<!-- ================= 4 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">4</span>前端点位设计</h2>
-
-  <div class="lead">
-    本章产出：点位清单、像素核算表、摄像机选型参数、供电与网络方案。这章决定镜头和立杆，一旦施工就不好改，所以要先算清楚再下单。
-  </div>
-
-  <h3>4.1 布点原则</h3>
-  <p><b>本节要定的事：</b>每个点位看什么、怎么装才看得清。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">看什么</td><td>作业面、通道出入口、固定岗位，各有不同的取景要求</td><td>□</td></tr>
-      <tr><td class="k">安装高度</td><td>室内外分别的常用高度范围及理由</td><td>□</td></tr>
-      <tr><td class="k">俯角</td><td>俯视角度对头部可见性的影响，过陡过平各有什么问题</td><td>□</td></tr>
-      <tr><td class="k">朝向</td><td>避开窗户、门口、灯光直射的方向约定</td><td>□</td></tr>
-      <tr><td class="k">遮挡</td><td>货架、行车、管道对视线的影响，如何在图上标出盲区</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>每条原则都能反推到具体点位的安装参数，不是泛泛而谈。</div>
-
-  <h3>4.2 点位清单</h3>
-  <p><b>本节要定的事：</b>把每个点位写成一行，能直接拿去下单和施工。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">编号规则</td><td>区域码 + 序号，便于与平台、图纸、验收表对齐</td><td>□</td></tr>
-      <tr><td class="k">区域与用途</td><td>所属区域、用于安全帽还是离岗、是否复用同一路</td><td>□</td></tr>
-      <tr><td class="k">安装位置</td><td>具体立杆/墙面、高度、朝向</td><td>□</td></tr>
-      <tr><td class="k">镜头与距离</td><td>焦距、到目标区的距离、覆盖宽度</td><td>□</td></tr>
-      <tr><td class="k">合计核对</td><td>各路数量与第 1 章目标、第 12 章概算三处数字一致</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>清单行数、点位图标记数、报价表路数三者能一一对上。</div>
-
-  <h3>4.3 像素核算</h3>
-  <p><b>本节要定的事：</b>目标物在画面里至少占多少像素才判得准，每个点位逐一核算。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">目标尺寸</td><td>人头宽高的取值依据，按成年人还是按最不利情形</td><td>□</td></tr>
-      <tr><td class="k">传感器参数</td><td>像元尺寸、分辨率、靶面，来自选定型号的数据手册</td><td>□</td></tr>
-      <tr><td class="k">核算公式</td><td>按焦距、距离、像元、目标尺寸写出公式，并给一个算例</td><td>□</td></tr>
-      <tr><td class="k">逐点结果</td><td>每个点位的计算像素值，与门槛对照，不达标的怎么处理</td><td>□</td></tr>
-      <tr><td class="k">门槛取值</td><td>判定所需的最小像素，给出理由，不用拍脑袋的数</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box warn"><span class="lab">注意</span>这一节是整套方案的地基。像素不够，后面模型再好也看不出来；先把每个点算过，再谈算法选型。</div>
-
-  <h3>4.4 摄像机选型</h3>
-  <p><b>本节要定的事：</b>每个点位的摄像机参数要求，不是笼统写「高清」。</p>
-  <table>
-    <thead><tr><th style="width:24%">参数</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">分辨率与帧率</td><td>按像素核算结果反推，写明最低要求</td><td>□</td></tr>
-      <tr><td class="k">镜头</td><td>定焦还是变焦、焦距范围、光圈</td><td>□</td></tr>
-      <tr><td class="k">宽动态</td><td>逆光点位是否必需，指标怎么提</td><td>□</td></tr>
-      <tr><td class="k">低照与红外</td><td>夜间是否要求识别，红外补光距离</td><td>□</td></tr>
-      <tr><td class="k">防护与供电</td><td>防护等级、工作温度、PoE 标准</td><td>□</td></tr>
-      <tr><td class="k">编码与协议</td><td>编码格式、码率上限、是否支持标准接入协议</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>拿这张参数表可以直接询价，供应商不需要再问一遍需求。</div>
-
-  <h3>4.5 供电与网络</h3>
-  <p><b>本节要定的事：</b>电从哪来、线怎么走、带宽够不够。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">交换机</td><td>位置、台数、端口数、PoE 总功率预算</td><td>□</td></tr>
-      <tr><td class="k">传输距离</td><td>超过限制的点位如何解决（光纤、中继、就近弱电间）</td><td>□</td></tr>
-      <tr><td class="k">线缆</td><td>室内外线型、防水接头、桥架与穿管要求</td><td>□</td></tr>
-      <tr><td class="k">网络划分</td><td>是否独立 VLAN、与办公网隔离方式、端口开放清单</td><td>□</td></tr>
-      <tr><td class="k">防雷接地</td><td>室外立杆接地电阻、浪涌保护器配置</td><td>□</td></tr>
-      <tr><td class="k">备电</td><td>UPS 覆盖哪些设备、续航时长目标</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>弱电间到每个点位的走线路径在图上能画出来，长度不超限。</div>
-</section>
-
-<!-- ================= 5 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">5</span>算法设计</h2>
-
-  <div class="lead">
-    本章产出：模型选型、两个场景的判定逻辑、数据与训练方案、算力核算。输入是第 2 章规则与第 4 章像素结论。
-  </div>
-
-  <h3>5.1 模型选型</h3>
-  <p><b>本节要定的事：</b>用多大模型、导出成什么格式、为什么。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">规模对比</td><td>n / s / m 三档的参数量、算力、预期精度与帧率，用同一份验证集比</td><td>□</td></tr>
-      <tr><td class="k">输入尺寸</td><td>训练与推理分辨率，与 4.3 的像素门槛对应</td><td>□</td></tr>
-      <tr><td class="k">导出格式</td><td>ONNX / OpenVINO / TensorRT 等，按目标硬件选择并说明理由</td><td>□</td></tr>
-      <tr><td class="k">选型结论</td><td>最终选哪一档，精度与算力的取舍点在哪</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>选型结论有验证数据支撑，不是「越大越准」。</div>
-
-  <h3>5.2 安全帽检测实现</h3>
-  <p><b>本节要定的事：</b>模型输出什么，怎么把输出变成「未佩戴」。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">类别定义</td><td>人、头、安全帽各几类，是否区分颜色，类别名与标注规范一致</td><td>□</td></tr>
-      <tr><td class="k">关联规则</td><td>帽框与人头框怎么配：位置关系、重叠度门槛、一对多时怎么取</td><td>□</td></tr>
-      <tr><td class="k">判定逻辑</td><td>写成伪代码：从检测结果到违规事件的完整判断步骤</td><td>□</td></tr>
-      <tr><td class="k">输出结构</td><td>事件字段：时间、点位、框坐标、置信度、证据图路径</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>开发照着这节写代码，不需要再问判定细节。</div>
-
-  <h3>5.3 离岗检测实现</h3>
-  <p><b>本节要定的事：</b>人怎么跟、状态怎么记、什么时候发事件。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">跟踪方式</td><td>用哪种跟踪算法、跟踪 ID 在多长时间内保持</td><td>□</td></tr>
-      <tr><td class="k">状态机</td><td>在岗、离开计时、事件成立、恢复，各状态与切换条件</td><td>□</td></tr>
-      <tr><td class="k">ID 丢失</td><td>短暂丢检怎么补、真离开怎么确认，避免一抖就报</td><td>□</td></tr>
-      <tr><td class="k">阈值配置</td><td>离岗时长按岗位可配，配置项在平台哪里改</td><td>□</td></tr>
-      <tr><td class="k">多人岗位</td><td>计数逻辑与第 2.2 节规则的对应关系</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>画一张状态转移图，能覆盖换班、短时离开、设备离线三种情况。</div>
-
-  <h3>5.4 数据与训练</h3>
-  <p><b>本节要定的事：</b>训练数据从哪来、标多少、怎么评估。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">数据来源</td><td>现场实拍、甲方历史录像、公开数据集各占多少</td><td>□</td></tr>
-      <tr><td class="k">标注量与规范</td><td>各类别图片数、框的绘制边界规则、谁验收标注质量</td><td>□</td></tr>
-      <tr><td class="k">场景覆盖</td><td>日夜、远近、遮挡、密集人流各占比例</td><td>□</td></tr>
-      <tr><td class="k">增强策略</td><td>用哪些增强、强度上限，避免破坏判定特征</td><td>□</td></tr>
-      <tr><td class="k">划分与评估</td><td>训练/验证/测试怎么分，指标与第 2.4 节口径一致</td><td>□</td></tr>
-      <tr><td class="k">误报回流</td><td>现场误报如何收集、多久迭代一次模型</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>有一份可复现的训练记录：数据版本、参数、指标、模型文件。</div>
-
-  <h3>5.5 边缘部署与性能</h3>
-  <p><b>本节要定的事：</b>一台设备带几路、每路多少帧、断电断网怎么办。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">抽帧频率</td><td>常规多少帧、事件后是否升温，依据是什么</td><td>□</td></tr>
-      <tr><td class="k">单路算力</td><td>单帧推理耗时、单路 CPU/GPU 占用</td><td>□</td></tr>
-      <tr><td class="k">每盒路数</td><td>按算力核算出的路数，并留出余量</td><td>□</td></tr>
-      <tr><td class="k">量化与加速</td><td>是否量化、精度损失怎么评估、回退方案</td><td>□</td></tr>
-      <tr><td class="k">断网策略</td><td>本地缓存多久、恢复后怎么补传、补传是否去重</td><td>□</td></tr>
-      <tr><td class="k">升级方式</td><td>模型与程序怎么远程升级、失败怎么回滚</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>算力核算表里，单盒路数乘盒数不小于点位总数，并留有指定余量。</div>
-</section>
-
-<!-- ================= 6 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">6</span>平台设计</h2>
-
-  <div class="lead">
-    本章产出：功能清单、处置流程、报表目录、接口清单。平台的价值不在功能多，在于每条告警都有人接、有结果回填。
-  </div>
-
-  <h3>6.1 功能清单</h3>
-  <p><b>本节要定的事：</b>平台到底要有哪些功能，哪些由甲方已有系统提供。</p>
-  <table>
-    <thead><tr><th style="width:24%">功能</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">实时告警</td><td>展示形式、刷新频率、是否要求声音与置顶</td><td>□</td></tr>
-      <tr><td class="k">事件检索</td><td>检索维度、证据图与短视频的回放方式、保留期</td><td>□</td></tr>
-      <tr><td class="k">规则配置</td><td>区域绘制、阈值调整、生效时间，谁能改</td><td>□</td></tr>
-      <tr><td class="k">设备管理</td><td>在线状态、通道绑定、离线告警</td><td>□</td></tr>
-      <tr><td class="k">账号权限</td><td>角色划分、数据可见范围、操作留痕</td><td>□</td></tr>
-      <tr><td class="k">移动端</td><td>是否需要手机接警，用小程序、App 还是短信</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>每条功能都能对应到一个使用角色和一段使用场景。</div>
-
-  <h3>6.2 处置流程</h3>
-  <p><b>本节要定的事：</b>告警产生后每一步谁做、限时多久、超时怎么办。</p>
-  <table>
-    <thead><tr><th style="width:24%">环节</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">推送</td><td>推给谁、用什么渠道、是否分级</td><td>□</td></tr>
-      <tr><td class="k">认领</td><td>多久未认领算超时、超时后转给谁</td><td>□</td></tr>
-      <tr><td class="k">现场核实</td><td>核实方式、需要回填哪些内容（照片、说明）</td><td>□</td></tr>
-      <tr><td class="k">处理与关闭</td><td>处理时限、关闭条件、谁有权关闭</td><td>□</td></tr>
-      <tr><td class="k">误报标记</td><td>谁判定误报、误报数据回流给谁</td><td>□</td></tr>
-      <tr><td class="k">升级规则</td><td>重复违规、关键岗位离岗是否升级到管理层</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box warn"><span class="lab">注意</span>只报警不闭环，三个月后没人再看告警。处置流程要写进合同，包括谁值班、多久响应。</div>
-
-  <h3>6.3 报表</h3>
-  <p><b>本节要定的事：</b>出哪些报表、给谁看、用来做什么。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">报表目录</td><td>报表名称、统计维度、周期</td><td>□</td></tr>
-      <tr><td class="k">接收对象</td><td>班组长、安全科、厂领导各自看哪张</td><td>□</td></tr>
-      <tr><td class="k">考核挂钩</td><td>哪些数据进入考核，口径与第 2.4 节一致</td><td>□</td></tr>
-      <tr><td class="k">导出方式</td><td>页面查看、Excel 导出、定时邮件</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>每张报表都能说清「谁在什么会上用它」。说不清的报表不做。</div>
-
-  <h3>6.4 接口</h3>
-  <p><b>本节要定的事：</b>和哪些系统对接、怎么对、谁提供文档。</p>
-  <table>
-    <thead><tr><th style="width:24%">对接对象</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">视频平台</td><td>取流方式、协议、是否需要级联</td><td>□</td></tr>
-      <tr><td class="k">门禁/考勤</td><td>是否需要人员信息、以什么字段关联</td><td>□</td></tr>
-      <tr><td class="k">上级监管平台</td><td>上报字段、频率、网络通道</td><td>□</td></tr>
-      <tr><td class="k">消息通道</td><td>短信、企业微信或广播，用户名下发的凭据管理</td><td>□</td></tr>
-      <tr><td class="k">接口文档</td><td>由谁提供、什么版本、变更怎么通知</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>每个对接点都有明确的对方负责人和联调时间窗口。</div>
-</section>
-
-<!-- ================= 7 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">7</span>施工组织</h2>
-
-  <div class="lead">
-    本章产出：施工工艺标准、施工顺序、质量与安全检查表。这章写给施工队看，每一条都要能现场执行。
-  </div>
-
-  <h3>7.1 施工准备</h3>
-  <p><b>本节要定的事：</b>进场前必须拿到什么、确认什么。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">现场勘察</td><td>勘察记录表、拍照留档、与图纸的差异说明</td><td>□</td></tr>
-      <tr><td class="k">图纸</td><td>点位图、布线图、系统图，谁出图谁审核</td><td>□</td></tr>
-      <tr><td class="k">进场手续</td><td>施工许可、人员证件、安全交底、动火与高空作业审批</td><td>□</td></tr>
-      <tr><td class="k">材料检验</td><td>到货清单、型号核对、序列号登记</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>开工前图纸与现场一致，差异已书面确认。</div>
-
-  <h3>7.2 施工工艺</h3>
-  <p><b>本节要定的事：</b>每个工序怎么做算合格。</p>
-  <table>
-    <thead><tr><th style="width:24%">工序</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">立杆基础</td><td>基础尺寸、混凝土标号、养护时间、地脚螺栓</td><td>□</td></tr>
-      <tr><td class="k">设备安装</td><td>安装高度、支架固定方式、防水处理</td><td>□</td></tr>
-      <tr><td class="k">线缆敷设</td><td>桥架、穿管、弯曲半径、预留长度、标识规则</td><td>□</td></tr>
-      <tr><td class="k">接头与机柜</td><td>防水接头做法、机柜整理、跳线管理</td><td>□</td></tr>
-      <tr><td class="k">接地</td><td>接地电阻上限、等电位连接、浪涌保护器安装</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>工艺要求具体到数值和做法，不出现「规范施工」这类空话。</div>
-
-  <h3>7.3 施工顺序</h3>
-  <p><b>本节要定的事：</b>先后顺序和每一阶段的前置条件。</p>
-  <table>
-    <thead><tr><th style="width:24%">阶段</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">网络先行</td><td>交换机上架、链路打通、VLAN 与端口配置完成</td><td>□</td></tr>
-      <tr><td class="k">土建与立杆</td><td>基础施工、养护、立杆，受天气影响如何排期</td><td>□</td></tr>
-      <tr><td class="k">布线与设备</td><td>拉线、装设备、通电自检</td><td>□</td></tr>
-      <tr><td class="k">调试与试运行</td><td>取流、画区域、调阈值、连续试运行天数</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>每个阶段的开始条件写清楚，不靠「到时候看」。</div>
-
-  <h3>7.4 质量与安全</h3>
-  <p><b>本节要定的事：</b>怎么验收工序、怎么保证不出安全事故。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">隐蔽工程</td><td>哪些部位要拍照验收、验收单谁签</td><td>□</td></tr>
-      <tr><td class="k">测试记录</td><td>通断、链路、供电、图像质量的测试表</td><td>□</td></tr>
-      <tr><td class="k">安全措施</td><td>高空作业、临时用电、交叉作业的管控要求</td><td>□</td></tr>
-      <tr><td class="k">文明施工</td><td>材料堆放、废料清运、对生产的干扰控制</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>质量检查表能逐项打勾，且每项有对应证据。</div>
-</section>
-
-<!-- ================= 8 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">8</span>项目组织与实施</h2>
-
-  <div class="lead">
-    本章产出：分工表、进度计划、里程碑、变更流程、风险清单、沟通机制。这章解决「谁在什么时候交什么」。
-  </div>
-
-  <h3>8.1 组织架构</h3>
-  <p><b>本节要定的事：</b>甲乙双方各谁负责、找谁拍板。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">乙方角色</td><td>项目经理、算法、平台、施工、售后的负责人与人数</td><td>□</td></tr>
-      <tr><td class="k">甲方角色</td><td>项目对接人、安全科、信息部门、生产部门的配合人</td><td>□</td></tr>
-      <tr><td class="k">决策机制</td><td>谁签字生效、争议怎么升级</td><td>□</td></tr>
-      <tr><td class="k">例会</td><td>频率、参与人、输出纪要</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>任何一件事都能找到唯一责任人，不出现「共同负责」。</div>
-
-  <h3>8.2 进度计划</h3>
-  <p><b>本节要定的事：</b>几个阶段、各多少天、关键路径在哪。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">阶段划分</td><td>勘察、设计确认、备货、施工、调试、试运行、验收</td><td>□</td></tr>
-      <tr><td class="k">工期估算</td><td>每阶段工作日、可并行部分</td><td>□</td></tr>
-      <tr><td class="k">关键路径</td><td>哪些环节耽误会直接推迟投用</td><td>□</td></tr>
-      <tr><td class="k">受制条件</td><td>备货周期、甲方停产窗口、天气</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>工期与第 1 章承诺的投用日期对得上，且留出缓冲。</div>
-
-  <h3>8.3 里程碑与交付物</h3>
-  <p><b>本节要定的事：</b>每个节点交什么、怎么算通过。</p>
-  <table>
-    <thead><tr><th style="width:24%">里程碑</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">节点定义</td><td>名称、时间、判定通过的书面依据</td><td>□</td></tr>
-      <tr><td class="k">交付物</td><td>每个节点必须交出的文档、设备、账号</td><td>□</td></tr>
-      <tr><td class="k">确认方式</td><td>谁验收签字、异议期多久</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>里程碑直接对应第 12 章的付款节点。</div>
-
-  <h3>8.4 变更管理</h3>
-  <p><b>本节要定的事：</b>需求变了怎么办、钱和时间怎么调。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">变更来源</td><td>点位增减、规则调整、接口变化</td><td>□</td></tr>
-      <tr><td class="k">评估流程</td><td>谁评估影响、多久出结论</td><td>□</td></tr>
-      <tr><td class="k">计价方式</td><td>增项单价、工期顺延规则</td><td>□</td></tr>
-      <tr><td class="k">书面形式</td><td>变更单模板、双方签字</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>任何变更都有单号、有签字，不靠口头。</div>
-
-  <h3>8.5 风险清单</h3>
-  <p><b>本节要定的事：</b>哪些事可能让项目失败，各怎么防。</p>
-  <table>
-    <thead><tr><th style="width:24%">风险类别</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">技术风险</td><td>像素不足、场景复杂、夜间效果差</td><td>□</td></tr>
-      <tr><td class="k">进度风险</td><td>备货延迟、停产窗口不确定</td><td>□</td></tr>
-      <tr><td class="k">接口风险</td><td>第三方系统不配合、文档缺失</td><td>□</td></tr>
-      <tr><td class="k">使用风险</td><td>告警无人处理、规则频繁变更</td><td>□</td></tr>
-      <tr><td class="k">应对措施</td><td>每项风险的预防动作与责任归属</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>每条风险都有对应措施和责任人，不只列现象。</div>
-
-  <h3>8.6 沟通与报告机制</h3>
-  <p><b>本节要定的事：</b>信息怎么传，避免信息只在某个人手里。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">周报</td><td>内容、提交时间、接收人</td><td>□</td></tr>
-      <tr><td class="k">问题升级</td><td>多久未解决升级一级、升级到谁</td><td>□</td></tr>
-      <tr><td class="k">文档归档</td><td>图纸、纪要、验收单存在哪、谁能取</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>项目进行中任何一方换人，接手的人能靠归档资料继续推进。</div>
-</section>
-
-<!-- ================= 9 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">9</span>培训与交付</h2>
-
-  <div class="lead">
-    本章产出：培训课时表、交付物清单。培训的对象不只是平台管理员，还有值班员和安全科。
-  </div>
-
-  <h3>9.1 培训安排</h3>
-  <p><b>本节要定的事：</b>给谁讲、讲多久、怎么算学会。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">培训对象</td><td>值班员、班组长、安全科、信息管理员，各几人</td><td>□</td></tr>
-      <tr><td class="k">课程与课时</td><td>每类对象的课程内容、课时、实操比例</td><td>□</td></tr>
-      <tr><td class="k">考核方式</td><td>笔试、实操或跟班，不合格怎么办</td><td>□</td></tr>
-      <tr><td class="k">培训材料</td><td>讲义、操作手册、短视频，谁编写</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>甲方人员能在不看说明书的情况下完成一次完整的告警处置。</div>
-
-  <h3>9.2 交付物清单</h3>
-  <p><b>本节要定的事：</b>最后到底交出哪些东西。</p>
-  <table>
-    <thead><tr><th style="width:24%">类别</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">文档</td><td>方案、图纸、手册、验收报告、竣工资料</td><td>□</td></tr>
-      <tr><td class="k">账号与权限</td><td>平台账号、设备密码、运维账号的交接方式</td><td>□</td></tr>
-      <tr><td class="k">软件资产</td><td>模型文件、程序包、升级包、许可证</td><td>□</td></tr>
-      <tr><td class="k">硬件备件</td><td>备机、备件清单与存放地点</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>清单逐项有实物或有电子文件，且现场能打开。</div>
-</section>
-
-<!-- ================= 10 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">10</span>测试与验收</h2>
-
-  <div class="lead">
-    本章产出：测试流程、功能验收用例、性能测试方案。所有判定标准必须来自第 2 章的规则和第 1 章的目标。
-  </div>
-
-  <h3>10.1 测试流程</h3>
-  <p><b>本节要定的事：</b>分几个阶段测、每阶段测什么。</p>
-  <table>
-    <thead><tr><th style="width:24%">阶段</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">单点测试</td><td>单路取流、单点判定、误报观察</td><td>□</td></tr>
-      <tr><td class="k">联调测试</td><td>多点并发、平台推送、处置闭环</td><td>□</td></tr>
-      <tr><td class="k">试运行</td><td>连续运行天数、期间统计口径</td><td>□</td></tr>
-      <tr><td class="k">问题整改</td><td>问题分级、整改时限、复测方式</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>每个阶段都有退出条件，不达条件不进入下一阶段。</div>
-
-  <h3>10.2 功能验收用例</h3>
-  <p><b>本节要定的事：</b>每条规则至少一个正例、一个反例、一个边界例。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">用例来源</td><td>逐条对应第 2 章判定规则，编号可追溯</td><td>□</td></tr>
-      <tr><td class="k">正例</td><td>应报的事件，检测到了算通过</td><td>□</td></tr>
-      <tr><td class="k">反例</td><td>不应报的情形，报了算失败</td><td>□</td></tr>
-      <tr><td class="k">边界例</td><td>持续时间临界、像素临界、遮挡临界</td><td>□</td></tr>
-      <tr><td class="k">执行记录</td><td>执行人、时间、结果、证据截图</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>用例表覆盖全部判定条款，没有遗漏项。</div>
-
-  <h3>10.3 性能测试</h3>
-  <p><b>本节要定的事：</b>怎么证明响应时间、在线率、并发能力达标。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">响应时间</td><td>测试方法、采样次数、判定取平均还是最大值</td><td>□</td></tr>
-      <tr><td class="k">并发能力</td><td>同时事件数、平台承载上限</td><td>□</td></tr>
-      <tr><td class="k">长稳运行</td><td>连续运行时长、内存与磁盘增长观察</td><td>□</td></tr>
-      <tr><td class="k">故障演练</td><td>断网、断电、单台设备故障的表现与恢复</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>性能结论有原始记录，可复算。</div>
-</section>
-
-<!-- ================= 11 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">11</span>售后与质量保证</h2>
-
-  <div class="lead">
-    本章产出：质保范围、服务等级、运维分工。这章决定两年内出问题谁来修、多久修好。
-  </div>
-
-  <h3>11.1 质保范围</h3>
-  <p><b>本节要定的事：</b>保什么、不保什么、保多久。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">质保期</td><td>整体与分项（设备、软件、施工）的期限</td><td>□</td></tr>
-      <tr><td class="k">保修范围</td><td>设备故障、软件缺陷、施工质量分别怎么保</td><td>□</td></tr>
-      <tr><td class="k">不保情形</td><td>人为损坏、自然灾害、擅自改配置</td><td>□</td></tr>
-      <tr><td class="k">模型迭代</td><td>质保期内是否含规则调整与模型优化，几次</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>「不保情形」写得足够具体，避免事后扯皮。</div>
-
-  <h3>11.2 服务等级</h3>
-  <p><b>本节要定的事：</b>响应多快、修多久、怎么计违约。</p>
-  <table>
-    <thead><tr><th style="width:24%">级别</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">响应时间</td><td>电话响应、远程接入、到场时间的承诺值</td><td>□</td></tr>
-      <tr><td class="k">恢复时间</td><td>不同故障等级的修复时限</td><td>□</td></tr>
-      <tr><td class="k">服务窗口</td><td>7×24 还是工作时间，节假日怎么办</td><td>□</td></tr>
-      <tr><td class="k">违约处理</td><td>未达标的补偿方式</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>SLA 可被客观计时核实，不出现「尽快」。</div>
-
-  <h3>11.3 运维分工</h3>
-  <p><b>本节要定的事：</b>日常谁看、坏了谁修、备件谁出。</p>
-  <table>
-    <thead><tr><th style="width:24%">事项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">日常巡检</td><td>甲方做什么（看在线、清告警），频率</td><td>□</td></tr>
-      <tr><td class="k">厂家职责</td><td>远程维护、上门范围、备件更换</td><td>□</td></tr>
-      <tr><td class="k">备件</td><td>易损件清单、库存地点、更换流程</td><td>□</td></tr>
-      <tr><td class="k">记录</td><td>运维工单与故障台账的格式</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>每项工作只有一方负责，交接处有书面约定。</div>
-</section>
-
-<!-- ================= 12 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">12</span>投资概算</h2>
-
-  <div class="lead">
-    本章产出：总概算表、单价明细、概算说明、付款计划、甲方配合事项。数字必须与第 4、5 章的路数和设备清单一一对应。
-  </div>
-
-  <h3>12.1 总概算</h3>
-  <p><b>本节要定的事：</b>钱分几大类、各占多少、为什么。</p>
-  <table>
-    <thead><tr><th style="width:24%">费用类别</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">前端设备</td><td>摄像机、支架、立杆、电源等</td><td>□</td></tr>
-      <tr><td class="k">边缘与算力</td><td>边缘设备及其配件</td><td>□</td></tr>
-      <tr><td class="k">网络与传输</td><td>交换机、光纤、线缆、机柜</td><td>□</td></tr>
-      <tr><td class="k">平台与软件</td><td>平台授权、算法授权、部署实施</td><td>□</td></tr>
-      <tr><td class="k">施工与调试</td><td>人工、机械、辅材、调试</td><td>□</td></tr>
-      <tr><td class="k">其他</td><td>设计、培训、质保、税金、预备费</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>各类加总等于总投资上限，且每类都能被 12.2 的明细支撑。</div>
-
-  <h3>12.2 设备与单价明细</h3>
-  <p><b>本节要定的事：</b>每一项买什么、单价多少、数量怎么来的。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">设备明细</td><td>名称、规格、单位、数量、单价、合价</td><td>□</td></tr>
-      <tr><td class="k">数量来源</td><td>与点位清单、每盒路数、端口数的对应关系</td><td>□</td></tr>
-      <tr><td class="k">单价依据</td><td>询价单、历史合同或市场价，注明口径</td><td>□</td></tr>
-      <tr><td class="k">税费与运保</td><td>是否含税、含运费与安装辅材</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>任取一行，都能说清「为什么是这个数量」。</div>
-
-  <h3>12.3 概算说明</h3>
-  <p><b>本节要定的事：</b>哪些费用不含在内，避免后期追加。</p>
-  <table>
-    <thead><tr><th style="width:24%">填写项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">不含项</td><td>土建改造、电力增容、机房改造等是否另计</td><td>□</td></tr>
-      <tr><td class="k">价格有效期</td><td>报价有效期与调价机制</td><td>□</td></tr>
-      <tr><td class="k">前提条件</td><td>该概算成立的前提（点位数量、停产窗口等）</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>甲方不会在验收时发现还有未报价的必做项。</div>
-
-  <h3>12.4 付款计划</h3>
-  <p><b>本节要定的事：</b>什么时候付多少、挂在哪两个节点上。</p>
-  <table>
-    <thead><tr><th style="width:24%">节点</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">预付款</td><td>比例与支付条件</td><td>□</td></tr>
-      <tr><td class="k">进度款</td><td>比例、对应里程碑、需要提交的材料</td><td>□</td></tr>
-      <tr><td class="k">验收款</td><td>比例与验收报告要求</td><td>□</td></tr>
-      <tr><td class="k">质保金</td><td>比例、退还时间与条件</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>付款节点与 8.3 的里程碑完全对应。</div>
-
-  <h3>12.5 甲方配合事项</h3>
-  <p><b>本节要定的事：</b>哪些事必须甲方做，做晚了会影响什么。</p>
-  <table>
-    <thead><tr><th style="width:24%">事项</th><th style="width:69%">需要给出的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">现场条件</td><td>供电接入点、弱电间钥匙、登高配合</td><td>□</td></tr>
-      <tr><td class="k">停产窗口</td><td>可施工时段与调整提前通知期</td><td>□</td></tr>
-      <tr><td class="k">人员配合</td><td>岗位确认人、区域画定人、值班安排</td><td>□</td></tr>
-      <tr><td class="k">第三方协调</td><td>原监控厂家、网络运维、上级平台的配合</td><td>□</td></tr>
-    </tbody>
-  </table>
-  <div class="box"><span class="lab">完成判据</span>每项配合都写明「甲方谁做、什么时候做、不做会推迟什么」。</div>
-</section>
-
-<!-- ================= 附录 ================= -->
-<section class="chapter">
-  <h2 class="sec"><span class="num">A</span>附录</h2>
-
-  <div class="lead">
-    附录用于承载正文不宜展开的表单，随方案一起交付，也可单独打印使用。
-  </div>
-
-  <h3>A.1 设备清单模板</h3>
-  <p>按实际选型填写，数量与点位清单、概算表保持一致。</p>
-  <table>
-    <thead><tr><th style="width:6%">序号</th><th style="width:20%">设备名称</th><th style="width:26%">规格要求</th><th style="width:8%">单位</th><th style="width:8%">数量</th><th style="width:12%">单价（元）</th><th style="width:12%">合价（元）</th><th>备注</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-      <tr><td>2</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-      <tr><td>3</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-      <tr><td>4</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-      <tr><td>5</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-      <tr><td>6</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-      <tr><td>7</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-      <tr><td>8</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-    </tbody>
-  </table>
-
-  <h3>A.2 点位清单模板</h3>
-  <p>一行一个点位，编号与图纸、平台通道、验收表统一。</p>
-  <table>
-    <thead><tr><th style="width:10%">编号</th><th style="width:14%">区域</th><th style="width:12%">用途</th><th style="width:16%">安装位置</th><th style="width:8%">高度(m)</th><th style="width:8%">镜头(mm)</th><th style="width:10%">距离(m)</th><th style="width:12%">人头像素</th><th>备注</th></tr></thead>
-    <tbody>
-      <tr><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-      <tr><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-      <tr><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-      <tr><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-      <tr><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-      <tr><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
-    </tbody>
-  </table>
-
-  <h3>A.3 术语表</h3>
-  <p>术语按「一句话解释 + 在本方案里指什么」两段写，避免只抄定义。</p>
-  <table>
-    <thead><tr><th style="width:20%">术语</th><th style="width:68%">需要写清的内容</th><th>状态</th></tr></thead>
-    <tbody>
-      <tr><td class="k">检测与跟踪</td><td>模型输出框与跨帧保持 ID 的区别，本方案哪里用</td><td>□</td></tr>
-      <tr><td class="k">抽帧</td><td>为什么不逐帧推理，本方案取多少</td><td>□</td></tr>
-      <tr><td class="k">ROI</td><td>区域怎么画、谁画、改了怎么生效</td><td>□</td></tr>
-      <tr><td class="k">召回率与误报率</td><td>口径与第 2.4 节一致</td><td>□</td></tr>
-      <tr><td class="k">边缘推理</td><td>算在哪、与集中式怎么分工</td><td>□</td></tr>
-      <tr><td class="k">规则引擎</td><td>由哪些判断组成，改规则要不要重训模型</td><td>□</td></tr>
-    </tbody>
-  </table>
-</section>
-
-</body>
+      <h3>四、填写标记约定</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 14%">标记</th>
+            <th>含义</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">□</td>
+            <td>未定，需要讨论或向甲方索取</td>
+          </tr>
+          <tr>
+            <td class="k">△</td>
+            <td>已有初步意见，待现场勘察或数据核实</td>
+          </tr>
+          <tr>
+            <td class="k">√</td>
+            <td>已确认，可写入正式方案</td>
+          </tr>
+          <tr>
+            <td class="k">✕</td>
+            <td>已明确不做，需在方案中写明排除理由</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= 1 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">1</span>项目理解与建设目标</h2>
+
+      <div class="lead">
+        本章产出：一段能说服决策者的「为什么做」，加一组能用数字验收的目标值。这一章写虚了，后面所有章都会被追问。
+      </div>
+
+      <h3>1.1 现状与管理痛点</h3>
+      <p><b>本节要定的事：</b>现在靠什么管、哪里漏、漏了有什么后果。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">功能分区</td>
+            <td>列出全部区域及大致面积或楼栋，作为后面分配点位的底数</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">现有管理方式</td>
+            <td>逐区域写清：人巡（几人、几班、几次/天）、已有摄像头（台数、覆盖哪）、还是完全空白</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">事件频次</td>
+            <td>近 12 个月安全帽违规、岗位无人被发现的次数；有记录用记录，无记录给估数并注明来源</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">后果与责任</td>
+            <td>每次事件的处理方式，是否造成停工、处罚或事故，责任由谁承担</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box">
+        <span class="lab">完成判据</span>任意一个区域都能回答三个问题：谁在管、多久管一次、上一次发现问题是什么时候。
+      </div>
+
+      <h3>1.2 建设必要性</h3>
+      <p><b>本节要定的事：</b>不做会怎样，依据是哪一条。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">法规依据</td>
+            <td>标准名称与条款号，不用「国家有要求」这类泛述</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">内部制度</td>
+            <td>甲方现行的安全管理制度、考核办法文件名及对应条款</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">事故成本</td>
+            <td>一次违规或事故的直接损失、停产损失口径</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">人力成本对比</td>
+            <td>增加安全员编制与一次性建设的费用对比口径</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>每一条必要性都能被追问「依据在哪」而不用现场翻文件。</div>
+
+      <h3>1.3 建设目标</h3>
+      <p><b>本节要定的事：</b>目标必须可测，每条都写清楚衡量方式，否则无法验收。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">覆盖范围</td>
+            <td>几个区域、几个点位、几路视频；数字必须能被点位清单核对上</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">识别指标</td>
+            <td>安全帽、离岗各自的召回率与误报率目标，并写明怎么测</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">响应时限</td>
+            <td>从事件成立到告警送达的时间上限</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">管理产出</td>
+            <td>报表维度（区域/班组/岗位/时段）与用于哪项考核</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">可维护性</td>
+            <td>哪些参数由甲方自行调整、调整后多久生效、是否需要厂家到场</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box warn">
+        <span class="lab">注意</span>「准确率
+        99%」这类没有口径的数字不要写进目标。指标必须有测试集、测试方法和判定规则，否则第 10 章无法验收。
+      </div>
+
+      <h3>1.4 建设原则</h3>
+      <p><b>本节要定的事：</b>约束条件先摆明，避免方案做到一半被否。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">是否允许影响生产</td>
+            <td>施工是否需要停产、能否夜间或周末作业、可作业窗口时长</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">利旧范围</td>
+            <td>原有摄像机、网络、机房能否复用；型号、协议、供电方式清单</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">数据边界</td>
+            <td>是否允许人脸识别、视频能否出园区、留存多少天、谁能查看</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">投资与工期</td>
+            <td>金额上限、必须投用日期、验收付款节点</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">扩展预留</td>
+            <td>后续可能增加的场景（烟火、通道占用、工装识别等）</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box">
+        <span class="lab">完成判据</span>任何一条约束都能对应到方案里的具体做法，而不是只写「予以考虑」。
+      </div>
+
+      <h3>1.5 编制依据</h3>
+      <p><b>本节要定的事：</b>引用哪些标准，每条标准用在哪一章。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%">类别</th>
+            <th style="width: 52%">标准编号与名称</th>
+            <th style="width: 18%">用在哪</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">国家标准</td>
+            <td>设计与验收类标准</td>
+            <td>第 3、10 章</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">国家标准</td>
+            <td>视频监控与传输类标准</td>
+            <td>第 4、6 章</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">国家标准</td>
+            <td>个体防护与安全帽产品标准</td>
+            <td>第 2 章</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">行业/地方规定</td>
+            <td>集团或地方安全管理制度</td>
+            <td>第 1、2 章</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">防雷与电气</td>
+            <td>接地、防雷、临时用电标准</td>
+            <td>第 7 章</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box">
+        <span class="lab">完成判据</span>正文引用标准时能直接写出条款号，不出现「相关国家标准」这种模糊引用。
+      </div>
+    </section>
+
+    <!-- ================= 2 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">2</span>需求分析与判定规则</h2>
+
+      <div class="lead">
+        本章产出：一张「什么算违规」的判定表、一份例外清单、一组指标定义。这是数据标注、算法开发、现场调试和最终验收的共同依据。本章改一个字，后面几章都要跟着改，所以最先定、反复确认。
+      </div>
+
+      <h3>2.1 安全帽判定规则</h3>
+      <p><b>本节要定的事：</b>哪些人、在哪些区域、处于什么状态，算未佩戴。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">管辖区域</td>
+            <td>逐区域确认是否纳入：车间、仓库、装卸区、室外道路、办公区、门岗</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">判定对象</td>
+            <td>仅本厂员工，还是含访客、承包商；不同对象是否不同规则</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">未佩戴的口径</td>
+            <td>完全没戴、戴了没系下颚带、手拿帽子、帽子反戴，各算不算</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">帽子识别要求</td>
+            <td>是否区分颜色或工种，是否需要识别帽子类型</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">持续时间</td>
+            <td>连续多少秒才成立事件，用于过滤路过和擦边</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">像素与置信门槛</td>
+            <td>人头最小像素、最低置信度，低于门槛不判</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>拿着这张表，标注员能对同一段视频标出和别人一致的结果。</div>
+
+      <h3>2.2 离岗判定规则</h3>
+      <p><b>本节要定的事：</b>岗位怎么划、什么算在岗、离开多久算离岗、例外怎么处理。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">岗位定义</td>
+            <td>每个岗位在画面中对应的区域（多边形坐标），由谁现场确认</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">在岗判定</td>
+            <td>人在区域内、最小像素、是否要求朝向或姿态，什么条件算「在岗」</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">离岗时长</td>
+            <td>离开多少秒算离岗，是否按岗位给不同阈值</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">换班处理</td>
+            <td>交接时两人短暂都不在画面内，是否豁免、豁免多久</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">允许离开</td>
+            <td>如厕、取料等短时离开的豁免方式：按钮、时段、次数限额</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">多人岗位</td>
+            <td>两人岗走掉一人算不算离岗，按几个人计</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box warn">
+        <span class="lab">注意</span
+        >离岗规则里最容易出争议的是「换班」和「允许离开」。这两条在合同里必须写死，否则验收时每天都在解释为什么报警。
+      </div>
+
+      <h3>2.3 边界情形与例外</h3>
+      <p><b>本节要定的事：</b>每种不理想条件怎么处理，是检测、降级，还是直接排除。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">情形</th>
+            <th style="width: 64%">处理方式</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">遮挡</td>
+            <td>设备、货物、立柱挡住人体或头部时怎么判，判不了怎么办</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">夜间与低照</td>
+            <td>补光、红外还是不做，红外下识别能力要如实说明</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">逆光与强光</td>
+            <td>逆光点位是否调整安装角度，不调整则列入已知限制</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">雨雪雾</td>
+            <td>恶劣天气下的容错策略与告警抑制方式</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">多人重叠</td>
+            <td>密集人流时如何避免漏判与误关联</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">镜头异常</td>
+            <td>脏污、偏移、被遮挡时是否产生设备类告警</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">设备离线</td>
+            <td>离线期间算不算漏检，如何记录与补报</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box">
+        <span class="lab">完成判据</span>每条例外都有「检测 / 降级 / 排除」三个去向中的一个，不留空。
+      </div>
+
+      <h3>2.4 指标定义与计算口径</h3>
+      <p><b>本节要定的事：</b>每个指标怎么算、用什么数据算，避免甲乙双方各算各的。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">指标</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">召回率</td>
+            <td>真实事件中被检出的比例，测试集怎么来、标注谁负责</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">误报率</td>
+            <td>按路/天还是按班/岗统计，人工复核如何认定为误报</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">响应时间</td>
+            <td>从哪一刻计时到哪一刻结束，取第几次测试的平均或最大值</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">在线率</td>
+            <td>统计周期、离线判定阈值、计划停机是否扣除</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">可用率</td>
+            <td>平台可访问的判定方式与统计周期</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>任意一个指标，甲乙双方各自用同一份数据算，结果一致。</div>
+
+      <h3>2.5 规则变更控制</h3>
+      <p><b>本节要定的事：</b>规则不是一次定死的，要先定好怎么改。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">提出与审批</td>
+            <td>谁可以提变更、谁签字生效、书面临时单格式</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">变更方式</td>
+            <td>哪些改动在平台配置即可，哪些必须重新训练或改代码</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">生效与回滚</td>
+            <td>变更后多久生效、如何回滚、是否保留旧版本；版本号、变更人在平台哪里查</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">回归验证</td>
+            <td>变更后用什么样本回归、回归不通过怎么处理</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>甲方改一个阈值，能自己做完、留痕、必要时退回上一版。</div>
+    </section>
+
+    <!-- ================= 3 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">3</span>总体设计</h2>
+
+      <div class="lead">
+        本章产出：一张系统架构图、一张数据流时序、一份部署形态选型理由、一段扩展预留说明。本章只回答「分几块、怎么连、放在哪」，不写具体型号。
+      </div>
+
+      <h3>3.1 分层与职责边界</h3>
+      <p><b>本节要定的事：</b>每一层负责什么、不负责什么，边界在哪。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">层</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">采集层</td>
+            <td>只负责成像与传输，是否承担编码、是否本地缓存</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">推理层</td>
+            <td>只负责出检测结果，是否做跟踪、是否做像素级处理</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">规则层</td>
+            <td>只负责判定与去重，是否做告警升级</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">平台层</td>
+            <td>只负责存储、推送、统计，是否做视频转发</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">处置层</td>
+            <td>只负责人的动作与结果回填，是否影响考核数据</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>任一层被替换时，其他层不需要改代码，最多改配置。</div>
+
+      <h3>3.2 系统架构图</h3>
+      <p><b>本节要定的事：</b>画出块与箭头，标清哪些设备在厂区、哪些在机房、哪些在外部。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">图的内容</td>
+            <td>摄像机、交换机、边缘设备、平台服务器、客户端与对外接口</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">物理位置</td>
+            <td>每个块落在哪个位置：现场立杆、弱电间、机房、外部网络</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">数据边界</td>
+            <td>哪些数据不出园区，哪些要出，出多少</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">图幅与格式</td>
+            <td>A3 横版还是 A4，随方案交付还是单独出图</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>甲方网络管理员只看这张图就能判断需要开哪些端口、拉几根线。</div>
+
+      <h3>3.3 数据流与时序</h3>
+      <p><b>本节要定的事：</b>一跳一跳走完，每跳的数据形态、时延预算和失败重试。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">跳</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">帧 → 检测</td>
+            <td>抽帧频率、单帧推理耗时、丢帧策略</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">检测 → 事件</td>
+            <td>多少帧确认、跨帧关联方式、事件结构字段</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">事件 → 平台</td>
+            <td>传输协议、断网缓存、补传机制</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">平台 → 处置</td>
+            <td>推送通道、到达确认、超时升级</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">时延预算</td>
+            <td>每跳允许的耗时，加总不超过目标响应时间</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>时延预算各项加起来，与第 1 章承诺的响应时间对得上。</div>
+
+      <h3>3.4 部署形态选型</h3>
+      <p><b>本节要定的事：</b>全边缘、全中心还是混合，选一个并写明理由。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">方案</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">全边缘</td>
+            <td>每台设备带几路、投资、带宽、运维难度的评估结果</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">集中式</td>
+            <td>中心服务器算力、视频汇聚带宽、单点故障风险</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">混合式</td>
+            <td>哪些点位就近处理、哪些集中处理，分界依据</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">选型结论</td>
+            <td>选哪个、为什么，不选的方案各有什么硬伤</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>选型理由里至少有一条是带宽或运维成本，不能只说「先进」。</div>
+
+      <h3>3.5 扩展与冗余</h3>
+      <p><b>本节要定的事：</b>以后加算法、加点位、坏一台设备时怎么办。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">算力余量</td>
+            <td>当前占用多少、留多少余量、余量用来接什么</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">新增算法</td>
+            <td>接入方式：换模型、加实例还是加设备</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">新增点位</td>
+            <td>交换机端口、供电、算力三处是否还有空位</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">单点故障</td>
+            <td>平台、交换机、边缘设备各自坏掉一台的影响与兜底</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>能明确回答「再加 20 路要不要换设备」。</div>
+    </section>
+
+    <!-- ================= 4 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">4</span>前端点位设计</h2>
+
+      <div class="lead">
+        本章产出：点位清单、像素核算表、摄像机选型参数、供电与网络方案。这章决定镜头和立杆，一旦施工就不好改，所以要先算清楚再下单。
+      </div>
+
+      <h3>4.1 布点原则</h3>
+      <p><b>本节要定的事：</b>每个点位看什么、怎么装才看得清。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">看什么</td>
+            <td>作业面、通道出入口、固定岗位，各有不同的取景要求</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">安装高度</td>
+            <td>室内外分别的常用高度范围及理由</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">俯角</td>
+            <td>俯视角度对头部可见性的影响，过陡过平各有什么问题</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">朝向</td>
+            <td>避开窗户、门口、灯光直射的方向约定</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">遮挡</td>
+            <td>货架、行车、管道对视线的影响，如何在图上标出盲区</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>每条原则都能反推到具体点位的安装参数，不是泛泛而谈。</div>
+
+      <h3>4.2 点位清单</h3>
+      <p><b>本节要定的事：</b>把每个点位写成一行，能直接拿去下单和施工。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">编号规则</td>
+            <td>区域码 + 序号，便于与平台、图纸、验收表对齐</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">区域与用途</td>
+            <td>所属区域、用于安全帽还是离岗、是否复用同一路</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">安装位置</td>
+            <td>具体立杆/墙面、高度、朝向</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">镜头与距离</td>
+            <td>焦距、到目标区的距离、覆盖宽度</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">合计核对</td>
+            <td>各路数量与第 1 章目标、第 12 章概算三处数字一致</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>清单行数、点位图标记数、报价表路数三者能一一对上。</div>
+
+      <h3>4.3 像素核算</h3>
+      <p><b>本节要定的事：</b>目标物在画面里至少占多少像素才判得准，每个点位逐一核算。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">目标尺寸</td>
+            <td>人头宽高的取值依据，按成年人还是按最不利情形</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">传感器参数</td>
+            <td>像元尺寸、分辨率、靶面，来自选定型号的数据手册</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">核算公式</td>
+            <td>按焦距、距离、像元、目标尺寸写出公式，并给一个算例</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">逐点结果</td>
+            <td>每个点位的计算像素值，与门槛对照，不达标的怎么处理</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">门槛取值</td>
+            <td>判定所需的最小像素，给出理由，不用拍脑袋的数</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box warn">
+        <span class="lab">注意</span
+        >这一节是整套方案的地基。像素不够，后面模型再好也看不出来；先把每个点算过，再谈算法选型。
+      </div>
+
+      <h3>4.4 摄像机选型</h3>
+      <p><b>本节要定的事：</b>每个点位的摄像机参数要求，不是笼统写「高清」。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">参数</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">分辨率与帧率</td>
+            <td>按像素核算结果反推，写明最低要求</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">镜头</td>
+            <td>定焦还是变焦、焦距范围、光圈</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">宽动态</td>
+            <td>逆光点位是否必需，指标怎么提</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">低照与红外</td>
+            <td>夜间是否要求识别，红外补光距离</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">防护与供电</td>
+            <td>防护等级、工作温度、PoE 标准</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">编码与协议</td>
+            <td>编码格式、码率上限、是否支持标准接入协议</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>拿这张参数表可以直接询价，供应商不需要再问一遍需求。</div>
+
+      <h3>4.5 供电与网络</h3>
+      <p><b>本节要定的事：</b>电从哪来、线怎么走、带宽够不够。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">交换机</td>
+            <td>位置、台数、端口数、PoE 总功率预算</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">传输距离</td>
+            <td>超过限制的点位如何解决（光纤、中继、就近弱电间）</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">线缆</td>
+            <td>室内外线型、防水接头、桥架与穿管要求</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">网络划分</td>
+            <td>是否独立 VLAN、与办公网隔离方式、端口开放清单</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">防雷接地</td>
+            <td>室外立杆接地电阻、浪涌保护器配置</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">备电</td>
+            <td>UPS 覆盖哪些设备、续航时长目标</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>弱电间到每个点位的走线路径在图上能画出来，长度不超限。</div>
+    </section>
+
+    <!-- ================= 5 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">5</span>算法设计</h2>
+
+      <div class="lead">
+        本章产出：模型选型、两个场景的判定逻辑、数据与训练方案、算力核算。输入是第 2 章规则与第 4 章像素结论。
+      </div>
+
+      <h3>5.1 模型选型</h3>
+      <p><b>本节要定的事：</b>用多大模型、导出成什么格式、为什么。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">规模对比</td>
+            <td>n / s / m 三档的参数量、算力、预期精度与帧率，用同一份验证集比</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">输入尺寸</td>
+            <td>训练与推理分辨率，与 4.3 的像素门槛对应</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">导出格式</td>
+            <td>ONNX / OpenVINO / TensorRT 等，按目标硬件选择并说明理由</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">选型结论</td>
+            <td>最终选哪一档，精度与算力的取舍点在哪</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>选型结论有验证数据支撑，不是「越大越准」。</div>
+
+      <h3>5.2 安全帽检测实现</h3>
+      <p><b>本节要定的事：</b>模型输出什么，怎么把输出变成「未佩戴」。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">类别定义</td>
+            <td>人、头、安全帽各几类，是否区分颜色，类别名与标注规范一致</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">关联规则</td>
+            <td>帽框与人头框怎么配：位置关系、重叠度门槛、一对多时怎么取</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">判定逻辑</td>
+            <td>写成伪代码：从检测结果到违规事件的完整判断步骤</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">输出结构</td>
+            <td>事件字段：时间、点位、框坐标、置信度、证据图路径</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>开发照着这节写代码，不需要再问判定细节。</div>
+
+      <h3>5.3 离岗检测实现</h3>
+      <p><b>本节要定的事：</b>人怎么跟、状态怎么记、什么时候发事件。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">跟踪方式</td>
+            <td>用哪种跟踪算法、跟踪 ID 在多长时间内保持</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">状态机</td>
+            <td>在岗、离开计时、事件成立、恢复，各状态与切换条件</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">ID 丢失</td>
+            <td>短暂丢检怎么补、真离开怎么确认，避免一抖就报</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">阈值配置</td>
+            <td>离岗时长按岗位可配，配置项在平台哪里改</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">多人岗位</td>
+            <td>计数逻辑与第 2.2 节规则的对应关系</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>画一张状态转移图，能覆盖换班、短时离开、设备离线三种情况。</div>
+
+      <h3>5.4 数据与训练</h3>
+      <p><b>本节要定的事：</b>训练数据从哪来、标多少、怎么评估。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">数据来源</td>
+            <td>现场实拍、甲方历史录像、公开数据集各占多少</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">标注量与规范</td>
+            <td>各类别图片数、框的绘制边界规则、谁验收标注质量</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">场景覆盖</td>
+            <td>日夜、远近、遮挡、密集人流各占比例</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">增强策略</td>
+            <td>用哪些增强、强度上限，避免破坏判定特征</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">划分与评估</td>
+            <td>训练/验证/测试怎么分，指标与第 2.4 节口径一致</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">误报回流</td>
+            <td>现场误报如何收集、多久迭代一次模型</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>有一份可复现的训练记录：数据版本、参数、指标、模型文件。</div>
+
+      <h3>5.5 边缘部署与性能</h3>
+      <p><b>本节要定的事：</b>一台设备带几路、每路多少帧、断电断网怎么办。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">抽帧频率</td>
+            <td>常规多少帧、事件后是否升温，依据是什么</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">单路算力</td>
+            <td>单帧推理耗时、单路 CPU/GPU 占用</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">每盒路数</td>
+            <td>按算力核算出的路数，并留出余量</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">量化与加速</td>
+            <td>是否量化、精度损失怎么评估、回退方案</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">断网策略</td>
+            <td>本地缓存多久、恢复后怎么补传、补传是否去重</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">升级方式</td>
+            <td>模型与程序怎么远程升级、失败怎么回滚</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box">
+        <span class="lab">完成判据</span>算力核算表里，单盒路数乘盒数不小于点位总数，并留有指定余量。
+      </div>
+    </section>
+
+    <!-- ================= 6 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">6</span>平台设计</h2>
+
+      <div class="lead">
+        本章产出：功能清单、处置流程、报表目录、接口清单。平台的价值不在功能多，在于每条告警都有人接、有结果回填。
+      </div>
+
+      <h3>6.1 功能清单</h3>
+      <p><b>本节要定的事：</b>平台到底要有哪些功能，哪些由甲方已有系统提供。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">功能</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">实时告警</td>
+            <td>展示形式、刷新频率、是否要求声音与置顶</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">事件检索</td>
+            <td>检索维度、证据图与短视频的回放方式、保留期</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">规则配置</td>
+            <td>区域绘制、阈值调整、生效时间，谁能改</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">设备管理</td>
+            <td>在线状态、通道绑定、离线告警</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">账号权限</td>
+            <td>角色划分、数据可见范围、操作留痕</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">移动端</td>
+            <td>是否需要手机接警，用小程序、App 还是短信</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>每条功能都能对应到一个使用角色和一段使用场景。</div>
+
+      <h3>6.2 处置流程</h3>
+      <p><b>本节要定的事：</b>告警产生后每一步谁做、限时多久、超时怎么办。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">环节</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">推送</td>
+            <td>推给谁、用什么渠道、是否分级</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">认领</td>
+            <td>多久未认领算超时、超时后转给谁</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">现场核实</td>
+            <td>核实方式、需要回填哪些内容（照片、说明）</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">处理与关闭</td>
+            <td>处理时限、关闭条件、谁有权关闭</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">误报标记</td>
+            <td>谁判定误报、误报数据回流给谁</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">升级规则</td>
+            <td>重复违规、关键岗位离岗是否升级到管理层</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box warn">
+        <span class="lab">注意</span>只报警不闭环，三个月后没人再看告警。处置流程要写进合同，包括谁值班、多久响应。
+      </div>
+
+      <h3>6.3 报表</h3>
+      <p><b>本节要定的事：</b>出哪些报表、给谁看、用来做什么。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">报表目录</td>
+            <td>报表名称、统计维度、周期</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">接收对象</td>
+            <td>班组长、安全科、厂领导各自看哪张</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">考核挂钩</td>
+            <td>哪些数据进入考核，口径与第 2.4 节一致</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">导出方式</td>
+            <td>页面查看、Excel 导出、定时邮件</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>每张报表都能说清「谁在什么会上用它」。说不清的报表不做。</div>
+
+      <h3>6.4 接口</h3>
+      <p><b>本节要定的事：</b>和哪些系统对接、怎么对、谁提供文档。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">对接对象</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">视频平台</td>
+            <td>取流方式、协议、是否需要级联</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">门禁/考勤</td>
+            <td>是否需要人员信息、以什么字段关联</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">上级监管平台</td>
+            <td>上报字段、频率、网络通道</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">消息通道</td>
+            <td>短信、企业微信或广播，用户名下发的凭据管理</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">接口文档</td>
+            <td>由谁提供、什么版本、变更怎么通知</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>每个对接点都有明确的对方负责人和联调时间窗口。</div>
+    </section>
+
+    <!-- ================= 7 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">7</span>施工组织</h2>
+
+      <div class="lead">
+        本章产出：施工工艺标准、施工顺序、质量与安全检查表。这章写给施工队看，每一条都要能现场执行。
+      </div>
+
+      <h3>7.1 施工准备</h3>
+      <p><b>本节要定的事：</b>进场前必须拿到什么、确认什么。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">现场勘察</td>
+            <td>勘察记录表、拍照留档、与图纸的差异说明</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">图纸</td>
+            <td>点位图、布线图、系统图，谁出图谁审核</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">进场手续</td>
+            <td>施工许可、人员证件、安全交底、动火与高空作业审批</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">材料检验</td>
+            <td>到货清单、型号核对、序列号登记</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>开工前图纸与现场一致，差异已书面确认。</div>
+
+      <h3>7.2 施工工艺</h3>
+      <p><b>本节要定的事：</b>每个工序怎么做算合格。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">工序</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">立杆基础</td>
+            <td>基础尺寸、混凝土标号、养护时间、地脚螺栓</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">设备安装</td>
+            <td>安装高度、支架固定方式、防水处理</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">线缆敷设</td>
+            <td>桥架、穿管、弯曲半径、预留长度、标识规则</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">接头与机柜</td>
+            <td>防水接头做法、机柜整理、跳线管理</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">接地</td>
+            <td>接地电阻上限、等电位连接、浪涌保护器安装</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>工艺要求具体到数值和做法，不出现「规范施工」这类空话。</div>
+
+      <h3>7.3 施工顺序</h3>
+      <p><b>本节要定的事：</b>先后顺序和每一阶段的前置条件。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">阶段</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">网络先行</td>
+            <td>交换机上架、链路打通、VLAN 与端口配置完成</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">土建与立杆</td>
+            <td>基础施工、养护、立杆，受天气影响如何排期</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">布线与设备</td>
+            <td>拉线、装设备、通电自检</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">调试与试运行</td>
+            <td>取流、画区域、调阈值、连续试运行天数</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>每个阶段的开始条件写清楚，不靠「到时候看」。</div>
+
+      <h3>7.4 质量与安全</h3>
+      <p><b>本节要定的事：</b>怎么验收工序、怎么保证不出安全事故。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">隐蔽工程</td>
+            <td>哪些部位要拍照验收、验收单谁签</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">测试记录</td>
+            <td>通断、链路、供电、图像质量的测试表</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">安全措施</td>
+            <td>高空作业、临时用电、交叉作业的管控要求</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">文明施工</td>
+            <td>材料堆放、废料清运、对生产的干扰控制</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>质量检查表能逐项打勾，且每项有对应证据。</div>
+    </section>
+
+    <!-- ================= 8 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">8</span>项目组织与实施</h2>
+
+      <div class="lead">
+        本章产出：分工表、进度计划、里程碑、变更流程、风险清单、沟通机制。这章解决「谁在什么时候交什么」。
+      </div>
+
+      <h3>8.1 组织架构</h3>
+      <p><b>本节要定的事：</b>甲乙双方各谁负责、找谁拍板。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">乙方角色</td>
+            <td>项目经理、算法、平台、施工、售后的负责人与人数</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">甲方角色</td>
+            <td>项目对接人、安全科、信息部门、生产部门的配合人</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">决策机制</td>
+            <td>谁签字生效、争议怎么升级</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">例会</td>
+            <td>频率、参与人、输出纪要</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>任何一件事都能找到唯一责任人，不出现「共同负责」。</div>
+
+      <h3>8.2 进度计划</h3>
+      <p><b>本节要定的事：</b>几个阶段、各多少天、关键路径在哪。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">阶段划分</td>
+            <td>勘察、设计确认、备货、施工、调试、试运行、验收</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">工期估算</td>
+            <td>每阶段工作日、可并行部分</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">关键路径</td>
+            <td>哪些环节耽误会直接推迟投用</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">受制条件</td>
+            <td>备货周期、甲方停产窗口、天气</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>工期与第 1 章承诺的投用日期对得上，且留出缓冲。</div>
+
+      <h3>8.3 里程碑与交付物</h3>
+      <p><b>本节要定的事：</b>每个节点交什么、怎么算通过。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">里程碑</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">节点定义</td>
+            <td>名称、时间、判定通过的书面依据</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">交付物</td>
+            <td>每个节点必须交出的文档、设备、账号</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">确认方式</td>
+            <td>谁验收签字、异议期多久</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>里程碑直接对应第 12 章的付款节点。</div>
+
+      <h3>8.4 变更管理</h3>
+      <p><b>本节要定的事：</b>需求变了怎么办、钱和时间怎么调。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">变更来源</td>
+            <td>点位增减、规则调整、接口变化</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">评估流程</td>
+            <td>谁评估影响、多久出结论</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">计价方式</td>
+            <td>增项单价、工期顺延规则</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">书面形式</td>
+            <td>变更单模板、双方签字</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>任何变更都有单号、有签字，不靠口头。</div>
+
+      <h3>8.5 风险清单</h3>
+      <p><b>本节要定的事：</b>哪些事可能让项目失败，各怎么防。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">风险类别</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">技术风险</td>
+            <td>像素不足、场景复杂、夜间效果差</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">进度风险</td>
+            <td>备货延迟、停产窗口不确定</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">接口风险</td>
+            <td>第三方系统不配合、文档缺失</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">使用风险</td>
+            <td>告警无人处理、规则频繁变更</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">应对措施</td>
+            <td>每项风险的预防动作与责任归属</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>每条风险都有对应措施和责任人，不只列现象。</div>
+
+      <h3>8.6 沟通与报告机制</h3>
+      <p><b>本节要定的事：</b>信息怎么传，避免信息只在某个人手里。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">周报</td>
+            <td>内容、提交时间、接收人</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">问题升级</td>
+            <td>多久未解决升级一级、升级到谁</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">文档归档</td>
+            <td>图纸、纪要、验收单存在哪、谁能取</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>项目进行中任何一方换人，接手的人能靠归档资料继续推进。</div>
+    </section>
+
+    <!-- ================= 9 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">9</span>培训与交付</h2>
+
+      <div class="lead">本章产出：培训课时表、交付物清单。培训的对象不只是平台管理员，还有值班员和安全科。</div>
+
+      <h3>9.1 培训安排</h3>
+      <p><b>本节要定的事：</b>给谁讲、讲多久、怎么算学会。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">培训对象</td>
+            <td>值班员、班组长、安全科、信息管理员，各几人</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">课程与课时</td>
+            <td>每类对象的课程内容、课时、实操比例</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">考核方式</td>
+            <td>笔试、实操或跟班，不合格怎么办</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">培训材料</td>
+            <td>讲义、操作手册、短视频，谁编写</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>甲方人员能在不看说明书的情况下完成一次完整的告警处置。</div>
+
+      <h3>9.2 交付物清单</h3>
+      <p><b>本节要定的事：</b>最后到底交出哪些东西。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">类别</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">文档</td>
+            <td>方案、图纸、手册、验收报告、竣工资料</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">账号与权限</td>
+            <td>平台账号、设备密码、运维账号的交接方式</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">软件资产</td>
+            <td>模型文件、程序包、升级包、许可证</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">硬件备件</td>
+            <td>备机、备件清单与存放地点</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>清单逐项有实物或有电子文件，且现场能打开。</div>
+    </section>
+
+    <!-- ================= 10 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">10</span>测试与验收</h2>
+
+      <div class="lead">
+        本章产出：测试流程、功能验收用例、性能测试方案。所有判定标准必须来自第 2 章的规则和第 1 章的目标。
+      </div>
+
+      <h3>10.1 测试流程</h3>
+      <p><b>本节要定的事：</b>分几个阶段测、每阶段测什么。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">阶段</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">单点测试</td>
+            <td>单路取流、单点判定、误报观察</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">联调测试</td>
+            <td>多点并发、平台推送、处置闭环</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">试运行</td>
+            <td>连续运行天数、期间统计口径</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">问题整改</td>
+            <td>问题分级、整改时限、复测方式</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>每个阶段都有退出条件，不达条件不进入下一阶段。</div>
+
+      <h3>10.2 功能验收用例</h3>
+      <p><b>本节要定的事：</b>每条规则至少一个正例、一个反例、一个边界例。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">用例来源</td>
+            <td>逐条对应第 2 章判定规则，编号可追溯</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">正例</td>
+            <td>应报的事件，检测到了算通过</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">反例</td>
+            <td>不应报的情形，报了算失败</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">边界例</td>
+            <td>持续时间临界、像素临界、遮挡临界</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">执行记录</td>
+            <td>执行人、时间、结果、证据截图</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>用例表覆盖全部判定条款，没有遗漏项。</div>
+
+      <h3>10.3 性能测试</h3>
+      <p><b>本节要定的事：</b>怎么证明响应时间、在线率、并发能力达标。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">响应时间</td>
+            <td>测试方法、采样次数、判定取平均还是最大值</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">并发能力</td>
+            <td>同时事件数、平台承载上限</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">长稳运行</td>
+            <td>连续运行时长、内存与磁盘增长观察</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">故障演练</td>
+            <td>断网、断电、单台设备故障的表现与恢复</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>性能结论有原始记录，可复算。</div>
+    </section>
+
+    <!-- ================= 11 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">11</span>售后与质量保证</h2>
+
+      <div class="lead">本章产出：质保范围、服务等级、运维分工。这章决定两年内出问题谁来修、多久修好。</div>
+
+      <h3>11.1 质保范围</h3>
+      <p><b>本节要定的事：</b>保什么、不保什么、保多久。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">质保期</td>
+            <td>整体与分项（设备、软件、施工）的期限</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">保修范围</td>
+            <td>设备故障、软件缺陷、施工质量分别怎么保</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">不保情形</td>
+            <td>人为损坏、自然灾害、擅自改配置</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">模型迭代</td>
+            <td>质保期内是否含规则调整与模型优化，几次</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>「不保情形」写得足够具体，避免事后扯皮。</div>
+
+      <h3>11.2 服务等级</h3>
+      <p><b>本节要定的事：</b>响应多快、修多久、怎么计违约。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">级别</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">响应时间</td>
+            <td>电话响应、远程接入、到场时间的承诺值</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">恢复时间</td>
+            <td>不同故障等级的修复时限</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">服务窗口</td>
+            <td>7×24 还是工作时间，节假日怎么办</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">违约处理</td>
+            <td>未达标的补偿方式</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>SLA 可被客观计时核实，不出现「尽快」。</div>
+
+      <h3>11.3 运维分工</h3>
+      <p><b>本节要定的事：</b>日常谁看、坏了谁修、备件谁出。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">事项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">日常巡检</td>
+            <td>甲方做什么（看在线、清告警），频率</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">厂家职责</td>
+            <td>远程维护、上门范围、备件更换</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">备件</td>
+            <td>易损件清单、库存地点、更换流程</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">记录</td>
+            <td>运维工单与故障台账的格式</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>每项工作只有一方负责，交接处有书面约定。</div>
+    </section>
+
+    <!-- ================= 12 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">12</span>投资概算</h2>
+
+      <div class="lead">
+        本章产出：总概算表、单价明细、概算说明、付款计划、甲方配合事项。数字必须与第 4、5 章的路数和设备清单一一对应。
+      </div>
+
+      <h3>12.1 总概算</h3>
+      <p><b>本节要定的事：</b>钱分几大类、各占多少、为什么。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">费用类别</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">前端设备</td>
+            <td>摄像机、支架、立杆、电源等</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">边缘与算力</td>
+            <td>边缘设备及其配件</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">网络与传输</td>
+            <td>交换机、光纤、线缆、机柜</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">平台与软件</td>
+            <td>平台授权、算法授权、部署实施</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">施工与调试</td>
+            <td>人工、机械、辅材、调试</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">其他</td>
+            <td>设计、培训、质保、税金、预备费</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>各类加总等于总投资上限，且每类都能被 12.2 的明细支撑。</div>
+
+      <h3>12.2 设备与单价明细</h3>
+      <p><b>本节要定的事：</b>每一项买什么、单价多少、数量怎么来的。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">设备明细</td>
+            <td>名称、规格、单位、数量、单价、合价</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">数量来源</td>
+            <td>与点位清单、每盒路数、端口数的对应关系</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">单价依据</td>
+            <td>询价单、历史合同或市场价，注明口径</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">税费与运保</td>
+            <td>是否含税、含运费与安装辅材</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>任取一行，都能说清「为什么是这个数量」。</div>
+
+      <h3>12.3 概算说明</h3>
+      <p><b>本节要定的事：</b>哪些费用不含在内，避免后期追加。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">填写项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">不含项</td>
+            <td>土建改造、电力增容、机房改造等是否另计</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">价格有效期</td>
+            <td>报价有效期与调价机制</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">前提条件</td>
+            <td>该概算成立的前提（点位数量、停产窗口等）</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>甲方不会在验收时发现还有未报价的必做项。</div>
+
+      <h3>12.4 付款计划</h3>
+      <p><b>本节要定的事：</b>什么时候付多少、挂在哪两个节点上。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">节点</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">预付款</td>
+            <td>比例与支付条件</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">进度款</td>
+            <td>比例、对应里程碑、需要提交的材料</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">验收款</td>
+            <td>比例与验收报告要求</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">质保金</td>
+            <td>比例、退还时间与条件</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>付款节点与 8.3 的里程碑完全对应。</div>
+
+      <h3>12.5 甲方配合事项</h3>
+      <p><b>本节要定的事：</b>哪些事必须甲方做，做晚了会影响什么。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%">事项</th>
+            <th style="width: 69%">需要给出的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">现场条件</td>
+            <td>供电接入点、弱电间钥匙、登高配合</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">停产窗口</td>
+            <td>可施工时段与调整提前通知期</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">人员配合</td>
+            <td>岗位确认人、区域画定人、值班安排</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">第三方协调</td>
+            <td>原监控厂家、网络运维、上级平台的配合</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="lab">完成判据</span>每项配合都写明「甲方谁做、什么时候做、不做会推迟什么」。</div>
+    </section>
+
+    <!-- ================= 附录 ================= -->
+    <section class="chapter">
+      <h2 class="sec"><span class="num">A</span>附录</h2>
+
+      <div class="lead">附录用于承载正文不宜展开的表单，随方案一起交付，也可单独打印使用。</div>
+
+      <h3>A.1 设备清单模板</h3>
+      <p>按实际选型填写，数量与点位清单、概算表保持一致。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 6%">序号</th>
+            <th style="width: 20%">设备名称</th>
+            <th style="width: 26%">规格要求</th>
+            <th style="width: 8%">单位</th>
+            <th style="width: 8%">数量</th>
+            <th style="width: 12%">单价（元）</th>
+            <th style="width: 12%">合价（元）</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>A.2 点位清单模板</h3>
+      <p>一行一个点位，编号与图纸、平台通道、验收表统一。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 10%">编号</th>
+            <th style="width: 14%">区域</th>
+            <th style="width: 12%">用途</th>
+            <th style="width: 16%">安装位置</th>
+            <th style="width: 8%">高度(m)</th>
+            <th style="width: 8%">镜头(mm)</th>
+            <th style="width: 10%">距离(m)</th>
+            <th style="width: 12%">人头像素</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+          </tr>
+          <tr>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+          </tr>
+          <tr>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+          </tr>
+          <tr>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+          </tr>
+          <tr>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+          </tr>
+          <tr>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+            <td>　</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>A.3 术语表</h3>
+      <p>术语按「一句话解释 + 在本方案里指什么」两段写，避免只抄定义。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%">术语</th>
+            <th style="width: 68%">需要写清的内容</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">检测与跟踪</td>
+            <td>模型输出框与跨帧保持 ID 的区别，本方案哪里用</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">抽帧</td>
+            <td>为什么不逐帧推理，本方案取多少</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">ROI</td>
+            <td>区域怎么画、谁画、改了怎么生效</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">召回率与误报率</td>
+            <td>口径与第 2.4 节一致</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">边缘推理</td>
+            <td>算在哪、与集中式怎么分工</td>
+            <td>□</td>
+          </tr>
+          <tr>
+            <td class="k">规则引擎</td>
+            <td>由哪些判断组成，改规则要不要重训模型</td>
+            <td>□</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </body>
 </html>
