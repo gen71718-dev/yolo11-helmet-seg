@@ -1,4 +1,4 @@
-"""YOLO 训练通用脚本：先校验数据集，再训练（或按旧 run 复现训练）。
+"""YOLO 训练通用脚本：先校验数据集，再训练（或按旧 run 复现训练）。.
 
 只改下面「配置区」的路径和参数，然后直接运行：
     conda run -n yolo python train_yolo.py
@@ -8,29 +8,31 @@ MODE="reproduce" 时按 REPRO_RUN_DIR 里保存的 args.yaml + 数据快照重�
 """
 
 # ============================ 配置区：只改这里 ============================
-MODE = "train"            # train=正常训练；reproduce=按旧 run 的 args.yaml 重训
-REPRO_RUN_DIR = r""       # reproduce 用：选择要复现的模型的run 目录（如 ...\runs\segment\helmet_seg2）
-REPRO_DATA_YAML = ""      # reproduce 用；留空=自动用该 run 下 data_snapshot 里的 yaml
+MODE = "train"  # train=正常训练；reproduce=按旧 run 的 args.yaml 重训
+REPRO_RUN_DIR = r""  # reproduce 用：选择要复现的模型的run 目录（如 ...\runs\segment\helmet_seg2）
+REPRO_DATA_YAML = ""  # reproduce 用；留空=自动用该 run 下 data_snapshot 里的 yaml
 
-DATA_YAML = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\datasets\helmet_new\helmet_new.yaml"     #训练项目的配置文件
-MODEL = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\segment\helmet_seg\weights\best.pt"       #初始训练的模型
+DATA_YAML = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\datasets\helmet_new\helmet_new.yaml"  # 训练项目的配置文件
+MODEL = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\segment\helmet_seg\weights\best.pt"  # 初始训练的模型
 PROJECT_DIR = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\segment"
-RUN_NAME = "helmet_seg3"    #存放的名字
-TASK = "segment"          # segment / detect（要和 MODEL 及标签格式一致）
+RUN_NAME = "helmet_seg3"  # 存放的名字
+TASK = "segment"  # segment / detect（要和 MODEL 及标签格式一致）
 
 EPOCHS = 300
 IMGSZ = 640
 BATCH = 8
 WORKERS = 4
 PATIENCE = 30
-DEVICE = ""               # ""=自动；"0"=第一块显卡；"cpu"=只用 CPU
-CACHE = False             # 数据集小可以 True，大数据集吃内存就改 False
-AUTO_SPLIT = 0.0          # valid 为空时从 train 抽这个比例（如 0.2）；0=不自动划分
-OVERLAP_MASK = False      # False=实例掩码允许重叠（person 与 vest 互不抢像素）；True=ultralytics 默认，小实例会覆盖大实例重叠区
-FINGERPRINT = True        # 训练前把数据集指纹写入本次 run 目录（dataset_fingerprint.json）
-SNAPSHOT = True           # 训练前把当前 train/valid 存进本次 run 目录，保证以后能复现这批数据
+DEVICE = ""  # ""=自动；"0"=第一块显卡；"cpu"=只用 CPU
+CACHE = False  # 数据集小可以 True，大数据集吃内存就改 False
+AUTO_SPLIT = 0.0  # valid 为空时从 train 抽这个比例（如 0.2）；0=不自动划分
+OVERLAP_MASK = (
+    False  # False=实例掩码允许重叠（person 与 vest 互不抢像素）；True=ultralytics 默认，小实例会覆盖大实例重叠区
+)
+FINGERPRINT = True  # 训练前把数据集指纹写入本次 run 目录（dataset_fingerprint.json）
+SNAPSHOT = True  # 训练前把当前 train/valid 存进本次 run 目录，保证以后能复现这批数据
 SNAPSHOT_MODE = "hardlink"  # hardlink=图片硬链接（同盘不占空间）/ copy=真实复制 / labels=只存标签
-DRY_RUN = False           # True=只校验数据集，不训练
+DRY_RUN = False  # True=只校验数据集，不训练
 # ==========================================================================
 
 import hashlib
@@ -68,13 +70,11 @@ def load_config(data_yaml):
 
 
 def list_images(img_dir):
-    return sorted(
-        p for p in img_dir.iterdir() if p.is_file() and p.suffix.lower() in IMG_EXTS
-    )
+    return sorted(p for p in img_dir.iterdir() if p.is_file() and p.suffix.lower() in IMG_EXTS)
 
 
 def label_dir_for(img_dir):
-    """images -> labels，保留后面的子目录层级（兼容 images/train 和 train/images）。"""
+    """Images -> labels，保留后面的子目录层级（兼容 images/train 和 train/images）。."""
     parts = list(img_dir.parts)
     for i in range(len(parts) - 1, -1, -1):
         if parts[i].lower() in ("images", "imgs", "image"):
@@ -113,7 +113,7 @@ def env_info():
 
 
 def build_fingerprint(data_yaml, root, cfg, names, model_path):
-    """记录本次训练用的数据版本：每张图/标签的 md5 + 每类实例数与图数 + 一个总摘要。"""
+    """记录本次训练用的数据版本：每张图/标签的 md5 + 每类实例数与图数 + 一个总摘要。."""
     splits, lines = {}, []
     for split, rel in (("train", cfg.get("train")), ("valid", cfg.get("val"))):
         if not rel or isinstance(rel, (list, tuple)):
@@ -152,8 +152,12 @@ def build_fingerprint(data_yaml, root, cfg, names, model_path):
         "model": str(model_path),
         "task": TASK,
         "params": {
-            "epochs": EPOCHS, "imgsz": IMGSZ, "batch": BATCH,
-            "patience": PATIENCE, "overlap_mask": OVERLAP_MASK, "seed": 0,
+            "epochs": EPOCHS,
+            "imgsz": IMGSZ,
+            "batch": BATCH,
+            "patience": PATIENCE,
+            "overlap_mask": OVERLAP_MASK,
+            "seed": 0,
         },
         "digest": hashlib.sha256("\n".join(sorted(lines)).encode("utf-8")).hexdigest(),
         "env": env_info(),
@@ -162,7 +166,7 @@ def build_fingerprint(data_yaml, root, cfg, names, model_path):
 
 
 def make_snapshot(run_dir, data_yaml, root, cfg, names, model_path, fingerprint):
-    """把本次训练用的 train/valid（图片+标签）复制进 run 目录，并生成可恢复的 yaml。
+    """把本次训练用的 train/valid（图片+标签）复制进 run 目录，并生成可恢复的 yaml。.
 
     复制完会重新算一遍指纹，和训练用的指纹比对；不一致就中止，避免存下错的数据。
     """
@@ -204,9 +208,7 @@ def make_snapshot(run_dir, data_yaml, root, cfg, names, model_path, fingerprint)
     snap_cfg = dict(cfg)
     snap_cfg["path"] = str(snap)
     snap_yaml = snap / data_yaml.name
-    snap_yaml.write_text(
-        yaml.safe_dump(snap_cfg, allow_unicode=True, sort_keys=False), encoding="utf-8"
-    )
+    snap_yaml.write_text(yaml.safe_dump(snap_cfg, allow_unicode=True, sort_keys=False), encoding="utf-8")
     for extra in ("classes.txt",):
         if (root / extra).exists():
             shutil.copy2(root / extra, snap / extra)
@@ -214,7 +216,9 @@ def make_snapshot(run_dir, data_yaml, root, cfg, names, model_path, fingerprint)
         shutil.copy2(model_path, run_dir / f"start_weights{model_path.suffix}")
 
     extra = f"（其中硬链接 {copied['linked']} 张，不额外占空间）" if copied["linked"] else ""
-    print(f"[快照] train {copied['train']} 图 / valid {copied['valid']} 图 / 标签 {copied['labels']} 个{extra} -> {snap}")
+    print(
+        f"[快照] train {copied['train']} 图 / valid {copied['valid']} 图 / 标签 {copied['labels']} 个{extra} -> {snap}"
+    )
 
     if fingerprint is None:
         print("[快照] 未生成指纹，跳过一致性校验")
@@ -245,7 +249,7 @@ def next_run_dir(project_dir, run_name):
 
 
 def run_reproduce():
-    """按旧 run 的 args.yaml + 数据快照重训；先核对指纹，数据不一致直接中止。"""
+    """按旧 run 的 args.yaml + 数据快照重训；先核对指纹，数据不一致直接中止。."""
     if not REPRO_RUN_DIR:
         raise SystemExit("[错误] MODE=reproduce 时必须填 REPRO_RUN_DIR")
     src = Path(REPRO_RUN_DIR).expanduser().resolve()
@@ -309,9 +313,7 @@ def run_reproduce():
         "created": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "env": env_info(),
     }
-    (run_dir / "reproduce_info.json").write_text(
-        json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    (run_dir / "reproduce_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[复现] 输出到 {run_dir}\n开始训练（参数取自 {args_yaml.name}）")
     YOLO(str(start)).train(
         cfg=str(args_yaml),
@@ -370,9 +372,7 @@ def check_split(img_dir, names, task, problems):
             else:
                 if len(parts) < 7 or (len(parts) - 1) % 2 != 0:
                     wrong_format += 1
-                    bad_lines.append(
-                        f"{lbl.name}:{no} 列数={len(parts)}（分割应为 1+偶数且≥7）"
-                    )
+                    bad_lines.append(f"{lbl.name}:{no} 列数={len(parts)}（分割应为 1+偶数且≥7）")
                     continue
                 try:
                     cid = int(parts[0])
@@ -392,23 +392,18 @@ def check_split(img_dir, names, task, problems):
             per_class[cid] += 1
 
     if wrong_format:
-        hint = ("发现检测格式的 5 列标签，分割训练不认；请按“实例分割(SEG)”重新导出"
-                if task == "segment" else
-                "发现多边形标签，检测训练不认；请把 TASK 改成 segment 或按检测重新导出")
+        hint = (
+            "发现检测格式的 5 列标签，分割训练不认；请按“实例分割(SEG)”重新导出"
+            if task == "segment"
+            else "发现多边形标签，检测训练不认；请把 TASK 改成 segment 或按检测重新导出"
+        )
         problems.append(f"{split}: {hint}（{wrong_format} 行）")
     if bad_lines:
         problems.append(f"{split}: {len(bad_lines)} 行格式错误，例：{bad_lines[:5]}")
     if missing:
-        problems.append(
-            f"{split}: {len(missing)} 张图没有同名标签，例：{missing[:5]}"
-            "（无目标的图也要留一个空 txt）"
-        )
+        problems.append(f"{split}: {len(missing)} 张图没有同名标签，例：{missing[:5]}（无目标的图也要留一个空 txt）")
 
-    stray = [
-        p.name
-        for p in lbl_dir.iterdir()
-        if p.suffix == ".txt" and p.stem not in {i.stem for i in images}
-    ]
+    stray = [p.name for p in lbl_dir.iterdir() if p.suffix == ".txt" and p.stem not in {i.stem for i in images}]
 
     return {
         "split": split,
@@ -461,9 +456,7 @@ def print_summary(stats, names):
         f"  {stats['split']:<5} images={stats['n_img']:<5} labels={stats['n_lbl']:<5} "
         f"空标签={stats['empty']:<4} 缺标签={stats['missing']}"
     )
-    dist = "  ".join(
-        f"{i}:{names[i]}={stats['per_class'].get(i, 0)}" for i in range(len(names))
-    )
+    dist = "  ".join(f"{i}:{names[i]}={stats['per_class'].get(i, 0)}" for i in range(len(names)))
     print(f"        实例数 {dist}")
     if stats["stray"]:
         print(f"        [警告] {len(stats['stray'])} 个标签找不到同名图片，例：{stats['stray'][:3]}")
@@ -586,8 +579,7 @@ def main():
     print("\n训练结束")
     print(f"  结果目录 {save_dir}")
     print(f"  最佳权重 {best}")
-    for key in ("metrics/mAP50(M)", "metrics/mAP50-95(M)",
-                "metrics/mAP50(B)", "metrics/mAP50-95(B)"):
+    for key in ("metrics/mAP50(M)", "metrics/mAP50-95(M)", "metrics/mAP50(B)", "metrics/mAP50-95(B)"):
         if key in metrics:
             print(f"  {key} {metrics[key]:.4f}")
     mode = "segment" if TASK == "segment" else "detect"
