@@ -3,7 +3,6 @@ import re
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 from docx import Document
-from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
@@ -431,7 +430,7 @@ def add_arch(doc, arch):
                         el.set(qn("w:sz"), "4")
                         el.set(qn("w:color"), "B9CFE6")
                 cell_margins(table, top=70, left=40, bottom=70, right=40)
-                main = d.find(string=True, recursive=False)
+                d.find(string=True, recursive=False)
                 parts = [t.strip() for t in d.get_text(separator="|").split("|") if t.strip()]
                 if parts:
                     r = p.add_run(parts[0])
@@ -525,9 +524,13 @@ def build_cover(doc, cover):
                             el.set(qn("w:sz"), "4")
                             el.set(qn("w:color"), "E3E9EF")
                 r = p.add_run(text_of(tds[i]))
-                set_run_font(r, CN_HEAD if i == 0 else CN_BODY,
-                             LATIN_HEAD if i == 0 else LATIN_BODY, 10,
-                             color=C_GRAY if i == 0 else C_DARK)
+                set_run_font(
+                    r,
+                    CN_HEAD if i == 0 else CN_BODY,
+                    LATIN_HEAD if i == 0 else LATIN_BODY,
+                    10,
+                    color=C_GRAY if i == 0 else C_DARK,
+                )
 
     spacer(doc, 3, 14)
 
@@ -615,7 +618,7 @@ def build():
                 num = text_of(num_el) if num_el else ""
                 title = text_of(node)
                 if num_el:
-                    title = title[len(num):].strip()
+                    title = title[len(num) :].strip()
                 if first_sec:
                     first_sec = False
                     spacer(doc, 3, 12)
@@ -672,7 +675,7 @@ def build():
                 if "box" in cls or "lead" in cls:
                     lab = node.select_one(".lab")
                     label = text_of(lab) if lab else ""
-                    cls_str = " ".join(cls)
+                    " ".join(cls)
                     if "warn" in cls:
                         fill, bar = "FDF7EF", "C9821F"
                     elif "lead" in cls:
