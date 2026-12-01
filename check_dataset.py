@@ -1,4 +1,4 @@
-"""数据集体检：只检查，不训练、不改数据。
+"""数据集体检：只检查，不训练、不改数据。.
 
 用法：
     python check_dataset.py                              # 用下面「配置区」
@@ -13,15 +13,15 @@
 """
 
 # ============================ 配置区：只改这里 ============================
-DATA_YAML = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\datasets\helmet_new\helmet_new.yaml"   #检查图片标签信息的配置文件
-TASK = "auto"              # auto / segment / detect；auto 按标签列数自动判断
-CLEAR_CACHE = True         # 删除 labels.cache（Ultralytics 旧缓存）
-VERIFY_IMAGES = True       # 逐张解码，找出损坏/伪装成图片的文件
-HASH_DUP_CHECK = True      # 按文件内容查重复图（含 train/valid 泄漏）
-CHECK_NEAR_DUP = True      # 感知哈希查"同场景不同帧"这类近似重复（可能误报）
-NEAR_DUP_MAX_DIST = 6      # 汉明距离≤该值算近重复（64 位哈希，0=完全相同）
-SMALL_SIDE_WARN = 320      # 图片最大边小于该值给警告（放大后模糊）
-MAX_EXAMPLES = 5           # 报错时每类最多列几个例子
+DATA_YAML = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\datasets\helmet_new\helmet_new.yaml"  # 检查图片标签信息的配置文件
+TASK = "auto"  # auto / segment / detect；auto 按标签列数自动判断
+CLEAR_CACHE = True  # 删除 labels.cache（Ultralytics 旧缓存）
+VERIFY_IMAGES = True  # 逐张解码，找出损坏/伪装成图片的文件
+HASH_DUP_CHECK = True  # 按文件内容查重复图（含 train/valid 泄漏）
+CHECK_NEAR_DUP = True  # 感知哈希查"同场景不同帧"这类近似重复（可能误报）
+NEAR_DUP_MAX_DIST = 6  # 汉明距离≤该值算近重复（64 位哈希，0=完全相同）
+SMALL_SIDE_WARN = 320  # 图片最大边小于该值给警告（放大后模糊）
+MAX_EXAMPLES = 5  # 报错时每类最多列几个例子
 # ==========================================================================
 
 import hashlib
@@ -187,8 +187,7 @@ def check_split(split, img_dir, names, task, problems, warnings):
     if degenerate:
         warnings.append(f"{split}: {degenerate} 个多边形面积≈0，可能画成了一条线")
 
-    stray = [p.name for p in lbl_dir.glob("*.txt")
-             if p.stem not in {i.stem for i in images}]
+    stray = [p.name for p in lbl_dir.glob("*.txt") if p.stem not in {i.stem for i in images}]
     if stray:
         more = f"，还有 {len(stray) - MAX_EXAMPLES} 个" if len(stray) > MAX_EXAMPLES else ""
         warnings.append(f"{split}: {len(stray)} 个标签找不到同名图片，例：{stray[:MAX_EXAMPLES]}{more}")
@@ -198,15 +197,21 @@ def check_split(split, img_dir, names, task, problems, warnings):
         warnings.append(f"{split}: 这些类别实例数为 0 -> {', '.join(zero)}")
 
     return {
-        "split": split, "img_dir": img_dir, "lbl_dir": lbl_dir,
-        "images": images, "per_class": per_class, "per_class_img": per_class_img,
+        "split": split,
+        "img_dir": img_dir,
+        "lbl_dir": lbl_dir,
+        "images": images,
+        "per_class": per_class,
+        "per_class_img": per_class_img,
         "vertices": vertices,
-        "n_lbl": len(images) - len(missing), "missing": len(missing), "empty": empty,
+        "n_lbl": len(images) - len(missing),
+        "missing": len(missing),
+        "empty": empty,
     }
 
 
 def image_audit(stats_list, problems, warnings):
-    """一次解码完成：可读性、尺寸统计、感知哈希近重复。返回 {split: [(w,h), ...]}。"""
+    """一次解码完成：可读性、尺寸统计、感知哈希近重复。返回 {split: [(w,h), ...]}。."""
     try:
         import cv2
     except ImportError:
@@ -252,10 +257,7 @@ def image_audit(stats_list, problems, warnings):
                 + str([(a, b, d) for d, a, b, _ in cross[:3]])
             )
         if same:
-            warnings.append(
-                f"{len(same)} 对近重复图在同一切分内，例："
-                + str([(a, b, d) for d, a, b, _ in same[:3]])
-            )
+            warnings.append(f"{len(same)} 对近重复图在同一切分内，例：" + str([(a, b, d) for d, a, b, _ in same[:3]]))
     return sizes
 
 
@@ -336,7 +338,7 @@ def main():
         print(f"[任务] 按配置使用 {task}")
 
     print(f"数据集 {root}")
-    print(f"类别   " + ", ".join(f"{i}:{n}" for i, n in enumerate(names)))
+    print("类别   " + ", ".join(f"{i}:{n}" for i, n in enumerate(names)))
 
     problems, warnings, stats_list = [], [], []
     for split, d in splits:
@@ -347,8 +349,10 @@ def main():
                 f"{i}:{names[i]}={st['per_class'].get(i, 0)}({st['per_class_img'].get(i, 0)}图)"
                 for i in range(len(names))
             )
-            print(f"\n{split:<5} images={len(st['images']):<5} labels={st['n_lbl']:<5} "
-                  f"缺标签={st['missing']:<4} 空标签={st['empty']}")
+            print(
+                f"\n{split:<5} images={len(st['images']):<5} labels={st['n_lbl']:<5} "
+                f"缺标签={st['missing']:<4} 空标签={st['empty']}"
+            )
             print(f"      实例 {dist}")
             if st["vertices"]:
                 v = sorted(st["vertices"])
