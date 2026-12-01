@@ -1,25 +1,25 @@
-"""导出 ONNX（并自动生成 X-AnyLabeling 模型配置）通用脚本。
+"""导出 ONNX（并自动生成 X-AnyLabeling 模型配置）通用脚本。.
 
 只改下面「配置区」，然后运行：
     conda run -n yolo python export_onnx.py
 """
 
 # ============================ 配置区：只改这里 ============================
-PT_PATH = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\segment\helmet_seg\weights\best.pt"   #要更改格式的模型
-OUT_DIR = ""            # "" = 和 .pt 放在同一目录；否则填目标目录
+PT_PATH = r"D:\download\YOLO11\ultralytics-8.3.163\ultralytics-8.3.163\runs\segment\helmet_seg\weights\best.pt"  # 要更改格式的模型
+OUT_DIR = ""  # "" = 和 .pt 放在同一目录；否则填目标目录
 IMGSZ = 640
-BATCH = 1               # 导出 batch；测多路吞吐可改 8（X-AnyLabeling 标注必须用 1）
-OPSET = 12              # X-AnyLabeling 建议 12，别用太新的
-SIMPLIFY = False        # True 需要 onnxslim（首次会自动装）
-DYNAMIC = False         # True = 动态尺寸，标注工具通常不需要
-HALF = False            # True = FP16，需要显卡支持
-DEVICE = ""             # "" 自动 / "0" / "cpu"
+BATCH = 1  # 导出 batch；测多路吞吐可改 8（X-AnyLabeling 标注必须用 1）
+OPSET = 12  # X-AnyLabeling 建议 12，别用太新的
+SIMPLIFY = False  # True 需要 onnxslim（首次会自动装）
+DYNAMIC = False  # True = 动态尺寸，标注工具通常不需要
+HALF = False  # True = FP16，需要显卡支持
+DEVICE = ""  # "" 自动 / "0" / "cpu"
 
 # 生成 X-AnyLabeling 自定义模型配置
 WRITE_ANYLABELING_YAML = True
 ANYLABELING_DIR = r"D:\download\YOLO11\4.3.3\anylabeling\configs\auto_labeling"
-YAML_NAME = ""          # "" = 自动取实验目录名（best.onnx → helmet_seg2）
-CONF_THRESHOLD = 0.25   # 预标注召回不够就调低（0.15），误检多就调高（0.4）
+YAML_NAME = ""  # "" = 自动取实验目录名（best.onnx → helmet_seg2）
+CONF_THRESHOLD = 0.25  # 预标注召回不够就调低（0.15），误检多就调高（0.4）
 IOU_THRESHOLD = 0.45
 OVERWRITE_YAML = False  # 同名 yaml 已存在时不覆盖，改成 True 才覆盖
 # ==========================================================================
@@ -46,7 +46,7 @@ TYPE_MAP = {
 
 
 def model_display_name(onnx_path):
-    """best.onnx / last.onnx 用实验目录名，避免所有配置都叫 best。"""
+    """best.onnx / last.onnx 用实验目录名，避免所有配置都叫 best。."""
     if onnx_path.stem in ("best", "last") and onnx_path.parent.name == "weights":
         return onnx_path.parent.parent.name
     return onnx_path.stem
@@ -102,8 +102,7 @@ def main():
         import onnx  # noqa: F401
     except ImportError:
         raise SystemExit(
-            "[错误] 当前 Python 缺少 onnx，先在同一个环境安装后重跑：\n"
-            + import_pip + '"onnx>=1.12.0,<1.18.0"'
+            "[错误] 当前 Python 缺少 onnx，先在同一个环境安装后重跑：\n" + import_pip + '"onnx>=1.12.0,<1.18.0"'
         )
     if SIMPLIFY:
         try:
@@ -111,7 +110,8 @@ def main():
         except ImportError:
             raise SystemExit(
                 "[错误] SIMPLIFY=True 需要 onnxslim，安装后重跑：\n"
-                + import_pip + '"onnxslim>=0.1.59"'
+                + import_pip
+                + '"onnxslim>=0.1.59"'
                 + "\n或把 SIMPLIFY 改成 False"
             )
 
@@ -124,8 +124,10 @@ def main():
     if task not in TYPE_MAP:
         print(f"[提示] 任务 {task} 暂不支持自动生成标注工具配置")
 
-    print(f"导出参数 format=onnx imgsz={IMGSZ} batch={BATCH} opset={OPSET} "
-          f"simplify={SIMPLIFY} dynamic={DYNAMIC} half={HALF}")
+    print(
+        f"导出参数 format=onnx imgsz={IMGSZ} batch={BATCH} opset={OPSET} "
+        f"simplify={SIMPLIFY} dynamic={DYNAMIC} half={HALF}"
+    )
     onnx_file = model.export(
         format="onnx",
         imgsz=IMGSZ,
